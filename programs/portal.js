@@ -147,7 +147,21 @@
   }
 
   const SECTIONS = [['overview', 'نظرة عامة'], ['courses', 'الخطط والمقررات'], ['outcomes', 'مخرجات التعلم'], ['feasibility', 'الجدوى والتوظيف'],
-    ['research', 'الموضوعات البحثية'], ['presentation', 'العرض التقديمي'], ['library', 'مكتبة الملفات']];
+    ['research', 'الموضوعات البحثية'], ['presentation', 'العرض التقديمي'], ['videos', 'الفيديوهات'], ['library', 'مكتبة الملفات']];
+
+  /* فيديوهات يوتيوب لكل برنامج. تُقرأ من p.videos في content.json إن وُجدت، وإلا من هذه القائمة بمطابقة اسم البرنامج. */
+  const VIDEOS = [
+    { match: 'للمشروعات الزراعية', list: [
+      { id: 'sQAOBT_qYF0', title: 'العرض الكامل', len: '11 دقيقة', desc: 'عرض تعريفي كامل: الرؤية والأهداف، وهيكل البرامج ومقرراتها، ومخرجات التعلم، والجدوى وفرص التوظيف، والموضوعات البحثية.' },
+      { id: 'ipPU66Iodjw', title: 'البرنامج في 3 دقائق', len: '3 دقائق', desc: 'نسخة مختصرة تعرّفك بالبرنامج ودرجاته وفرص العمل بسرعة.' }] },
+    { match: 'في الزراعة', list: [
+      { id: 'qUiKUHj1UDM', title: 'العرض الكامل', len: '11 دقيقة', desc: 'عرض تعريفي كامل: الرؤية والأهداف، وهيكل البرامج ومقرراتها، ومخرجات التعلم، والجدوى وفرص التوظيف، والموضوعات البحثية.' },
+      { id: 'tbxDKlitKKI', title: 'البرنامج في 3 دقائق', len: '3 دقائق', desc: 'نسخة مختصرة تعرّفك بالبرنامج ودرجاته وفرص العمل بسرعة.' }] }];
+  function videosOf(p) {
+    if (Array.isArray(p.videos)) return p.videos;
+    const v = VIDEOS.find(x => (p.name || '').includes(x.match));
+    return v ? v.list : [];
+  }
   const DEGS = ['diploma', 'master', 'phd'];
 
   function renderProgram(p, sec, arg) {
@@ -156,7 +170,7 @@
     h += '<div id="secBody"></div>';
     app.innerHTML = h;
     const body = $('#secBody');
-    ({ overview, courses, outcomes, feasibility, research, presentation, library }[sec] || overview)(p, body, arg);
+    ({ overview, courses, outcomes, feasibility, research, presentation, videos, library }[sec] || overview)(p, body, arg);
   }
 
   /* ---------- الأقسام ---------- */
@@ -246,6 +260,25 @@
       $('#vw').innerHTML = '<iframe class="viewer" src="' + esc(url) + '#view=FitH" title="العرض التقديمي"></iframe><p class="note">إن لم يظهر العرض على هاتفك فاستخدم زر «فتح PDF» أعلاه.</p>';
       log('view_presentation', deck.pdf);
     } catch (e) { $('#vw').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; }
+  }
+
+  function videos(p, el) {
+    const list = videosOf(p);
+    if (!list.length) { el.innerHTML = '<div class="sec"><h3>الفيديوهات</h3><p class="note">لا توجد فيديوهات لهذا البرنامج بعد.</p></div>'; return; }
+    el.innerHTML = '<div class="sec"><h3>الفيديوهات</h3><p class="note">فيديوهات تعريفية بالبرنامج منشورة على يوتيوب. اضغط على الفيديو لتشغيله هنا.</p><div class="vids">' +
+      list.map(v => '<div class="vid"><button class="vplay" data-vid="' + esc(v.id) + '" data-title="' + esc(v.title) + '" aria-label="تشغيل: ' + esc(v.title) + '">' +
+        '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy"><span class="pl">▶</span>' + (v.len ? '<span class="len">' + esc(v.len) + '</span>' : '') + '</button>' +
+        '<div class="vt"><b>' + esc(v.title) + '</b>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') +
+        '<a class="note" href="https://youtu.be/' + esc(v.id) + '" target="_blank" rel="noopener">فتح على يوتيوب ↗</a></div></div>').join('') + '</div></div>';
+    el.querySelectorAll('.vplay').forEach(b => b.onclick = () => {
+      const id = b.dataset.vid;
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&hl=ar';
+      f.title = b.dataset.title; f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      b.replaceWith(f);
+      log('view', p.id + '/video/' + id, { title: b.dataset.title });
+    });
   }
 
   function library(p, el) {
