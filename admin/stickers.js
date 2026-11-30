@@ -593,7 +593,7 @@
   /* ---------- التطبيقات ---------- */
   function newApp() {
     const n = S.cat.apps.length, used = new Set(S.cat.apps.map(a => a.id)); let i = 0; while (used.has(LATIN[i])) i++;
-    const a = { id: LATIN[i], letter: LETTERS[i], name: 'ملصقات مشكاة (' + LETTERS[i] + ')', nameEn: 'Mishkat Stickers (' + LATIN[i].toUpperCase() + ')', appId: i === 0 ? 'com.mishkat.stickers' : 'com.mishkat.stickers.' + LATIN[i], packs: [] };
+    const a = { id: LATIN[i], letter: LETTERS[i], name: 'مشكاة · ملصقات (' + LETTERS[i] + ')', nameEn: 'Mishkat Stickers (' + LATIN[i].toUpperCase() + ')', desc: '', icon: '🎨', appId: i === 0 ? 'com.mishkat.stickers' : 'com.mishkat.stickers.' + LATIN[i], packs: [] };
     S.cat.apps.push(a); return a;
   }
   function autoApps(pids) {
@@ -608,7 +608,7 @@
         <span class="hnote" style="margin:0">واتساب يسمح بـ10 حزم على الأكثر لكل تطبيق. كل تطبيق يُبنى ملف APK مستقلًا ويُثبَّت بجانب الآخر.</span></div>
       <div class="plist">${S.cat.apps.map((a, i) => { const ps = a.packs.map(id => S.cat.packs.find(p => p.id === id)).filter(Boolean), n = new Set(ps.flatMap(p => p.ids.filter(live))).size;
         return `<div class="pcard acard" data-a="${esc(a.id)}">
-          <div class="ph"><span class="letter">${esc(a.letter)}</span><div><b>${esc(a.name)}</b><small>${ps.length}/10 حزم · ${n} ملصقًا · <span class="mono">${esc(a.appId)}</span></small></div></div>
+          <div class="ph"><span class="letter">${esc(a.letter)}</span><div><b>${esc(a.icon || '')} ${esc(a.name)}</b><small>${ps.length}/10 حزم · ${n} ملصقًا · <span class="mono">${esc(a.appId)}</span></small>${a.desc ? `<small style="display:block">${esc(a.desc)}</small>` : ''}</div></div>
           <div style="font-size:13px;line-height:1.9">${ps.map(p => `📦 ${esc(p.name)} <small style="color:var(--mut)">(${p.ids.length})</small>`).join('<br>') || '<span style="color:var(--mut)">لا توجد حزم</span>'}</div>
           <small class="hnote" style="margin:0">ملف التنزيل: <span class="mono">${esc(apkName(a))}</span></small>
           <div class="row"><button class="btn sm" data-edit>✎ الحزم والاسم</button><span style="flex:1"></span>${i === 0 ? '' : '<button class="btn red sm" data-del>🗑</button>'}</div></div>`; }).join('')}</div>`;
@@ -623,7 +623,9 @@
     const a = S.cat.apps.find(x => x.id === aid); if (!a) return;
     const m = modal(`<h3>📱 ${esc(a.name)}</h3>
       <div class="sform"><label>الاسم بالعربية<input id="axN" value="${esc(a.name)}"></label><label>الاسم بالإنجليزية<input id="axE" value="${esc(a.nameEn)}" dir="ltr"></label>
-        <label>معرّف أندرويد (لا تغيّره بعد نشر التطبيق)<input id="axI" class="mono" value="${esc(a.appId)}"></label></div>
+        <label>معرّف أندرويد (لا تغيّره بعد نشر التطبيق)<input id="axI" class="mono" value="${esc(a.appId)}"></label>
+        <label>وصف قصير (يظهر في الموقع والتطبيق)<input id="axD" value="${esc(a.desc || '')}"></label><label>الوصف بالإنجليزية<input id="axDE" value="${esc(a.descEn || '')}" dir="ltr"></label>
+        <label>رمز تعبيري للتطبيق<input id="axIc" value="${esc(a.icon || '')}" maxlength="4" style="width:80px"></label></div>
       <b>الحزم (حتى 10):</b> <span id="axC" class="chip"></span>
       <div class="apk" id="axL">${S.cat.packs.map(p => { const o = appOf(p.id); return `<label class="${o && o.id !== aid ? 'dis' : ''}"><input type="checkbox" value="${esc(p.id)}" ${a.packs.includes(p.id) ? 'checked' : ''}> ${esc(p.name)} <small>${p.ids.length} ملصقًا${o && o.id !== aid ? ' · في ' + esc(o.name) + ' (ستُنقل)' : ''}</small></label>`; }).join('')}</div>
       <p class="hnote">ترتيب الحزم في التطبيق هو ترتيبها في تبويب «الحزم».</p>
@@ -635,7 +637,7 @@
       const id = E.querySelector('#axI').value.trim(); if (!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(id)) return toast('معرّف أندرويد غير صالح');
       if (S.cat.apps.some(x => x !== a && x.appId === id)) return toast('المعرّف مستخدم في تطبيق آخر');
       S.cat.apps.forEach(x => { if (x !== a) x.packs = x.packs.filter(p => !ch.includes(p)); });
-      a.packs = S.cat.packs.map(p => p.id).filter(p => ch.includes(p)); a.name = E.querySelector('#axN').value.trim() || a.name; a.nameEn = E.querySelector('#axE').value.trim(); a.appId = id;
+      a.packs = S.cat.packs.map(p => p.id).filter(p => ch.includes(p)); a.name = E.querySelector('#axN').value.trim() || a.name; a.nameEn = E.querySelector('#axE').value.trim(); a.appId = id; a.desc = E.querySelector('#axD').value.trim(); a.descEn = E.querySelector('#axDE').value.trim(); a.icon = E.querySelector('#axIc').value.trim();
       changed(); m.close(); draw();
     };
   }
