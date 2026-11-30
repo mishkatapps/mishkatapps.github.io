@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>بوابة الكنترول — مشكاة</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="../programs/portal.css?v=3">
+<style>
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid #dadce0;background:#fff;color:#3c4043;border-radius:999px;padding:11px 18px;font:700 16px Tajawal,sans-serif;cursor:pointer;margin-top:6px}
+.gbtn:hover{background:#f7f8f8}.gbtn svg{width:20px;height:20px}
+.gate .acct{direction:ltr;font-weight:700;color:var(--navy);word-break:break-all}
+.ccard{max-width:640px;margin:30px auto;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(11,29,63,.08)}
+.ccard .hd{background:linear-gradient(120deg,#0F4C4A,#1E6B5C);color:#fff;padding:24px}
+.ccard .hd h2{margin:0;font:800 26px/1.4 Tajawal}.ccard .hd p{margin:4px 0 0;opacity:.9}
+.ccard .bd{padding:22px 24px}
+.ccard .bd .btn{font-size:17px;padding:12px 22px}
+.ccard ol{padding-inline-start:20px;color:var(--mut);font-size:14.5px;margin:16px 0 0}
+.notice{background:#fff7e0;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;margin-bottom:14px;white-space:pre-line}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../img/mishkat.svg" alt=""><span>مشكاة</span></a>
+  <div class="ttl"><h1>بوابة الكنترول</h1><small>كنترول الدراسات العليا — معهد الدراسات والبحوث البيئية</small></div>
+  <div class="sp"></div>
+  <span class="who" id="who" hidden></span>
+  <button class="btn ghost sm" id="outBtn" hidden>⎋ خروج</button>
+</header>
+<main id="app"><div class="loading"><div class="spin"></div>جارٍ التحميل…</div></main>
+<div class="toast" id="toast"></div>
+<footer>مشكاة · بوابة الكنترول — الدخول بحسابات Google المصرّح لها فقط، ويُسجَّل الدخول والنشاط.</footer>
+<script src="control.js?v=1"></script>
+</body>
+</html>

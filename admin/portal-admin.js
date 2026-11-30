@@ -112,12 +112,12 @@
       '<input type="file" id="gXls" accept=".xlsx,.xls,.csv" hidden><div class="ra"><button type="button" class="btn sm" id="gXlsPick">📂 اختيار ملف Excel</button>' +
       '<button type="button" class="btn ghost sm" id="gXlsTpl">⬇ نموذج فارغ</button><button type="button" class="btn ghost sm" id="gXlsOut">⬇ تصدير القائمة الحالية</button></div>' +
       '<div id="gImp"></div></div>' +
-      '<div style="overflow-x:auto"><table class="gt"><thead><tr><th>الاسم</th><th>الرمز</th><th>الحالة</th><th>آخر دخول</th><th>دخول</th><th>تنزيلات</th><th></th></tr></thead><tbody>' +
-      (data.users || []).map(u => '<tr data-id="' + e(u.id) + '"><td><b>' + e(u.name) + '</b>' + (u.note ? '<div style="font-size:12.5px;color:var(--mut)">' + e(u.note) + '</div>' : '') + '</td>' +
-        '<td dir="ltr" style="font-family:monospace;font-weight:700">' + e(u.code) + '</td>' +
-        '<td>' + (u.active ? '<span style="color:#15803d">مفعّل</span>' : '<span style="color:#b42626">موقوف</span>') + '</td>' +
-        '<td>' + fmt(u.last_login) + '</td><td>' + (u.logins || 0) + '</td><td>' + (u.downloads || 0) + '</td>' +
-        '<td style="white-space:nowrap"><button class="btn ghost sm" data-a="copy">نسخ الدعوة</button> <button class="btn ghost sm" data-a="edit">تعديل</button> ' +
+      '<div class="tw-m"><table class="gt rcm"><thead><tr><th>الاسم</th><th>الرمز</th><th>الحالة</th><th>آخر دخول</th><th>دخول</th><th>تنزيلات</th><th></th></tr></thead><tbody>' +
+      (data.users || []).map(u => '<tr data-id="' + e(u.id) + '"><td class="rcm-t"><b>' + e(u.name) + '</b>' + (u.note ? '<div style="font-size:12.5px;color:var(--mut)">' + e(u.note) + '</div>' : '') + '</td>' +
+        '<td data-l="الرمز"><span dir="ltr" style="font-family:monospace;font-weight:700">' + e(u.code) + '</span></td>' +
+        '<td data-l="الحالة">' + (u.active ? '<span style="color:#15803d">مفعّل</span>' : '<span style="color:#b42626">موقوف</span>') + '</td>' +
+        '<td data-l="آخر دخول">' + fmt(u.last_login) + '</td><td data-l="دخول">' + (u.logins || 0) + '</td><td data-l="تنزيلات">' + (u.downloads || 0) + '</td>' +
+        '<td class="rcm-a"><button class="btn ghost sm" data-a="copy">نسخ الدعوة</button> <button class="btn ghost sm" data-a="edit">تعديل</button> ' +
         '<button class="btn ghost sm" data-a="toggle">' + (u.active ? 'إيقاف' : 'تفعيل') + '</button> <button class="btn ghost sm" data-a="log">النشاط</button> <button class="btn ghost sm" data-a="del">حذف</button></td></tr>').join('') +
       ((data.users || []).length ? '' : '<tr><td colspan="7" style="text-align:center;color:var(--mut)">لا يوجد مستخدمون بعد — أضف اسماً ورمزاً أعلاه أو استورد ملف Excel.</td></tr>') +
       '</tbody></table></div></div>' +
