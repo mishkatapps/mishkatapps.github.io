@@ -336,7 +336,47 @@
       if (x > 0) st.push(i - 1); if (x < w - 1) st.push(i + 1); if (y > 0) st.push(i - w); if (y < h - 1) st.push(i + w); }
     ctx.putImageData(d, 0, 0);
   }
+  async function readAnimatedWebP(file) {
+    const data = new DataView(await file.arrayBuffer());
+    const tag = (offset, value) => [...value].every((c, i) => data.getUint8(offset + i) === c.charCodeAt(0));
+    if (data.byteLength < 12 || !tag(0, 'RIFF') || !tag(8, 'WEBP')) return null;
+    const end = data.getUint32(4, true) + 8;
+    if (end !== data.byteLength) throw new Error('ملف WebP غير مكتمل: ' + file.name);
+    const uint24 = offset => data.getUint8(offset) + (data.getUint8(offset + 1) << 8) + (data.getUint8(offset + 2) << 16);
+    let animated = false, frames = 0, animation = false, width = 0, height = 0;
+    for (let offset = 12; offset < end;) {
+      if (offset + 8 > end) throw new Error('ترويسة WebP غير صالحة: ' + file.name);
+      const size = data.getUint32(offset + 4, true);
+      const start = offset + 8, next = start + size + (size % 2);
+      if (next > end) throw new Error('بيانات WebP غير مكتملة: ' + file.name);
+      if (tag(offset, 'VP8X') && size === 10) {
+        animated = Boolean(data.getUint8(start) & 2);
+        width = uint24(start + 4) + 1;
+        height = uint24(start + 7) + 1;
+      }
+      if (tag(offset, 'ANIM') && size === 6) animation = true;
+      if (tag(offset, 'ANMF') && size >= 16) frames++;
+      offset = next;
+    }
+    if (!animated && !animation && !frames) return null;
+    if (!animated || !animation || frames < 2 || width !== 512 || height !== 512 || file.size > 500000) {
+      throw new Error('WebP متحرك غير مطابق: مطلوب 512×512، إطاران على الأقل، وحتى 500 كيلوبايت — ' + file.name);
+    }
+    const blob = file.slice(0, file.size, 'image/webp');
+    const b64 = await blobBase64(blob);
+    return { b64, ext: 'webp', size: blob.size, url: URL.createObjectURL(blob), w: width, h: height, animated: true };
+  }
+  function blobBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1]);
+      reader.onerror = () => reject(new Error('تعذّرت قراءة الصورة'));
+      reader.readAsDataURL(blob);
+    });
+  }
   async function prepare(file, opt) {
+    const animated = await readAnimatedWebP(file);
+    if (animated) return animated;
     const im = await loadImg(file), c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
     let sw = im.naturalWidth, sh = im.naturalHeight;
     // قص الحواف الشفافة ثم الملاءمة داخل 496×496 (هامش 8 بكسل) — واتساب يطلب 512×512 بالضبط
@@ -351,13 +391,13 @@
     let blob = null, ext = 'webp';
     for (const qq of [0.95, 0.9, 0.82, 0.74, 0.65, 0.55]) { blob = await new Promise(r => c.toBlob(r, 'image/webp', qq)); if (!blob || blob.type !== 'image/webp') { blob = null; break; } if (blob.size <= 100 * 1024) break; }
     if (!blob) { blob = await new Promise(r => c.toBlob(r, 'image/png')); ext = 'png'; }   // متصفح لا يدعم WebP: يُحوَّل عند بناء التطبيق
-    const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+    const b64 = await blobBase64(blob);
     return { b64, ext, size: blob.size, url: URL.createObjectURL(blob), w: im.naturalWidth, h: im.naturalHeight };
   }
   function stage(id, r, isNew) {
     const it = S.idx.find(x => x.id === id);
     S.up[id] = Object.assign({}, r, { isNew, oldSrc: it && !isNew ? srcOf(it) : '' });
-    if (it) it.src = id + '.' + r.ext;
+    if (it) { it.src = id + '.' + r.ext; if (r.animated) it.animated = true; else delete it.animated; }
   }
 
   /* ---------- إضافة واستبدال ---------- */
@@ -371,7 +411,7 @@
   function viewAdd() {
     const cats = Object.keys(S.cats).length ? Object.keys(S.cats) : [...new Set(S.idx.map(x => x.cat))];
     q('#sView').innerHTML = `
-      <p class="hnote">اختر صورًا أو اسحبها هنا. تُجهَّز تلقائيًا بمواصفات واتساب: 512×512 بكسل، WebP، أقل من 100 كيلوبايت، مع قص الحواف الفارغة.
+      <p class="hnote">اختر صورًا أو اسحبها هنا. تُجهَّز الصور الثابتة تلقائيًا. يُحفظ WebP المتحرك (512×512 وحتى 500 كيلوبايت) بجميع إطاراته.
         <b>للاستبدال</b> (مثلًا بعد تصحيح Claude): اجعل اسم الملف هو معرّف الملصق نفسه مثل <span class="mono">gp_101.webp</span> فيحلّ محل القديم.</p>
       <div class="sform">
         <label>بادئة معرّفات الملصقات الجديدة<input id="aPre" class="mono" value="${esc(S.pre || 'mk')}" placeholder="مثل qd لأدعية القرآن"></label>
@@ -411,7 +451,7 @@
         <button class="btn ghost sm" id="pClr">✕ إلغاء الكل</button><button class="btn" id="pOk">✓ اعتماد وإضافتها إلى المسودة</button></div>
       <div class="uplist">${PEND.map((p, i) => `<div class="upit ${p.rep ? 'rep' : ''}" data-i="${i}">
         <div class="sth lt"><img src="${p.url}" alt=""></div>
-        <div class="meta"><span>${esc(p.name)}</span><span>${p.w}×${p.h} ← 512 · ${Math.round(p.size / 1024)} ك.ب ${p.size > 100 * 1024 ? '⚠️' : ''}</span></div>
+        <div class="meta"><span>${esc(p.name)}</span><span>${p.w}×${p.h} ← 512 · ${Math.round(p.size / 1024)} ك.ب ${p.animated ? '· متحرك' : p.size > 100 * 1024 ? '⚠️' : ''}</span></div>
         ${p.rep ? `<b style="color:#8a6100;font-size:13px">🔁 استبدال <span class="mono">${esc(p.id)}</span></b>` : `<input data-k="id" class="mono" value="${esc(p.id)}" title="المعرّف">`}
         <input data-k="ar" value="${esc(p.ar)}" placeholder="النص العربي (للبحث وللمكفوفين)">
         <input data-k="en" value="${esc(p.en)}" placeholder="English text (optional)" dir="ltr">
@@ -655,7 +695,7 @@
     const A = cat.apps[0], byId = {}; idx.forEach(i => byId[i.id] = i);
     const def = { android_play_store_link: '', ios_app_store_link: '', catalog_version: cat.version, sticker_packs: (A ? A.packs : []).map(pid => cat.packs.find(p => p.id === pid)).filter(p => p && p.ids.length >= 3).map(p => ({
       identifier: p.id, name: p.name, name_en: p.nameEn || '', publisher: 'مشكاة · Mishkat', tray_image_file: 'tray_' + (p.tray || p.ids[0]) + '.png', image_data_version: String(p.v || 1), avoid_cache: false,
-      publisher_email: 'mishkatapps@gmail.com', publisher_website: 'https://mishkatapps.github.io/', privacy_policy_website: '', license_agreement_website: '', animated_sticker_pack: false,
+      publisher_email: 'mishkatapps@gmail.com', publisher_website: 'https://mishkatapps.github.io/', privacy_policy_website: '', license_agreement_website: '', animated_sticker_pack: p.ids.every(id => byId[id].animated === true),
       stickers: p.ids.slice(0, 30).map(id => ({ image_file: id + '.webp', emojis: (lib.items.find(x => x.id === id) || {}).em || ['😊'], accessibility_text: (byId[id].en || byId[id].ar || '').slice(0, 120) })) })) };
     const J = o => JSON.stringify(o, null, 0);
     const files = [{ path: P.idx, text: J(idx) }, { path: P.cat, text: JSON.stringify(cat, null, 1) }, { path: P.lib, text: J(lib) }, { path: P.def, text: J(def) }];
@@ -667,6 +707,11 @@
   }
   async function publish() {
     if (!S.canGh) return;
+    const mixed = S.cat.packs.find(p => {
+      const active = p.ids.filter(id => !S.dels[id]).map(id => S.idx.find(item => item.id === id)).filter(Boolean);
+      return active.some(item => item.animated) && active.some(item => !item.animated);
+    });
+    if (mixed) return toast('ضع الملصقات المتحركة والثابتة في حزم مستقلة: ' + mixed.name);
     const warn = S.cat.packs.filter(p => packIssues(p).some(x => /أقل من 3|أكثر من 30/.test(x)));
     const { files, imgs, dels, cat } = buildFiles();
     if (!confirm(`نشر التغييرات إلى الموقع؟\n• ${imgs.length} صورة · ${dels.length} ملف للحذف\n• ${cat.packs.length} حزمة · ${cat.apps.length} تطبيق${warn.length ? '\n⚠️ ' + warn.length + ' حزمة فيها أقل من 3 ملصقات ظاهرة أو أكثر من 30 (لن تظهر في واتساب كما هي)' : ''}\n\nبعد النشر: الموقع يتحدث خلال دقيقة أو اثنتين، والتطبيقات تتحدث عند بنائها في المرة القادمة.`)) return;
