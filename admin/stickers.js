@@ -94,7 +94,11 @@
     if (!d) return;
     if (d.baseHash !== hashBase()) { S.draftNote = 'وُجدت مسودة قديمة كُتبت على نسخة سابقة من الملصقات، فلم تُستعد (تغيّرت الملفات في المستودع بعدها).'; try { localStorage.removeItem(DKEY); } catch (e) {} return; }
     S.idx = d.idx; S.cat = d.cat; S.dels = d.dels || {};
-    S.draftNote = 'استُعيدت تغييراتك غير المنشورة من ' + new Date(d.at).toLocaleString('ar-EG-u-nu-latn') + '. (الصور المرفوعة غير المنشورة لا تُحفظ بعد إغلاق الصفحة.)';
+    // الملصقات الجديدة في المسودة فقدت صورها (لا تُحفظ بعد إغلاق الصفحة): تُحذف حتى لا تُنشر بلا صور
+    const baseIds = new Set(S.base.idx.map(it => it.id)), lost = new Set(S.idx.filter(it => !baseIds.has(it.id)).map(it => it.id));
+    if (lost.size) { S.idx = S.idx.filter(it => !lost.has(it.id)); S.cat.packs.forEach(p => { p.ids = p.ids.filter(id => !lost.has(id)); if (lost.has(p.tray)) p.tray = ''; }); lost.forEach(id => { delete S.dels[id]; delete S.cat.review[id]; }); }
+    S.draftNote = 'استُعيدت تغييراتك غير المنشورة من ' + new Date(d.at).toLocaleString('ar-EG-u-nu-latn') + '. (الصور المرفوعة غير المنشورة لا تُحفظ بعد إغلاق الصفحة.)' +
+      (lost.size ? ' ⚠️ أُزيل ' + lost.size + ' ملصقًا جديدًا فقد صورته؛ ارفعه مرة أخرى.' : '');
   }
   function changed() { saveDraft(); drawBar(); }
   window.addEventListener('beforeunload', e => { if (Object.keys(S.up).length) { e.preventDefault(); e.returnValue = ''; } });
@@ -712,6 +716,8 @@
       return active.some(item => item.animated) && active.some(item => !item.animated);
     });
     if (mixed) return toast('ضع الملصقات المتحركة والثابتة في حزم مستقلة: ' + mixed.name);
+    const baseIds = new Set(S.base.idx.map(it => it.id)), noImg = S.idx.filter(it => !S.dels[it.id] && !baseIds.has(it.id) && !S.up[it.id]);
+    if (noImg.length) return toast('لا يمكن النشر: ' + noImg.length + ' ملصقًا جديدًا بلا صورة (مثل ' + noImg[0].id + '). ارفع صورها أو احذفها ثم انشر.');
     const warn = S.cat.packs.filter(p => packIssues(p).some(x => /أقل من 3|أكثر من 30/.test(x)));
     const { files, imgs, dels, cat } = buildFiles();
     if (!confirm(`نشر التغييرات إلى الموقع؟\n• ${imgs.length} صورة · ${dels.length} ملف للحذف\n• ${cat.packs.length} حزمة · ${cat.apps.length} تطبيق${warn.length ? '\n⚠️ ' + warn.length + ' حزمة فيها أقل من 3 ملصقات ظاهرة أو أكثر من 30 (لن تظهر في واتساب كما هي)' : ''}\n\nبعد النشر: الموقع يتحدث خلال دقيقة أو اثنتين، والتطبيقات تتحدث عند بنائها في المرة القادمة.`)) return;
