@@ -1,4 +1,4 @@
-const VERSION = 'mks-1.1.0';
+const VERSION = 'mks-1.1.1';
 const CORE = ['./', 'index.html', 'app.css?v=2', 'app.js?v=3', 'manifest.webmanifest', 'fonts/ElMessiri-VF.ttf', 'img/mishkat.svg', 'icons/icon-192.png', 'stickers/library.json', 'stickers/packs-default.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
