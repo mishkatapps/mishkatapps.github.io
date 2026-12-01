@@ -33,6 +33,7 @@
         '<div class="stkStrip">' + ps.map(function (p, i) { return '<img src="' + esc(src(p.tray || p.ids[0])) + '" alt="" title="' + esc(pname(p)) + '" data-i="' + i + '" loading="lazy">'; }).join('') + '</div>' +
         '<ul class="stkPk">' + ps.map(function (p) { return '<li>' + esc(pname(p)) + ' <small>(' + p.ids.length + ')</small></li>'; }).join('') + '</ul>' +
         '<div class="btns"><a class="btn gold" href="' + REL + apk(a) + '" data-ev="dl-stk-' + esc(a.id) + '">' + T('⬇ تحميل لأندرويد', '⬇ Download for Android') + '</a>' +
+        '<a class="btn" href="' + REL + 'mishkat-stickers-windows.zip" data-ev="dl-stk-win" title="' + T('برنامج لواتساب على الكمبيوتر يضم كل ملصقات مشكاة', 'Windows app for WhatsApp Desktop with all Mishkat stickers') + '">' + T('💻 نسخة ويندوز', '💻 Windows') + '</a>' +
         '<button class="btn" data-prev="' + esc(a.id) + '">' + T('🖼 استعرض الملصقات', '🖼 Browse stickers') + '</button></div></article>';
     }).join('');
     box.onclick = function (e) {
