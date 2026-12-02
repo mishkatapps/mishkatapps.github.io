@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1D3F;--navy2:#13295a;--gold:#D9B15C;--gold2:#f2d083;--olive:#0F4C4A;--ivory:#F7F1E3;--ink:#1d2433;--mut:#64748b;--line:#e6dcc4;--card:#fff}
+:root{--navy:#0A3A40;--navy2:#126069;--gold:#D9B15C;--gold2:#f2d083;--olive:#17747C;--ivory:#F7F1E3;--ink:#1d2433;--mut:#64748b;--line:#e6dcc4;--card:#fff}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{max-width:100%;overflow-x:hidden}
@@ -27,10 +27,10 @@ html,body{max-width:100%;overflow-x:hidden}
 #app,main{overflow-x:clip}
 body{margin:0;font-family:Tajawal,Tahoma,sans-serif;background:var(--ivory);color:var(--ink);font-size:15px}
 a{color:var(--olive)}
-header{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,var(--olive));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(11,29,63,.25)}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,var(--olive));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgba(10,58,64,.25)}
 header img{width:44px;height:44px}
 header h1{margin:0;font-family:Amiri,serif;color:var(--gold2);font-size:26px;line-height:1.1}
-header small{display:block;color:#cfd8e8;font-size:12.5px}
+header small{display:block;color:#cfe5e0;font-size:12.5px}
 header .sp{flex:1}
 .btn{border:0;border-radius:999px;padding:8px 16px;font:700 14px Tajawal,sans-serif;cursor:pointer;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
@@ -168,7 +168,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
 .hday.today{border:2px solid var(--gold);box-shadow:0 4px 14px rgba(217,177,92,.35)}
 .hday img{width:112px;height:112px;border-radius:10px;object-fit:cover}
 .hday small{font-size:12px;color:var(--mut);font-weight:700}.hday .hj{font-weight:500;font-size:11.5px}
-.chip.pin{background:#d9f0ec;color:#0F4C4A}.chip.occ{background:#fff1cf;color:#7a5a12}.chip.warn{background:#fde5e1;color:#8a2e22}
+.chip.pin{background:#d9f0ec;color:#17747C}.chip.occ{background:#fff1cf;color:#7a5a12}.chip.warn{background:#fde5e1;color:#8a2e22}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px}
 .hc{display:flex;gap:12px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:10px;border-inline-start:5px solid var(--olive)}
 .hc.off{border-inline-start-color:#c0392b;background:#fffaf8}.hc.off .hth img{filter:grayscale(.7);opacity:.75}
@@ -185,7 +185,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
 .hsw span::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
 .hsw input:checked+span{background:var(--olive)}.hsw input:checked+span::after{right:21px}
 @media(max-width:480px){.hth img{width:84px;height:84px}.hl input{width:130px}}
-.hdlg{position:fixed;inset:0;background:rgba(11,29,63,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.hdlg{position:fixed;inset:0;background:rgba(10,58,64,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .hdlg .box{max-width:440px;width:100%;display:grid;gap:10px}.hdlg .hl input{width:100%}
 </style>
 </head>
@@ -522,7 +522,7 @@ initGoogle();
     body().innerHTML = '<div class="err">الحساب <b dir="ltr">' + esc(email) + '</b> غير مسجّل كصاحب للتطبيق، فلا يستطيع تغيير السعر.</div>' +
       '<div class="box"><h3>لتسجيله صاحباً للتطبيق</h3>' +
       '<p>في Supabase افتح مشروع <b>mishkatapps-budget</b> ← SQL Editor (والقائمة بجوار Run على Database)، وشغّل هذا السطر مرة واحدة، ثم اضغط «إعادة المحاولة»:</p>' +
-      '<pre dir="ltr" style="white-space:pre-wrap;background:#0b1d3f;color:#f2d083;padding:10px;border-radius:10px">' + esc(sql) + '</pre>' +
+      '<pre dir="ltr" style="white-space:pre-wrap;background:#0a3a40;color:#f2d083;padding:10px;border-radius:10px">' + esc(sql) + '</pre>' +
       '<div class="ra"><button class="btn sm" id="pCopy">نسخ السطر</button><button class="btn ghost sm" id="pRetry">إعادة المحاولة</button></div></div>' + switchBtn();
     q('#pCopy').onclick = () => navigator.clipboard.writeText(sql).then(() => toast('نُسخ السطر'));
     q('#pRetry').onclick = open;
@@ -646,7 +646,7 @@ initGoogle();
       <div class="kpis">
         <div class="kpi k1"><b>${s.on}</b><span>حديث مفعّل</span></div>
         <div class="kpi" style="background:linear-gradient(135deg,#7a2e2e,#a34b3b)"><b>${s.off}</b><span>مستبعد</span></div>
-        <div class="kpi" style="background:linear-gradient(135deg,#0F4C4A,#1d7a6f)"><b>${s.pin}</b><span>مثبّت لتاريخ</span></div>
+        <div class="kpi" style="background:linear-gradient(135deg,#17747C,#1d7a6f)"><b>${s.pin}</b><span>مثبّت لتاريخ</span></div>
         <div class="kpi k4"><b>${s.occ}</b><span>مرتبط بمناسبة</span></div>
       </div>
       <div class="box" style="margin-bottom:16px">
@@ -758,7 +758,7 @@ initGoogle();
 })();
 </script>
 
-<link rel="stylesheet" href="stickers.css?v=2">
+<link rel="stylesheet" href="stickers.css?v=3">
 <script src="stickers.js?v=3"></script>
 <script src="portal-admin.js?v=4"></script>
 <script src="control-admin.js?v=1"></script>
