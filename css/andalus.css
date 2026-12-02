@@ -1,0 +1,32 @@
+/* مشكاة — سمة «أندلسي فيروزي»: فيروزي وعاجي ولمسة برتقالي، مع زخرفة زليج خفيفة.
+   تُحمَّل بعد كل الأنماط الأخرى فتغيّر الألوان دون المساس بالتخطيط. */
+:root{
+  --bg:#042328;--navy:#0a3d43;--card:rgba(12,84,90,.55);--line:rgba(232,190,120,.38);
+  --gold:#f3d595;--gold2:#e8a33d;--ink:#f8f0dc;--mut:#bcd3cc;
+  --teal:#1b8a8f;--orange:#e8a33d;
+  --zellige:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23f3d595' stroke-width='1'%3E%3Cpath d='M44 6 54 34 82 44 54 54 44 82 34 54 6 44 34 34Z' stroke-opacity='.10'/%3E%3Crect x='29' y='29' width='30' height='30' stroke-opacity='.08'/%3E%3Crect x='29' y='29' width='30' height='30' transform='rotate(45 44 44)' stroke-opacity='.08'/%3E%3Ccircle cx='44' cy='44' r='6' stroke-opacity='.12'/%3E%3Cpath d='M0 0 10 10M88 0 78 10M0 88 10 78M88 88 78 78' stroke-opacity='.08'/%3E%3C/g%3E%3C/svg%3E");
+}
+body{
+  background:
+    var(--zellige) 0 0/88px 88px fixed,
+    radial-gradient(ellipse at 50% -10%,#1d8a8c 0%,#0b4f56 38%,#05282d 78%,#031b1f 100%) fixed,
+    var(--bg);
+}
+/* شريط التنقل */
+nav{background:rgba(3,30,34,.86)}
+.links a:hover{background:rgba(243,213,149,.14)}
+.links a.cta{background:linear-gradient(135deg,#f6c76b,#e08a2e);color:#3b2306}
+/* الهيرو: هالة دافئة خلف الشعار */
+header.hero{position:relative}
+header.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 50% 30%,rgba(232,163,61,.20),transparent 45%)}
+.hero img{filter:drop-shadow(0 10px 34px rgba(232,163,61,.35))}
+.ayah{color:#fbe6b8}
+/* البطاقات */
+.app,.panel,.stat,.card{background:var(--card);border-color:var(--line)}
+.app:hover{border-color:rgba(232,163,61,.65)}
+.badges span,.platbar span{background:rgba(27,138,143,.18)}
+/* فاصل زخرفي بين الأقسام */
+section+section{background:linear-gradient(90deg,transparent,rgba(232,163,61,.35),transparent) top/70% 1px no-repeat}
+footer{background:rgba(2,24,27,.7)}
+::selection{background:rgba(232,163,61,.4)}
