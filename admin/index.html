@@ -217,6 +217,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
   <button class="tab" data-tab="p">💰 سعر ميزانية البيت</button>
   <button class="tab on" data-tab="g">📚 بوابة البرامج</button>
   <button class="tab" data-tab="c">🎓 بوابة الكنترول</button>
+  <button class="tab" data-tab="f">🎮 بوابة الترفيه <span class="badge" id="bF" hidden>0</span></button>
 </div>
 
 <main>
@@ -253,6 +254,9 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
   </section>
   <section class="panel" id="pC" hidden>
     <div id="cBody"><div class="empty-st">افتح هذا التبويب لإدارة بوابة الكنترول</div></div>
+  </section>
+  <section class="panel" id="pF" hidden>
+    <div id="fBody"><div class="empty-st">افتح هذا التبويب لإدارة بوابة الترفيه</div></div>
   </section>
 </main>
 <footer>مشكاة — برمجيات نافعة للهاتف والحاسب · هذه الصفحة خاصة بإدارة مشكاة</footer>
@@ -328,16 +332,17 @@ const STATUSES = ['جديد', 'تمت القراءة', 'قيد التنفيذ', 
 /* ---------- التبويبات ---------- */
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c';
+  $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f';
   try { b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) {}
   if (b.dataset.tab === 'c' && window.mkControl) mkControl.open();
+  if (b.dataset.tab === 'f' && window.mkFun) mkFun.open();
   if (b.dataset.tab === 'h' && window.mkHadith) mkHadith.open();
   if (b.dataset.tab === 's' && window.mkStickers) mkStickers.open();
   if (b.dataset.tab === 'p' && window.mkPricing) mkPricing.open();
   if (b.dataset.tab === 'g' && window.mkPortal) mkPortal.open();
   if (b.dataset.tab === 'm' && !M.loaded) loadMail();
 });
-$('#refresh').onclick = () => { loadRatings(); if (!$('#pM').hidden || M.loaded) loadMail(); if (!$('#pH').hidden && window.mkHadith) mkHadith.reload(); if (!$('#pS').hidden && window.mkStickers) mkStickers.reload(); if (!$('#pG').hidden && window.mkPortal) mkPortal.reload(); if (!$('#pC').hidden && window.mkControl) mkControl.reload(); };
+$('#refresh').onclick = () => { loadRatings(); if (!$('#pM').hidden || M.loaded) loadMail(); if (!$('#pH').hidden && window.mkHadith) mkHadith.reload(); if (!$('#pS').hidden && window.mkStickers) mkStickers.reload(); if (!$('#pG').hidden && window.mkPortal) mkPortal.reload(); if (!$('#pC').hidden && window.mkControl) mkControl.reload(); if (!$('#pF').hidden && window.mkFun) mkFun.reload(); };
 
 /* ---------- التقييمات ---------- */
 let R = [], F = { app: '', stars: '', status: '', text: false, q: '' };
@@ -762,5 +767,6 @@ initGoogle();
 <script src="stickers.js?v=3"></script>
 <script src="portal-admin.js?v=4"></script>
 <script src="control-admin.js?v=1"></script>
+<script src="fun-admin.js?v=1"></script>
 </body>
 </html>
