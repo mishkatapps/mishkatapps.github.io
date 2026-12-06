@@ -84,6 +84,11 @@
       '.pf select{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:15px Tajawal;background:#fff;color:var(--ink);width:100%}' +
       '#aDlg{border:0;border-radius:18px;padding:22px;width:min(560px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25);font-family:Tajawal}' +
       '#aDlg::backdrop{background:rgba(20,30,40,.45)}#aDlg h3{margin-top:0}' +
+      // كل جزء من التبويب بلون خلفية مختلف: السعر، المعاينة، الرسائل، الحسابات
+      '#aBody .grid2>.box:first-child{background:#eef7ec;border-color:#cfe5c9}' +
+      '#aBody .grid2>.box:last-child{background:#ecf3fb;border-color:#cbdcef}' +
+      '#aBody #aMsgs{background:#fdf3e6;border-color:#f0d9b8}' +
+      '#aBody>.box:last-child{background:#f3effa;border-color:#dcd2ee}' +
       '.btn.red{background:#b42626;color:#fff;border-color:#b42626}.aDel{border-top:1px dashed var(--line);margin-top:16px;padding-top:12px}';
     document.head.append(st);
   }
@@ -177,6 +182,7 @@
       '<label>نوع الاشتراك<select id="ePlan"><option value="month"' + (r.plan !== 'year' ? ' selected' : '') + '>شهري</option><option value="year"' + (r.plan === 'year' ? ' selected' : '') + '>سنوي</option></select></label>' +
       '<label>الاشتراك حتى (فارغ = غير مشترك)<input type="date" id="ePaid" max="' + ymd(max) + '" value="' + ymdOf(r.paid_until) + '"></label>' +
       '<label>نهاية التجربة<input type="date" id="eTrial" value="' + ymdOf(r.trial_ends_at) + '"></label>' +
+      '<label>خصم خاص بالحساب %<input type="number" id="eDisc" min="0" max="100" step="1" value="' + (+r.discount_percent || 0) + '" placeholder="0 = بلا خصم خاص"></label>' +
       '<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="eBlock" style="width:auto"' + (r.blocked ? ' checked' : '') + '> موقوف</label>' +
       '<label class="wide">ملاحظة<input id="eNote" maxlength="200" value="' + esc(r.note || '') + '"></label>' +
       '<div class="ra wide"><button class="btn">حفظ التعديلات</button><button type="button" class="btn ghost sm" id="eCancel">إلغاء</button></div></form>' +
@@ -188,8 +194,12 @@
     q('#eCancel').onclick = () => d.close();
     q('#eForm').onsubmit = async e => {
       e.preventDefault();
-      const paid = q('#ePaid').value, trial = q('#eTrial').value;
-      if (!confirm('حفظ التعديلات على ' + r.email + '؟\n\nالاشتراك حتى: ' + (paid || 'غير مشترك') + '\nنهاية التجربة: ' + (trial || '—') + (q('#eBlock').checked ? '\nالحساب موقوف' : ''))) return;
+      const paid = q('#ePaid').value, trial = q('#eTrial').value, disc = Math.max(0, Math.min(100, +q('#eDisc').value || 0));
+      if (!confirm('حفظ التعديلات على ' + r.email + '؟\n\nالاشتراك حتى: ' + (paid || 'غير مشترك') + '\nنهاية التجربة: ' + (trial || '—') + '\nالخصم الخاص: ' + (disc ? disc + '%' : 'بلا') + (q('#eBlock').checked ? '\nالحساب موقوف' : ''))) return;
+      if (disc !== (+r.discount_percent || 0)) {
+        const { error } = await client().rpc('animals_set_discount', { p_email: r.email, p_discount: disc });
+        if (error) return alert('لم يُحفظ الخصم: ' + error.message + (/function|دالة/i.test(error.message) ? '\n\nشغّل الملف animals/supabase/animals-discount.sql في SQL Editor.' : ''));
+      }
       const { error } = await client().rpc('animals_edit_account', {
         p_email: r.email, p_name: q('#eName').value, p_plan: paid ? q('#ePlan').value : null, p_paid_until: keep(r.paid_until, paid),
         p_trial_ends: keep(r.trial_ends_at, trial), p_blocked: q('#eBlock').checked, p_note: q('#eNote').value });
@@ -226,7 +236,7 @@
       '<th>الحساب</th><th>الحالة</th><th>نهاية التجربة</th><th>الاشتراك حتى</th><th>آخر دخول</th><th>إجراءات</th></tr></thead><tbody>' +
       shown.map((r, i) => { const [st, cls] = stateOf(r);
         return '<tr style="border-top:1px solid var(--line)"><td><b dir="ltr">' + esc(r.email) + '</b>' + (r.name ? '<br><small>' + esc(r.name) + '</small>' : '') + (r.note ? '<br><small style="color:var(--mut)">' + esc(r.note) + '</small>' : '') + '</td>' +
-          '<td><span class="chip ' + cls + '">' + st + '</span>' + (r.plan ? '<br><small>' + PLAN[r.plan] + '</small>' : '') + '</td>' +
+          '<td><span class="chip ' + cls + '">' + st + '</span>' + (r.plan ? '<br><small>' + PLAN[r.plan] + '</small>' : '') + (+r.discount_percent ? '<br><span class="chip app">خصم ' + (+r.discount_percent) + '%</span>' : '') + '</td>' +
           '<td>' + fmt(r.trial_ends_at) + '</td><td>' + fmt(r.paid_until) + '</td><td>' + fmt(r.last_seen) + '</td>' +
           '<td style="white-space:nowrap">' + mSel('data-n="' + i + '"', 1) + ' <button class="btn ghost sm" data-a="add" data-i="' + i + '">+ تفعيل</button> ' +
           '<button class="btn ghost sm" data-a="trial" data-i="' + i + '">+7 أيام تجربة</button> ' +
