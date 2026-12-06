@@ -215,6 +215,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
   <button class="tab" data-tab="h">📜 مشكاة النبوة</button>
   <button class="tab" data-tab="s">🎨 الملصقات</button>
   <button class="tab" data-tab="p">💰 سعر ميزانية البيت</button>
+  <button class="tab" data-tab="a">🐾 حيوانات فرحة</button>
   <button class="tab on" data-tab="g">📚 بوابة البرامج</button>
   <button class="tab" data-tab="c">🎓 بوابة الكنترول</button>
   <button class="tab" data-tab="f">🎮 بوابة الترفيه <span class="badge" id="bF" hidden>0</span></button>
@@ -248,6 +249,9 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
   </section>
   <section class="panel" id="pP" hidden>
     <div id="pBody"><div class="empty-st">افتح هذا التبويب لعرض السعر</div></div>
+  </section>
+  <section class="panel" id="pA" hidden>
+    <div id="aBody"><div class="empty-st">افتح هذا التبويب لإدارة حيوانات فرحة</div></div>
   </section>
   <section class="panel" id="pG">
     <div id="gBody"><div class="empty-st">افتح هذا التبويب لإدارة بوابة البرامج</div></div>
@@ -332,13 +336,14 @@ const STATUSES = ['جديد', 'تمت القراءة', 'قيد التنفيذ', 
 /* ---------- التبويبات ---------- */
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f';
+  $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f'; $('#pA').hidden = b.dataset.tab !== 'a';
   try { b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) {}
   if (b.dataset.tab === 'c' && window.mkControl) mkControl.open();
   if (b.dataset.tab === 'f' && window.mkFun) mkFun.open();
   if (b.dataset.tab === 'h' && window.mkHadith) mkHadith.open();
   if (b.dataset.tab === 's' && window.mkStickers) mkStickers.open();
   if (b.dataset.tab === 'p' && window.mkPricing) mkPricing.open();
+  if (b.dataset.tab === 'a' && window.mkAnimals) mkAnimals.open();
   if (b.dataset.tab === 'g' && window.mkPortal) mkPortal.open();
   if (b.dataset.tab === 'm' && !M.loaded) loadMail();
 });
@@ -768,5 +773,6 @@ initGoogle();
 <script src="portal-admin.js?v=4"></script>
 <script src="control-admin.js?v=1"></script>
 <script src="fun-admin.js?v=1"></script>
+<script src="animals-admin.js?v=1"></script>
 </body>
 </html>
