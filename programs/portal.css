@@ -93,3 +93,8 @@ td.ltr{direction:ltr;text-align:left;color:var(--mut)}
 .rcard .ric{position:absolute;inset-inline-start:20px;top:22px;width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:28px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
 .rcard .hd:before{content:"";position:absolute;right:-30px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
 .rcard .ft{flex:1;align-content:flex-start}
+
+/* قسم مرصد الخريج الزراعي */
+.msec{margin:34px 0 14px;padding:16px 20px;border-radius:20px;background:linear-gradient(120deg,#ecfdf5,#fef9c3);border:1px solid #d9f2c4}
+.msec h2{margin:0;font:700 26px Amiri,serif;color:#0f5132}.msec .note{margin:2px 0 0}
+.mcards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.mcards .pcard h3{font-size:20px}
