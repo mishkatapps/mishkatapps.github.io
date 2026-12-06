@@ -257,7 +257,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
       <a class="btn sm" href="agri-jobs/index.html" target="_blank">↗ فتح في صفحة مستقلة</a>
       
     </div>
-    <iframe id="jFrame" title="رصد وظائف خريجي الزراعة" style="width:100%;height:calc(100vh - 210px);min-height:560px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
+    <iframe id="jFrame" data-fit="1" scrolling="no" title="مرصد الخريج الزراعي" style="width:100%;height:900px;min-height:560px;display:block;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
   </section>
   <section class="panel" id="pA" hidden>
     <div id="aBody"><div class="empty-st">افتح هذا التبويب لإدارة حيوانات فرحة</div></div>
@@ -353,7 +353,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.tab === 's' && window.mkStickers) mkStickers.open();
   if (b.dataset.tab === 'p' && window.mkPricing) mkPricing.open();
   if (b.dataset.tab === 'a' && window.mkAnimals) mkAnimals.open();
-  if (b.dataset.tab === 'j') { const fr = $('#jFrame'); if (!fr.src) fr.src = 'agri-jobs/index.html?v=1'; }
+  if (b.dataset.tab === 'j') { const fr = $('#jFrame'); if (!fr.src) { fr.onload = () => { try { const d = fr.contentDocument, fit = () => { fr.style.height = Math.max(560, Math.ceil(d.body.getBoundingClientRect().height)) + 'px'; }; fit(); new ResizeObserver(fit).observe(d.body); } catch (x) {} }; fr.src = 'agri-jobs/index.html?v=2'; } }
   if (b.dataset.tab === 'g' && window.mkPortal) mkPortal.open();
   if (b.dataset.tab === 'm' && !M.loaded) loadMail();
 });

@@ -176,7 +176,17 @@
     const src = MIRSAD_URL + (m.file ? m.file : 'index.html#' + m.id);
     app.innerHTML = '<div class="hello" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>' + m.icon + ' ' + esc(m.t) + '</h2>' +
       '<span style="display:flex;gap:8px"><a class="btn sm" href="' + src + '" target="_blank" rel="noopener">↗ صفحة مستقلة</a><a class="btn sm" href="#/">↩ البرامج</a></span></div>' +
-      '<iframe title="' + esc(m.t) + '" src="' + src + '" style="width:100%;height:calc(100vh - 170px);min-height:520px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.12)"></iframe>';
+      '<iframe title="' + esc(m.t) + '" src="' + src + '"' + (m.file ? '' : ' data-fit="1" scrolling="no"') + ' style="width:100%;height:' + (m.file ? 'calc(100vh - 170px)' : '900px') + ';min-height:520px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.12);display:block"></iframe>';
+    if (!m.file) fitFrame(app.querySelector('iframe'));
+  }
+  /* يجعل ارتفاع الإطار مساويًا لمحتواه (الملف من نفس الموقع) فتختفي أشرطة التمرير الداخلية */
+  function fitFrame(f) {
+    f.addEventListener('load', () => {
+      try {
+        const d = f.contentDocument, fit = () => { f.style.height = Math.max(520, Math.ceil(d.body.getBoundingClientRect().height)) + 'px'; };
+        fit(); new ResizeObserver(fit).observe(d.body); setTimeout(fit, 600);
+      } catch (e) { f.removeAttribute('scrolling'); f.style.height = 'calc(100vh - 170px)'; }
+    });
   }
 
   function renderHome() {

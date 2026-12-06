@@ -9,6 +9,7 @@
 :root{--ink:#14232b;--mut:#5a6b75;--bg:#f4f7f2;--card:#fff;--line:#e3ebe4;
 --c1:#0f766e;--c2:#059669;--c3:#d97706;--c4:#e0533d;--c5:#7c3aed;--c6:#2563eb;--c7:#db2777;--c8:#0891b2;--gold:#f2c14e}
 *{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}
+html.inframe,html.inframe body{overflow:hidden}html.inframe nav.tabs{position:static}
 body{font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
 a{color:var(--c6)}
 .hero{position:relative;overflow:hidden;color:#fff;padding:26px 22px 22px;background:linear-gradient(125deg,#073b3a 0%,#0f766e 38%,#059669 70%,#84cc16 100%)}
@@ -22,7 +23,7 @@ a{color:var(--c6)}
 .hero p{margin:2px 0 0;color:#e2f7ef;font-size:15px}
 .hero .meta{margin-inline-start:auto;font-size:13px;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:999px}
 nav.tabs{position:sticky;top:0;z-index:5;background:rgba(244,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.tabs .in{max-width:1240px;margin:0 auto;display:flex;gap:6px;padding:10px 16px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 16px}
 nav.tabs button{flex:0 0 auto;border:0;cursor:pointer;font:700 14.5px Tajawal,sans-serif;padding:8px 14px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line) inset;transition:.15s}
 nav.tabs button:hover{transform:translateY(-1px)}
 nav.tabs button.on{color:#fff;background:var(--tc);box-shadow:0 6px 16px -6px var(--tc)}
