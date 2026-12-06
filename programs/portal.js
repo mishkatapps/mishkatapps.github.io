@@ -35,7 +35,9 @@
   function log(action, item, detail) { rpc('portal_log', { p_action: action, p_item: item || null, p_detail: detail || null }).catch(() => {}); }
 
   /* ---------- الحالة ---------- */
-  const S = { name: '', content: null, prog: null, deg: 'master' };
+  const S = { name: '', content: null, prog: null, deg: 'master', cfg: { hidden: [], reports: [] } };
+  // البرامج الظاهرة فقط (المدير يحذف برنامجاً من البوابة عبر portal-settings.json دون مسح ملفاته)
+  const progs = () => S.content.programs.filter(p => !(S.cfg.hidden || []).includes(p.id));
 
   async function boot() {
     loading('جارٍ فتح بوابة البرامج…');
@@ -103,6 +105,7 @@
         const r = await fetch(url, { cache: 'no-store' });
         if (!r.ok) throw new Error('تعذر تحميل محتوى البرامج (' + r.status + '). ربما لم تُرفع الملفات بعد.');
         S.content = await r.json();
+        try { const c = await fetch(await signedUrl('portal-settings.json'), { cache: 'no-store' }); if (c.ok) S.cfg = Object.assign({ hidden: [], reports: [] }, await c.json()); } catch (e) {}
       }
       route();
     } catch (e) { renderError(e); }
@@ -120,9 +123,11 @@
   let lastLogged = '';
   function route() {
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-    const prog = S.content.programs.find(p => p.id === parts[0]);
+    const prog = progs().find(p => p.id === parts[0]);
+    const rep = parts[0] === 'r' && (S.cfg.reports || []).find(r => r.id === parts[1]);
     const key = location.hash || '#/';
-    if (key !== lastLogged) { lastLogged = key; log('view', prog ? (prog.id + '/' + (parts[1] || 'overview')) : 'home'); }
+    if (key !== lastLogged) { lastLogged = key; log('view', rep ? 'report/' + rep.id : prog ? (prog.id + '/' + (parts[1] || 'overview')) : 'home'); }
+    if (rep) { window.scrollTo({ top: 0 }); return renderReport(rep); }
     if (!prog) return renderHome();
     S.prog = prog; applyTheme(prog.theme);
     renderProgram(prog, parts[1] || 'overview', parts[2]);
@@ -137,13 +142,33 @@
   function renderHome() {
     app.innerHTML = '<div class="hello"><h2>بوابة البرامج</h2></div>' +
       '<p class="note" style="margin-top:-10px">اختر البرنامج للاطلاع على رؤيته وخططه ومقرراته وملفاته والعرض التقديمي.</p>' +
-      '<div class="pcards">' + S.content.programs.map(p => {
+      '<div class="pcards">' + progs().map(p => {
         const d = p.degrees;
         return '<a class="pcard" href="#/' + p.id + '"><div class="hd" style="background:linear-gradient(120deg,' + p.theme.primary + ',' + p.theme.primary2 + ')">' +
           '<h3>' + esc(p.name) + '</h3><div class="en">' + esc(p.nameEn) + '</div></div>' +
           '<div class="ft">' + ['diploma', 'master', 'phd'].map(k => '<span class="chip" style="background:' + p.theme.pale + ';color:' + p.theme.ink + '">' + esc(d[k].name) + ' · ' + d[k].hours + ' ساعة</span>').join('') +
           '<span class="chip" style="background:' + p.theme.soft + ';color:' + p.theme.ink + '">' + p.library.length + ' ملفاً</span></div></a>';
-      }).join('') + '</div>';
+      }).join('') + (S.cfg.reports || []).map(r =>
+        '<a class="pcard" href="#/r/' + esc(r.id) + '"><div class="hd" style="background:linear-gradient(120deg,#123e35,#14836d)">' +
+          '<h3>' + esc(r.title) + '</h3><div class="en">تقرير</div></div>' +
+          '<div class="ft"><span class="chip" style="background:#e7f2ec;color:#123e35">📊 تقرير تفاعلي</span>' +
+          (r.updated ? '<span class="chip" style="background:#e7f2ec;color:#123e35">آخر تحديث ' + esc(new Date(r.updated).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })) + '</span>' : '') + '</div></a>').join('') + '</div>';
+  }
+
+  /* تقرير HTML مرفوع من لوحة المدير: يُعرض داخل إطار معزول */
+  async function renderReport(r) {
+    app.innerHTML = '<div class="hello" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>' + esc(r.title) + '</h2><a class="btn sm" href="#/">↩ البرامج</a></div>' +
+      '<div class="loading"><div class="spin"></div>جارٍ تحميل التقرير…</div>';
+    try {
+      const res = await fetch(await signedUrl(r.file), { cache: 'no-store' });
+      if (!res.ok) throw new Error('تعذر تحميل التقرير (' + res.status + ')');
+      const html = await res.text();
+      const f = document.createElement('iframe');
+      f.title = r.title; f.setAttribute('sandbox', 'allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox');
+      f.style.cssText = 'width:100%;height:calc(100vh - 170px);min-height:520px;border:1px solid #d9e5df;border-radius:14px;background:#fff';
+      f.srcdoc = html;
+      app.querySelector('.loading').replaceWith(f);
+    } catch (e) { renderError(e); }
   }
 
   const SECTIONS = [['overview', 'نظرة عامة'], ['courses', 'الخطط والمقررات'], ['outcomes', 'مخرجات التعلم'], ['feasibility', 'الجدوى والتوظيف'],

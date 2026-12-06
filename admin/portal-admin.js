@@ -77,6 +77,8 @@
   const itemName = it => {
     if (!it) return '';
     if (titles[it]) return titles[it];
+    const rp = /^report\/(.+)$/.exec(it), rr = rp && cfg && cfg.reports.find(r => r.id === rp[1]);
+    if (rp) return 'تقرير: ' + (rr ? rr.title : rp[1]);
     const m = it.match(/^(agri|proj)\/(.+)$/);
     const sec = { overview: 'نظرة عامة', courses: 'الخطط والمقررات', outcomes: 'مخرجات التعلم', feasibility: 'الجدوى والتوظيف', research: 'الموضوعات البحثية', presentation: 'العرض التقديمي', library: 'مكتبة الملفات' };
     if (m && titles[m[1]]) return titles[m[1]] + ' › ' + (sec[m[2]] || m[2]);
@@ -101,6 +103,7 @@
       '<div class="box"><h3>ملفات البرامج</h3><p style="font-size:14px">اختر مجلد <b>«بوابة البرامج - ملفات الرفع»</b> كاملاً من جهازك لرفعه أو تحديثه (يستبدل الملفات الموجودة بالأسماء نفسها).</p>' +
       '<input type="file" id="gDir" webkitdirectory directory multiple hidden><div class="ra"><button class="btn sm" id="gPick">📁 اختيار المجلد ورفعه</button><span id="gUp" style="font-size:13px;color:var(--mut)"></span></div>' +
       '<div id="gBar" hidden style="height:10px;background:#f1ead8;border-radius:8px;overflow:hidden;margin-top:8px"><i style="display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2))"></i></div></div></div>' +
+      '<div class="box" id="gPR" style="margin-bottom:16px"></div>' +
 
       '<div class="box" style="margin-bottom:16px"><h3>المسموح لهم بالدخول</h3>' +
       '<form id="gAdd" class="pf"><label>الاسم<input id="gName" required maxlength="120" placeholder="مثال: د. أحمد محمد"></label>' +
@@ -150,6 +153,77 @@
     q('#fOpen').onclick = () => { rows.forEach(r => openGroups.add(gid(r))); drawLog(); };
     q('#fClose').onclick = () => { openGroups.clear(); drawLog(); };
     loadLog();
+    portalItems();
+  }
+
+  /* ---------- البرامج والتقارير المعروضة في البوابة ----------
+     تُحفظ في portal-settings.json بالمخزن نفسه، فلا تتأثر بإعادة رفع مجلد البرامج (الذي يستبدل content.json). */
+  let cfg = null;
+  async function readJson(key) {
+    const { data: d, error } = await client().storage.from(BUCKET).createSignedUrl(key, 120);
+    if (error) return null;
+    const r = await fetch(d.signedUrl, { cache: 'no-store' }); return r.ok ? r.json() : null;
+  }
+  async function saveCfg() {
+    const { error } = await client().storage.from(BUCKET).upload('portal-settings.json', new Blob([JSON.stringify(cfg, null, 1)], { type: 'application/json' }), { upsert: true, contentType: 'application/json', cacheControl: '0' });
+    if (error) throw new Error(error.message);
+  }
+  const putHtml = (key, file) => client().storage.from(BUCKET).upload(key, file, { upsert: true, contentType: 'text/html;charset=utf-8', cacheControl: '0' });
+  async function portalItems() {
+    const box = q('#gPR'); if (!box) return;
+    box.innerHTML = '<h3>📚 البرامج والتقارير في البوابة</h3><div class="loading"><div class="spin"></div>جارٍ التحميل…</div>';
+    let content = null;
+    try { content = await readJson('content.json'); } catch (x) {}
+    try { cfg = await readJson('portal-settings.json'); } catch (x) { cfg = null; }
+    cfg = Object.assign({ hidden: [], reports: [] }, cfg || {});
+    const progs = (content && content.programs) || [];
+    const row = '<div class="ra" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;gap:8px;flex-wrap:wrap">';
+    box.innerHTML = '<h3>📚 البرامج والتقارير في البوابة</h3>' +
+      '<p style="font-size:14px;color:var(--mut);margin-top:0">الحذف من البوابة يخفي البرنامج عن الزوار ولا يمسح ملفاته، ويمكن إرجاعه. إعادة رفع مجلد البرامج لا تُرجع ما حذفته ولا تمسح التقارير.</p>' +
+      '<h4 style="margin:10px 0 6px">البرامج</h4>' + (progs.length ? progs.map(p => { const off = cfg.hidden.includes(p.id);
+        return row + '<span><b' + (off ? ' style="text-decoration:line-through;color:var(--mut)"' : '') + '>' + e(p.name) + '</b> ' +
+          (off ? '<span class="chip" style="background:#fde5e1;color:#8a2e22">محذوف من البوابة</span>' : '<span class="chip" style="background:#d9f0ec;color:#17747C">ظاهر</span>') + '</span>' +
+          '<button class="btn ghost sm" data-pp="' + e(p.id) + '">' + (off ? '↩ إرجاعه للبوابة' : '🗑️ حذف من البوابة') + '</button></div>'; }).join('') : '<p style="color:var(--mut)">لم يُرفع محتوى البرامج بعد.</p>') +
+      '<h4 style="margin:16px 0 6px">التقارير</h4>' + (cfg.reports.length ? cfg.reports.map((r, i) =>
+        row + '<span><b>' + e(r.title) + '</b> <small style="color:var(--mut)">· آخر تحديث ' + fmt(r.updated) + '</small></span>' +
+        '<span class="ra" style="gap:6px"><button class="btn ghost sm" data-rv="' + i + '">فتح</button><button class="btn ghost sm" data-ru="' + i + '">استبدال الملف</button><button class="btn ghost sm" data-rd="' + i + '">حذف</button></span></div>').join('') : '<p style="color:var(--mut)">لا توجد تقارير بعد.</p>') +
+      '<form id="gRep" class="pf" style="margin-top:12px"><label>عنوان التقرير<input id="gRT" required maxlength="120" placeholder="مثال: وظائف خريجي كليات الزراعة في مصر"></label>' +
+      '<label>ملف التقرير (HTML)<input type="file" id="gRF" accept=".html,.htm" required></label><div class="ra"><button class="btn sm">➕ إضافة التقرير</button></div></form>' +
+      '<input type="file" id="gRU" accept=".html,.htm" hidden>';
+    const save = async (msg) => { try { await saveCfg(); say(msg); } catch (x) { say('تعذر الحفظ: ' + x.message); } portalItems(); };
+    box.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => {
+      const id = b.dataset.pp, p = progs.find(x => x.id === id), off = cfg.hidden.includes(id);
+      if (!confirm(off ? 'إرجاع «' + p.name + '» للبوابة؟' : 'حذف «' + p.name + '» من البوابة؟\n\nمش هيظهر للزوار، وملفاته هتفضل محفوظة ويمكن إرجاعه من هنا.')) return;
+      cfg.hidden = off ? cfg.hidden.filter(x => x !== id) : cfg.hidden.concat(id);
+      save(off ? 'رجع البرنامج للبوابة ✓' : 'اتحذف البرنامج من البوابة ✓');
+    });
+    q('#gRep').onsubmit = async ev => {
+      ev.preventDefault();
+      const f = q('#gRF').files[0], title = q('#gRT').value.trim(); if (!f || !title) return;
+      const id = 'r' + Date.now().toString(36), key = 'reports/' + id + '.html';
+      const { error } = await putHtml(key, f); if (error) return say('تعذر رفع التقرير: ' + error.message);
+      cfg.reports.push({ id, title, file: key, updated: new Date().toISOString() });
+      save('أُضيف التقرير ✓');
+    };
+    box.querySelectorAll('[data-rv]').forEach(b => b.onclick = async () => {
+      const r = cfg.reports[+b.dataset.rv], w = window.open('', '_blank');
+      try { const { data: d } = await client().storage.from(BUCKET).createSignedUrl(r.file, 120); const t = await (await fetch(d.signedUrl, { cache: 'no-store' })).text();
+        w.location = URL.createObjectURL(new Blob([t], { type: 'text/html' })); } catch (x) { if (w) w.close(); say('تعذر فتح التقرير: ' + x.message); }
+    });
+    let repl = -1;
+    box.querySelectorAll('[data-ru]').forEach(b => b.onclick = () => { repl = +b.dataset.ru; q('#gRU').click(); });
+    q('#gRU').onchange = async ev => {
+      const f = ev.target.files[0]; ev.target.value = ''; const r = cfg.reports[repl]; if (!f || !r) return;
+      if (!confirm('استبدال ملف «' + r.title + '» بالملف ' + f.name + '؟')) return;
+      const { error } = await putHtml(r.file, f); if (error) return say('تعذر الرفع: ' + error.message);
+      r.updated = new Date().toISOString(); save('اتحدّث التقرير ✓');
+    };
+    box.querySelectorAll('[data-rd]').forEach(b => b.onclick = async () => {
+      const i = +b.dataset.rd, r = cfg.reports[i];
+      if (!confirm('حذف التقرير «' + r.title + '» نهائياً؟\n\nالملف هيتمسح من المخزن ومفيش رجوع فيه.')) return;
+      await client().storage.from(BUCKET).remove([r.file]);
+      cfg.reports.splice(i, 1); save('اتحذف التقرير ✓');
+    });
   }
 
   /* ---------- الاستيراد من Excel ---------- */
@@ -336,7 +410,7 @@
     await Promise.all([worker(), worker(), worker(), worker()]);
     lab.textContent = failed.length ? ('اكتمل مع ' + failed.length + ' خطأ') : ('✓ رُفعت ' + done + ' ملفاً');
     if (failed.length) alert('لم تُرفع هذه الملفات:\n' + failed.slice(0, 15).join('\n'));
-    titles = {}; await loadTitles();
+    titles = {}; await loadTitles(); portalItems();
   }
 
   /* محاكاة محلية للاختبار (localhost + ?mock فقط) */
