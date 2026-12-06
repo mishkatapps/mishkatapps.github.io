@@ -1,5 +1,6 @@
 (function(){
 const A=window.AGRI, IM=window.AGRI_IMGS||{};
+try{if(window.frameElement&&window.frameElement.dataset.fit)document.documentElement.classList.add('inframe')}catch(e){}
 const img=p=>IM[p]||p;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>n==null?'—':Number(n).toLocaleString('ar-EG');
@@ -28,7 +29,7 @@ const PAGES=[
 const main=document.getElementById('main'),tabs=document.getElementById('tabs');
 PAGES.forEach(([id,t,c])=>{tabs.insertAdjacentHTML('beforeend','<button data-p="'+id+'" style="--tc:'+c+'">'+t+'</button>');main.insertAdjacentHTML('beforeend','<section class="pg" id="p_'+id+'" style="--tc:'+c+'"></section>')});
 const built={};
-function go(id){document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));document.querySelectorAll('section.pg').forEach(s=>s.classList.toggle('on',s.id==='p_'+id));if(!built[id]){built[id]=1;R[id](document.getElementById('p_'+id))}window.scrollTo({top:0,behavior:'smooth'})}
+function go(id){document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));document.querySelectorAll('section.pg').forEach(s=>s.classList.toggle('on',s.id==='p_'+id));if(!built[id]){built[id]=1;R[id](document.getElementById('p_'+id))}if(window.frameElement){try{window.frameElement.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}else window.scrollTo({top:0,behavior:'smooth'})}
 tabs.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.p)};
 main.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}});
 const H=(t,lead)=>'<h2><span class="dot"></span>'+t+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'');
