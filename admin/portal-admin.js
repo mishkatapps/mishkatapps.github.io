@@ -186,7 +186,8 @@
           '<button class="btn ghost sm" data-pp="' + e(p.id) + '">' + (off ? '↩ إرجاعه للبوابة' : '🗑️ حذف من البوابة') + '</button></div>'; }).join('') : '<p style="color:var(--mut)">لم يُرفع محتوى البرامج بعد.</p>') +
       '<h4 style="margin:16px 0 6px">التقارير</h4>' + (cfg.reports.length ? cfg.reports.map((r, i) =>
         row + '<span><b>' + e(r.title) + '</b> <small style="color:var(--mut)">· آخر تحديث ' + fmt(r.updated) + '</small></span>' +
-        '<span class="ra" style="gap:6px"><button class="btn ghost sm" data-rv="' + i + '">فتح</button><button class="btn ghost sm" data-ru="' + i + '">استبدال الملف</button><button class="btn ghost sm" data-rd="' + i + '">حذف</button></span></div>').join('') : '<p style="color:var(--mut)">لا توجد تقارير بعد.</p>') +
+        '<span class="ra" style="gap:6px"><button class="btn ghost sm" data-re="' + i + '">🎨 الاسم والشكل</button><button class="btn ghost sm" data-rv="' + i + '">فتح</button><button class="btn ghost sm" data-ru="' + i + '">استبدال الملف</button><button class="btn ghost sm" data-rd="' + i + '">حذف</button></span></div>').join('') : '<p style="color:var(--mut)">لا توجد تقارير بعد.</p>') +
+      '<div class="ra" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn sm" id="gMirsad">🌾 نشر / تحديث «مرصد الخريج الزراعي» في البوابة</button><small style="color:var(--mut)">يأخذ أحدث نسخة من الموقع (admin/agri-jobs) ويضعها في البوابة باسمها وألوانها.</small></div><div id="gRE"></div>' +
       '<form id="gRep" class="pf" style="margin-top:12px"><label>عنوان التقرير<input id="gRT" required maxlength="120" placeholder="مثال: وظائف خريجي كليات الزراعة في مصر"></label>' +
       '<label>ملف التقرير (HTML)<input type="file" id="gRF" accept=".html,.htm" required></label><div class="ra"><button class="btn sm">➕ إضافة التقرير</button></div></form>' +
       '<input type="file" id="gRU" accept=".html,.htm" hidden>';
@@ -209,6 +210,39 @@
       const r = cfg.reports[+b.dataset.rv], w = window.open('', '_blank');
       try { const { data: d } = await client().storage.from(BUCKET).createSignedUrl(r.file, 120); const t = await (await fetch(d.signedUrl, { cache: 'no-store' })).text();
         w.location = URL.createObjectURL(new Blob([t], { type: 'text/html' })); } catch (x) { if (w) w.close(); say('تعذر فتح التقرير: ' + x.message); }
+    });
+    /* مرصد الخريج الزراعي: نشر أو تحديث بضغطة */
+    const MIRSAD = { key: 'mirsad', title: 'مرصد الخريج الزراعي', subtitle: 'من المدرّج إلى سوق العمل — الكليات والخريجون والوظائف', icon: '🌾',
+      colors: ['#0f766e', '#84cc16'], chips: ['📊 تقرير تفاعلي', '🎓 31 كلية ومعهدًا', '🏭 48 إعلانًا', '🏛️ 7 جهات حكومية', '🖼️ 15 صورة'] };
+    q('#gMirsad').onclick = async () => {
+      let ex = cfg.reports.find(r => r.key === 'mirsad') || cfg.reports.find(r => /خريج/.test(r.title));
+      if (!confirm(ex ? 'تحديث التقرير «' + ex.title + '» بأحدث نسخة من «مرصد الخريج الزراعي» وتغيير اسمه وشكله؟' : 'إضافة «مرصد الخريج الزراعي» إلى البوابة؟')) return;
+      try {
+        const res = await fetch('agri-jobs/index.html?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('تعذر جلب الملف من الموقع (' + res.status + ')');
+        const blob = new Blob([await res.text()], { type: 'text/html' });
+        if (!ex) { const id = 'r' + Date.now().toString(36); ex = { id, file: 'reports/' + id + '.html' }; cfg.reports.push(ex); }
+        const { error } = await putHtml(ex.file, blob); if (error) throw new Error(error.message);
+        Object.assign(ex, MIRSAD, { updated: new Date().toISOString() });
+        save('اتنشر «مرصد الخريج الزراعي» في البوابة ✓');
+      } catch (x) { say('تعذر النشر: ' + x.message); }
+    };
+    /* تعديل الاسم والوصف والأيقونة والألوان لأي تقرير */
+    const PAL = [['#0f766e', '#84cc16', 'أخضر'], ['#7c3aed', '#db2777', 'بنفسجي'], ['#1d4ed8', '#06b6d4', 'أزرق'], ['#c2410c', '#f59e0b', 'برتقالي'], ['#be123c', '#fb7185', 'وردي'], ['#123e35', '#14836d', 'الافتراضي']];
+    box.querySelectorAll('[data-re]').forEach(b => b.onclick = () => {
+      const r = cfg.reports[+b.dataset.re], cur = (r.colors || []).join();
+      q('#gRE').innerHTML = '<form class="pf" id="gREf" style="margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:12px">' +
+        '<label>اسم التقرير<input id="eT" required maxlength="120" value="' + e(r.title) + '"></label>' +
+        '<label>سطر وصفي تحت الاسم<input id="eS" maxlength="140" value="' + e(r.subtitle || '') + '" placeholder="مثال: من المدرّج إلى سوق العمل"></label>' +
+        '<label>أيقونة (رمز تعبيري)<input id="eI" maxlength="4" value="' + e(r.icon || '📊') + '"></label>' +
+        '<label>الألوان<span class="ra" style="gap:6px;flex-wrap:wrap">' + PAL.map((c, k) => '<label style="display:inline-flex;gap:4px;align-items:center"><input type="radio" name="eC" value="' + k + '"' + (cur === c[0] + ',' + c[1] ? ' checked' : '') + '><span style="display:inline-block;width:46px;height:18px;border-radius:9px;background:linear-gradient(90deg,' + c[0] + ',' + c[1] + ')"></span>' + c[2] + '</label>').join('') + '</span></label>' +
+        '<div class="ra"><button class="btn sm">💾 حفظ</button><button type="button" class="btn ghost sm" id="eX">إلغاء</button></div></form>';
+      q('#eX').onclick = () => { q('#gRE').innerHTML = ''; };
+      q('#gREf').onsubmit = ev => { ev.preventDefault();
+        r.title = q('#eT').value.trim() || r.title; r.subtitle = q('#eS').value.trim(); r.icon = q('#eI').value.trim() || '📊';
+        const k = (q('input[name=eC]:checked') || {}).value; if (k != null) r.colors = PAL[+k].slice(0, 2);
+        save('اتحفظ شكل التقرير ✓'); };
+      q('#gRE').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     let repl = -1;
     box.querySelectorAll('[data-ru]').forEach(b => b.onclick = () => { repl = +b.dataset.ru; q('#gRU').click(); });

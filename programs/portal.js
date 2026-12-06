@@ -139,6 +139,17 @@
     r.setProperty('--pink', t.ink); r.setProperty('--pbg', t.bg); r.setProperty('--ppale', t.pale); r.setProperty('--psoft', t.soft);
   }
 
+  /* بطاقة تقرير ملوّنة: تقرأ subtitle وicon وcolors وchips من إعدادات التقرير إن وُجدت */
+  const RPAL = [['#0f766e', '#84cc16'], ['#7c3aed', '#db2777'], ['#1d4ed8', '#06b6d4'], ['#c2410c', '#f59e0b'], ['#be123c', '#fb7185']];
+  function reportCard(r, i) {
+    const c = (r.colors && r.colors.length === 2) ? r.colors : RPAL[i % RPAL.length];
+    const date = r.updated ? new Date(r.updated).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    const chips = (r.chips && r.chips.length ? r.chips : ['📊 تقرير تفاعلي']).concat(date ? ['🕒 ' + date] : []);
+    return '<a class="pcard rcard" href="#/r/' + esc(r.id) + '"><div class="hd" style="background:linear-gradient(125deg,' + c[0] + ',' + c[1] + ')">' +
+      '<span class="ric">' + esc(r.icon || '📊') + '</span><h3>' + esc(r.title) + '</h3><div class="en" style="direction:rtl">' + esc(r.subtitle || 'تقرير') + '</div></div>' +
+      '<div class="ft">' + chips.map(t => '<span class="chip" style="background:' + c[0] + '1a;color:' + c[0] + '">' + esc(t) + '</span>').join('') + '</div></a>';
+  }
+
   function renderHome() {
     app.innerHTML = '<div class="hello"><h2>بوابة البرامج</h2></div>' +
       '<p class="note" style="margin-top:-10px">اختر البرنامج للاطلاع على رؤيته وخططه ومقرراته وملفاته والعرض التقديمي.</p>' +
@@ -148,11 +159,7 @@
           '<h3>' + esc(p.name) + '</h3><div class="en">' + esc(p.nameEn) + '</div></div>' +
           '<div class="ft">' + ['diploma', 'master', 'phd'].map(k => '<span class="chip" style="background:' + p.theme.pale + ';color:' + p.theme.ink + '">' + esc(d[k].name) + ' · ' + d[k].hours + ' ساعة</span>').join('') +
           '<span class="chip" style="background:' + p.theme.soft + ';color:' + p.theme.ink + '">' + p.library.length + ' ملفاً</span></div></a>';
-      }).join('') + (S.cfg.reports || []).map(r =>
-        '<a class="pcard" href="#/r/' + esc(r.id) + '"><div class="hd" style="background:linear-gradient(120deg,#123e35,#14836d)">' +
-          '<h3>' + esc(r.title) + '</h3><div class="en">تقرير</div></div>' +
-          '<div class="ft"><span class="chip" style="background:#e7f2ec;color:#123e35">📊 تقرير تفاعلي</span>' +
-          (r.updated ? '<span class="chip" style="background:#e7f2ec;color:#123e35">آخر تحديث ' + esc(new Date(r.updated).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })) + '</span>' : '') + '</div></a>').join('') + '</div>';
+      }).join('') + (S.cfg.reports || []).map((r, i) => reportCard(r, i)).join('') + '</div>';
   }
 
   /* تقرير HTML مرفوع من لوحة المدير: يُعرض داخل إطار معزول */
