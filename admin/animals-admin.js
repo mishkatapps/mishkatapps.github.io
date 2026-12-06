@@ -4,7 +4,7 @@
   const FLAG = 'mk-open-animals';
   const q = s => document.querySelector(s);
   const body = () => q('#aBody');
-  let sb = null, busy = false, rows = [], filter = '';
+  let sb = null, busy = false, rows = [], filter = '', msgs = [], msgErr = '', showAll = false;
 
   // مفتاح التخزين نفسه الذي يستخدمه تبويب «سعر ميزانية البيت»: دخول واحد يكفي للتبويبين
   function client() {
@@ -40,6 +40,10 @@
         c.from('animals_pricing').select('*').maybeSingle(), c.rpc('animals_list_accounts')]);
       if (e1 || e2) return fail('تعذرت القراءة: ' + (e1 || e2).message, '<p>إن كانت الرسالة عن جدول أو دالة غير موجودة فشغّل الملف animals/supabase/animals.sql في SQL Editor لهذا المشروع أولاً.</p>');
       rows = list || [];
+      // الرسائل وإيصالات الدفع (supabase/animals-messages.sql)؛ إن لم يُشغَّل الملف بعدُ يظهر تنبيه ويعمل الباقي
+      const { data: ms, error: e3 } = await c.rpc('animals_list_messages');
+      msgs = ms || []; msgErr = e3 ? e3.message : '';
+      badge();
       render(info || {}, session.user.email || '');
     } catch (e) { fail(e.message || String(e)); }
     finally { busy = false; }
@@ -86,6 +90,7 @@
       '<div class="box"><h3>كما يظهر في اللعبة</h3><div id="aPrev"></div><p style="color:var(--mut);font-size:13px;margin-top:14px">' +
       (info.updated_at ? 'آخر تعديل: ' + esc(new Date(info.updated_at).toLocaleString('ar-EG-u-nu-latn')) : '') + '<br>متصل باسم <span dir="ltr">' + esc(email) + '</span></p></div></div>' +
 
+      '<div class="box" id="aMsgs"></div>' +
       '<div class="box"><h3>👥 حسابات Google المسموح لها</h3>' +
       '<form id="aAdd" class="pf"><label>إيميل Google<input id="aEmail" type="email" dir="ltr" required placeholder="name@gmail.com"></label>' +
       '<label>الاشتراك<select id="aPlan"><option value="month">شهر</option><option value="year">سنة</option></select></label>' +
@@ -131,6 +136,7 @@
     };
     q('#aQ').oninput = e => { filter = e.target.value.trim().toLowerCase(); list(); };
     list();
+    messages();
   }
 
   // اشتراك جديد يبدأ من نهاية الاشتراك الحالي إن كان سارياً، على ألا يتجاوز سنة من اليوم
@@ -170,6 +176,46 @@
         if (a === 'block') setAcc(r, { blocked: !r.blocked });
       };
     });
+  }
+
+  // عدد الرسائل غير المقروءة على زر التبويب
+  function badge() {
+    const tab = document.querySelector('.tab[data-tab="a"]'); if (!tab) return;
+    let b = tab.querySelector('.badge'); const n = msgs.filter(m => !m.seen).length;
+    if (!b) { b = document.createElement('span'); b.className = 'badge'; tab.append(' ', b); }
+    b.textContent = n; b.hidden = !n;
+  }
+  async function messages() {
+    const box = q('#aMsgs'); if (!box) return;
+    if (msgErr) { box.innerHTML = '<h3>📨 الرسائل وإيصالات الدفع</h3><div class="err">' + esc(msgErr) + '</div><p>شغّل الملف animals/supabase/animals-messages.sql في SQL Editor لهذا المشروع.</p>'; return; }
+    const unread = msgs.filter(m => !m.seen), shown = showAll ? msgs : unread;
+    // روابط مؤقتة لصور الإيصالات (المخزن خاص)
+    const paths = shown.filter(m => m.receipt).map(m => m.receipt), urls = {};
+    if (paths.length) { const { data } = await client().storage.from('animals-receipts').createSignedUrls(paths, 3600); (data || []).forEach(d => { if (d.signedUrl) urls[d.path] = d.signedUrl; }); }
+    box.innerHTML = '<h3>📨 الرسائل وإيصالات الدفع <span class="chip ' + (unread.length ? 'warn' : '') + '">' + unread.length + ' غير مقروءة</span></h3>' +
+      '<p><label><input type="checkbox" id="aAll"' + (showAll ? ' checked' : '') + '> عرض كل الرسائل (' + msgs.length + ')</label></p>' +
+      (shown.length ? shown.map((m, i) => { const acc = rows.find(r => r.email === m.email); const [st, cls] = acc ? stateOf(acc) : ['لا يوجد حساب بعد', ''];
+        return '<div style="display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0">' +
+          (m.receipt ? '<a href="' + esc(urls[m.receipt] || '#') + '" target="_blank" rel="noopener"><img src="' + esc(urls[m.receipt] || '') + '" alt="إيصال" style="width:140px;height:140px;object-fit:cover;border-radius:10px;border:1px solid var(--line)"></a>' : '') +
+          '<div style="flex:1;min-width:240px"><b dir="ltr">' + esc(m.email) + '</b> <span class="chip ' + cls + '">' + st + '</span> ' + (m.seen ? '<span class="chip">مقروءة</span>' : '<span class="chip warn">جديدة</span>') +
+          '<br><small style="color:var(--mut)">' + esc(new Date(m.created_at).toLocaleString('ar-EG-u-nu-latn')) + (m.plan ? ' · الاشتراك: ' + esc(m.plan) : '') + (m.receipt ? ' · 📎 إيصال' : '') + '</small>' +
+          (m.body ? '<p style="white-space:pre-line;margin:6px 0">' + esc(m.body) + '</p>' : '') +
+          '<div class="ra" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-m="month" data-i="' + i + '">تفعيل شهر</button><button class="btn sm" data-m="year" data-i="' + i + '">تفعيل سنة</button>' +
+          '<button class="btn ghost sm" data-m="seen" data-i="' + i + '">' + (m.seen ? 'غير مقروءة' : 'تمت القراءة') + '</button></div>' +
+          '<div style="display:flex;gap:6px;margin-top:6px"><input data-r="' + i + '" placeholder="رد يظهر للاعب في اللعبة" value="' + esc(m.reply || '') + '" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:14px Tajawal"><button class="btn ghost sm" data-m="reply" data-i="' + i + '">إرسال الرد</button></div>' +
+          '</div></div>'; }).join('') : '<div class="empty-st">لا توجد رسائل جديدة.</div>');
+    q('#aAll').onchange = e => { showAll = e.target.checked; messages(); };
+    box.querySelectorAll('[data-m]').forEach(b => { b.onclick = async () => {
+      const m = shown[+b.dataset.i], a = b.dataset.m; b.disabled = true;
+      if (a === 'month' || a === 'year') {
+        const acc = rows.find(r => r.email === m.email) || { email: m.email };
+        await client().rpc('animals_answer_message', { p_id: m.id, p_seen: true, p_reply: null });
+        return setAcc(acc, grant(acc, a));
+      }
+      const { error } = await client().rpc('animals_answer_message', { p_id: m.id, p_seen: a === 'seen' ? !m.seen : true, p_reply: a === 'reply' ? box.querySelector('[data-r="' + b.dataset.i + '"]').value : null });
+      if (error) { alert('لم يُحفظ: ' + error.message); b.disabled = false; return; }
+      toast('حُفظ ✓'); open();
+    }; });
   }
 
   window.mkAnimals = { open };
