@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>جهاز مستقبل مصر · وظائف خريجي الزراعة · مشكاة</title>
+<link rel="icon" type="image/png" href="../../img/favicon-admin-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head><body><main>
+
+<h2>متابعة التوظيف في جهاز مستقبل مصر للتنمية المستدامة</h2>
+<p class="lead">الجهاز أُنشئ بقرار جمهوري عام 2022 وأُعيد تنظيمه بالقانون 147 لسنة 2026 ليتبع رئاسة الجمهورية، ويقود مشروع الدلتا الجديدة (نحو 2.2 مليون فدان) ومشروعات توشكى وشرق العوينات وسيناء.</p>
+<h3>قنوات المتابعة الرسمية</h3><div class="grid g3" id="ch"></div>
+<div class="warnbox" style="margin-top:12px">⚠️ تعيد صفحات كثيرة غير رسمية («محبي جهاز مستقبل مصر»، صفحات المدن، مجموعات الوظائف) نشر إعلانات منسوبة للجهاز بأرقام واتساب مختلفة. اعتمد ما تنشره الصفحة الموثّقة وحدها، ولا تدفع أي رسوم مقابل التقديم.</div>
+<h3>الخط الزمني للإعلانات المرصودة (2024–2026)</h3><div class="timeline" id="tl"></div>
+<h3>حجم التشغيل كما صرّح به المسؤولون</h3>
+<div class="tblwrap"><table id="sc"><tr><th>التاريخ</th><th>التصريح</th><th>المصدر</th></tr></table></div>
+<p class="lead" style="font-size:13.5px">الأرقام غير متسقة لأنها تقيس أشياء مختلفة (عمالة المشروع الزراعي، عمالة الإنشاء، فرص الشركات المستثمرة). لذلك لم نرسمها على محور واحد.</p>
+<h3>قراءة في متطلبات الجهاز</h3>
+<div class="card"><ul class="clean">
+<li><b>التخصصات المطلوبة</b> تدور حول المحاصيل الحقلية الاستراتيجية (قمح، ذرة، بنجر، بطاطس)، والري المحوري، والصوب، ومحاصيل الصحراء (زيتون، تين شوكي، طبية وعطرية).</li>
+<li><b>الخبرة</b> شرط ثابت تقريبًا (من سنة إلى 7 سنوات) مع «خبرة استصلاح أراضٍ ومشروعات قومية»؛ حديث التخرج يدخل غالبًا عبر الشركات المستثمرة في الدلتا الجديدة (أكثر من 250 شركة) لا عبر الجهاز مباشرة.</li>
+<li><b>شروط متكررة:</b> تقدير «جيد» فأعلى، الموقف من التجنيد، الاستعداد للعمل في كل أنحاء الجمهورية.</li>
+<li><b>اتجاه 2026:</b> مسابقة إلكترونية موحّدة (يوليو 2026) أدخلت «تحليل البيانات» إلى جانب الهندسة الزراعية — إشارة لأهمية المهارات الرقمية.</li>
+<li><b>التدريب:</b> شراكة مع أكاديمية ITS Agro الإيطالية للتعليم الزراعي التطبيقي (حسب منشورات متداولة).</li>
+</ul></div>
+</main>
+<script src="data.js?v=1"></script><script src="common.js?v=1"></script>
+<script>
+
+const F=AGRI.foe;
+ch.innerHTML=F.channels.map(c=>'<div class="card" style="margin:0"><b><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.name)+' ↗</a></b><div class="lead" style="font-size:13.5px">'+esc(c.note)+'</div>'+(c.img?'<img class="shot" style="margin-top:8px" data-zoom="'+c.img+'" src="'+c.img+'" alt="'+esc(c.name)+'">':'')+'</div>').join('');
+tl.innerHTML=F.timeline.map(t=>'<div class="ev"><div class="d">'+esc(t.d)+' <span class="pill'+(/غير موثّق/.test(t.verified)?' r':'')+'">'+esc(t.verified)+'</span></div><div>'+esc(t.what)+'</div>'+(t.agri.length?'<div>'+t.agri.map(a=>'<span class="pill g">'+esc(a)+'</span>').join('')+(t.exp!=null?' <span class="pill">خبرة ≥ '+fmt(t.exp)+' س</span>':'')+'</div>':'')+(t.img?'<img class="shot" style="max-width:420px;margin-top:6px" data-zoom="'+t.img+'" src="'+t.img+'" alt="'+esc(t.d)+'" loading="lazy">':'')+'<div style="font-size:13px"><a href="'+esc(t.src)+'" target="_blank" rel="noopener">المصدر ↗</a></div></div>').join('');
+sc.innerHTML+=F.scale.map(s=>'<tr><td class="num">'+esc(s.d)+'</td><td>'+esc(s.v)+'</td><td><a href="'+esc(s.src)+'" target="_blank" rel="noopener">↗</a></td></tr>').join('');
+
+</script></body></html>
