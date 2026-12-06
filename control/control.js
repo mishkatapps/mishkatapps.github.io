@@ -1,6 +1,6 @@
 /* ===== بوابة الكنترول — مشكاة =====
-   الدخول بحساب Google عبر Supabase، ثم يتحقق الخادم من أن البريد ضمن الحسابات المصرّح لها
-   (تُدار من لوحة مدير مشكاة ← تبويب «بوابة الكنترول»). رابط التطبيق لا يُرسَل إلا للمصرّح لهم. */
+   الوضع الافتراضي «دخول مباشر»: تُحوِّل البوابة الزائر فورًا إلى صفحة دخول تطبيق الكنترول، ويتولى التطبيق نفسه التحقق.
+   ويمكن من لوحة مدير مشكاة ← تبويب «بوابة الكنترول» الرجوع إلى وضع «الدخول بحساب Google المصرّح له». */
 (function () {
   'use strict';
   const SB_URL = 'https://uakmtakkctlkjvuityug.supabase.co';
@@ -27,13 +27,20 @@
     if (error) throw new Error(error.message);
     return data;
   }
+  const DEFAULT_APP = 'https://studyplanmang2026-star.github.io/Postgraduate-Control/'; // يُستخدم فقط قبل تشغيل control_portal_direct.sql
   const FRESH = 'mk-control-fresh';   // يُضبط قبل الذهاب إلى Google ليُسجَّل «دخول» مرة واحدة عند العودة
 
   async function boot() {
-    loading('جارٍ فتح بوابة الكنترول…');
+    loading('جارٍ فتح تطبيق الكنترول…');
     try {
-      const visible = await rpc('control_portal_status');
-      if (!visible) return renderClosed();
+      let entry;
+      try { entry = await rpc('control_portal_entry', { p_ua: navigator.userAgent }); }
+      catch (err) {
+        if (!/control_portal_entry|schema cache|does not exist|could not find/i.test(err.message || '')) throw err;
+        entry = (await rpc('control_portal_status')) ? { visible: true, direct: true, app_url: DEFAULT_APP } : { visible: false };
+      }
+      if (!entry || !entry.visible) return renderClosed();
+      if (entry.direct && entry.app_url) return goDirect(entry);
       const c = client();
       const { data: { session } } = await c.auth.getSession();
       if (/[?&](code|error)=/.test(location.search)) history.replaceState(null, '', location.pathname);
@@ -50,6 +57,19 @@
     }
   }
 
+  /* الدخول المباشر: تحويل فوري، أو بعد ثوانٍ إن كان هناك تنبيه يجب أن يُقرأ */
+  function goDirect(entry) {
+    setHeader('');
+    const url = entry.app_url;
+    if (!entry.notice) { loading('جارٍ التوجيه إلى صفحة دخول تطبيق الكنترول…'); location.replace(url); return; }
+    let n = 8;
+    app.innerHTML = '<div class="ccard"><div class="hd"><h2>منظومة كنترول الدراسات العليا</h2><p>ستنتقل الآن إلى صفحة الدخول في تطبيق الكنترول</p></div>' +
+      '<div class="bd"><div class="notice">' + esc(entry.notice) + '</div>' +
+      '<a class="btn p" id="goNow" href="' + esc(url) + '">🎓 الدخول إلى تطبيق الكنترول</a>' +
+      '<p class="note" style="margin-top:12px">التحويل تلقائي بعد <b id="cd">' + n + '</b> ثوانٍ.</p></div></div>';
+    const t = setInterval(() => { n--; const c = $('#cd'); if (c) c.textContent = n; if (n <= 0) { clearInterval(t); location.replace(url); } }, 1000);
+    $('#goNow').onclick = ev => { ev.preventDefault(); clearInterval(t); location.replace(url); };
+  }
   function setHeader(name) {
     $('#who').hidden = !name; $('#outBtn').hidden = !name;
     if (name) $('#who').textContent = 'مرحباً، ' + name;
@@ -109,6 +129,7 @@
     let signed = mode !== 'out';
     const api = {
       control_portal_status: () => true,
+      control_portal_entry: () => mode === 'direct' ? { visible: true, direct: true, app_url: 'https://studyplanmang2026-star.github.io/Postgraduate-Control/', notice: 'رصد درجات الفصل الأول يُغلق يوم 20 ديسمبر.' } : { visible: true, direct: false },
       control_portal_me: () => mode === 'denied' ? { ok: false, reason: 'denied', email: 'someone.else@gmail.com' }
         : { ok: true, name: 'د. أحمد محمد', email: 'ahmed.mohamed@gmail.com', app_url: 'https://studyplanmang2026-star.github.io/Postgraduate-Control/', notice: 'رصد درجات الفصل الأول يُغلق يوم 20 ديسمبر.' },
       control_portal_log: () => true,

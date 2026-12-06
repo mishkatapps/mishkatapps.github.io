@@ -1,5 +1,6 @@
 /* ===== لوحة مدير مشكاة — تبويب «بوابة الكنترول» =====
-   إظهار البوابة أو إخفاؤها، رابط تطبيق الكنترول وتنبيه للمستخدمين، حسابات Google المصرّح لها، وسجل الدخول.
+   إظهار البوابة أو إخفاؤها، طريقة الدخول (مباشر إلى التطبيق أو بحساب Google)، رابط التطبيق وتنبيه للمستخدمين،
+   حسابات Google المصرّح لها (لوضع Google فقط)، وسجل النشاط. كل منطقة لها ألوانها.
    يعمل بالدخول نفسه المستخدم في تبويبي «سعر ميزانية البيت» و«بوابة البرامج» (صاحب التطبيق فقط). */
 (function () {
   'use strict';
@@ -24,7 +25,20 @@
   async function rpc(n, a) { const { data, error } = await client().rpc(n, a || {}); if (error) throw new Error(error.message); return data; }
   const loading = t => { body().innerHTML = '<div class="loading"><div class="spin"></div>' + e(t) + '</div>'; };
   const fmt = d => d ? new Date(d).toLocaleString('ar-EG-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
-  const ACTIONS = { login: 'تسجيل دخول', denied: 'محاولة من حساب غير مصرّح', open_app: 'فتح التطبيق', logout: 'خروج' };
+  const ACTIONS = { visit: 'زيارة مباشرة (تحويل إلى التطبيق)', login: 'تسجيل دخول بحساب Google', denied: 'محاولة من حساب غير مصرّح', open_app: 'فتح التطبيق', logout: 'خروج' };
+  /* ألوان مناطق التبويب: لكل منطقة خلفية ولون كتابة وحدود خاصة بها */
+  const ZONES_CSS = '<style id="cZones">' +
+    '#pC .cz{border:2px solid var(--zb);background:var(--zbg);color:var(--zt);border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 6px 18px -12px var(--zb)}' +
+    '#pC .cz>h3{color:var(--zt);margin:0 0 10px;padding-bottom:8px;border-bottom:2px dashed var(--zb);display:flex;align-items:center;gap:8px}' +
+    '#pC .cz p,#pC .cz label{color:var(--zt)}#pC .cz input,#pC .cz textarea,#pC .cz select{background:#fff;color:#1d2433;border:1px solid var(--zb)}' +
+    '#pC .cz .tw-m{background:#fff;border:1px solid var(--zb);border-radius:12px}#pC .cz .gt th{background:var(--zbg);color:var(--zt)}' +
+    '#pC .cz .btn.ghost{background:#fff;border-color:var(--zb);color:var(--zt)}#pC .cz .btn:not(.ghost){background:var(--zt);color:#fff;border-color:var(--zt)}' +
+    '#pC .cz0{--zbg:#ecfeff;--zt:#155e75;--zb:#67e8f9}#pC .cz1{--zbg:#eff6ff;--zt:#1e3a8a;--zb:#93c5fd}#pC .cz2{--zbg:#fefce8;--zt:#713f12;--zb:#fcd34d}' +
+    '#pC .cz3{--zbg:#ecfdf5;--zt:#065f46;--zb:#6ee7b7}#pC .cz4{--zbg:#faf5ff;--zt:#581c87;--zb:#d8b4fe}#pC .cz5{--zbg:#fff1f2;--zt:#881337;--zb:#fda4af}#pC .cz6{--zbg:#f8fafc;--zt:#334155;--zb:#cbd5e1}' +
+    '#pC .cz .kpis{margin:0}#pC .mode{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:6px 0 12px}' +
+    '#pC .mode label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--zb);border-radius:14px;padding:12px;cursor:pointer}' +
+    '#pC .mode label.on{border-color:var(--zt);box-shadow:0 0 0 3px var(--zbg) inset,0 0 0 1px var(--zt)}#pC .mode b{display:block;font-size:15.5px}#pC .mode small{color:#475569}' +
+    '#pC .grid2 .cz{margin-bottom:0}#pC .grid2{margin-bottom:16px}</style>';
   const portalUrl = () => location.origin + location.pathname.replace(/admin\/?(index\.html)?$/, '') + 'control/';
   const nice = m => /duplicate|unique/i.test(m) ? 'هذا البريد مضاف من قبل' : /check constraint/i.test(m) ? 'البريد غير صالح' : m;
 
@@ -62,24 +76,35 @@
 
   function render(email) {
     const st = data.stats || {}, users = data.users || [];
-    body().innerHTML =
-      '<div class="kpis"><div class="kpi k1"><b>' + users.length + '</b><span>الحسابات المصرّح لها</span></div>' +
-      '<div class="kpi k3"><b>' + (st.logins_today || 0) + '</b><span>دخول اليوم</span></div>' +
-      '<div class="kpi k2"><b>' + (st.opens_total || 0) + '</b><span>فتح التطبيق (الإجمالي)</span></div>' +
-      '<div class="kpi k4"><b>' + (st.denied_today || 0) + '</b><span>محاولات غير مصرّح بها اليوم</span></div></div>' +
+    const hasDirect = typeof data.direct === 'boolean', direct = hasDirect ? data.direct : true;
+    body().innerHTML = ZONES_CSS +
+      '<div class="cz cz0"><h3>📈 نظرة سريعة</h3><div class="kpis">' + (direct
+        ? '<div class="kpi k1"><b>' + (st.visits_today || 0) + '</b><span>زيارات مباشرة اليوم</span></div>' +
+          '<div class="kpi k2"><b>' + (st.visits_total || 0) + '</b><span>زيارات مباشرة (الإجمالي)</span></div>'
+        : '<div class="kpi k1"><b>' + users.length + '</b><span>الحسابات المصرّح لها</span></div>' +
+          '<div class="kpi k3"><b>' + (st.logins_today || 0) + '</b><span>دخول اليوم</span></div>' +
+          '<div class="kpi k2"><b>' + (st.opens_total || 0) + '</b><span>فتح التطبيق (الإجمالي)</span></div>' +
+          '<div class="kpi k4"><b>' + (st.denied_today || 0) + '</b><span>محاولات غير مصرّح بها اليوم</span></div>') + '</div></div>' +
 
-      '<div class="grid2"><div class="box"><h3>ظهور بوابة الكنترول</h3>' +
-      '<p>الحالة الآن: <b style="color:' + (data.visible ? '#15803d' : '#b42626') + '">' + (data.visible ? '✅ ظاهرة — يظهر رابطها في الموقع ويدخلها المصرّح لهم' : '⛔ مخفية — لا يظهر الرابط ولا يمكن الدخول') + '</b></p>' +
+      '<div class="cz cz3"><h3>🚪 طريقة الدخول إلى تطبيق الكنترول</h3>' +
+      (hasDirect ? '' : '<div class="err" style="margin-bottom:10px">لتفعيل التحكم في هذا الإعداد وتسجيل الزيارات: في Supabase افتح مشروع <b>mishkatapps-budget</b> ← SQL Editor، والصق محتوى الملف <b dir="ltr">supabase/control_portal_direct.sql</b> من مستودع الموقع ثم Run. وإلى أن يتم ذلك تعمل البوابة بالدخول المباشر على الرابط الافتراضي.</div>') +
+      '<div class="mode">' +
+      '<label class="' + (direct ? 'on' : '') + '"><input type="radio" name="cMode" value="1"' + (direct ? ' checked' : '') + (hasDirect ? '' : ' disabled') + '><span><b>⚡ مباشر (موصى به)</b><small>من يختار «بوابة الكنترول» في موقع مشكاة ينتقل فورًا إلى صفحة دخول تطبيق الكنترول، دون حساب Google.</small></span></label>' +
+      '<label class="' + (direct ? '' : 'on') + '"><input type="radio" name="cMode" value="0"' + (direct ? '' : ' checked') + (hasDirect ? '' : ' disabled') + '><span><b>🔐 بحساب Google المصرّح له</b><small>الطريقة السابقة: لا يظهر رابط التطبيق إلا لمن أُضيف بريده في قائمة الحسابات أدناه.</small></span></label></div>' +
+      '<div class="ra"><button class="btn sm" id="cMode"' + (hasDirect ? '' : ' disabled') + '>حفظ طريقة الدخول</button></div></div>' +
+
+      '<div class="grid2"><div class="cz cz1"><h3>👁️ ظهور بوابة الكنترول</h3>' +
+      '<p>الحالة الآن: <b style="color:' + (data.visible ? '#15803d' : '#b42626') + '">' + (data.visible ? '✅ ظاهرة — يظهر رابطها في الموقع' + (direct ? ' وتنقل الزائر مباشرة إلى التطبيق' : ' ويدخلها المصرّح لهم') : '⛔ مخفية — لا يظهر الرابط ولا يمكن الدخول') + '</b></p>' +
       '<div class="ra"><button class="btn sm" id="cVis">' + (data.visible ? 'إخفاء البوابة' : 'إظهار البوابة') + '</button>' +
       '<a class="btn ghost sm" href="' + e(portalUrl()) + '" target="_blank">فتح البوابة ↗</a>' +
       '<button class="btn ghost sm" id="cCopyUrl">نسخ رابط البوابة</button></div></div>' +
-      '<div class="box"><h3>إعدادات البوابة</h3><form id="cSet" class="pf">' +
-      '<label class="wide">رابط تطبيق الكنترول (لا يظهر إلا للمصرّح لهم بعد الدخول)<input id="cUrl" required dir="ltr" value="' + e(data.app_url) + '"></label>' +
-      '<label class="wide">تنبيه يظهر للمستخدمين في البوابة (اختياري)<textarea id="cNotice" rows="2" maxlength="500" placeholder="مثال: رصد درجات الفصل الأول يُغلق يوم 20 ديسمبر.">' + e(data.notice || '') + '</textarea></label>' +
+      '<div class="cz cz2"><h3>⚙️ إعدادات البوابة</h3><form id="cSet" class="pf">' +
+      '<label class="wide">رابط صفحة دخول تطبيق الكنترول<input id="cUrl" required dir="ltr" value="' + e(data.app_url) + '"></label>' +
+      '<label class="wide">تنبيه يظهر للمستخدمين قبل التحويل (اختياري — مع وجوده تُعرض البوابة ثوانٍ قبل الانتقال)<textarea id="cNotice" rows="2" maxlength="500" placeholder="مثال: رصد درجات الفصل الأول يُغلق يوم 20 ديسمبر.">' + e(data.notice || '') + '</textarea></label>' +
       '<div class="ra wide"><button class="btn sm">حفظ الإعدادات</button></div></form></div></div>' +
 
-      '<div class="box" style="margin-bottom:16px"><h3>الحسابات المصرّح لها بالدخول</h3>' +
-      '<p style="font-size:13.5px;color:var(--mut);margin:0 0 10px">أضف بريد Google لكل عضو. يدخل البوابة به فقط؛ وصلاحياته داخل تطبيق الكنترول نفسه يحددها مدير النظام من تبويب «المستخدمون والكنترولات» في التطبيق.</p>' +
+      '<div class="cz cz4"><h3>👥 الحسابات المصرّح لها (لوضع الدخول بحساب Google)</h3>' +
+      '<p style="font-size:13.5px;margin:0 0 10px">' + (direct ? '<b>الوضع الحالي مباشر، فهذه القائمة لا تُستخدم الآن.</b> تبقى محفوظة إن رجعت إلى وضع Google. ' : '') + 'صلاحيات كل عضو داخل تطبيق الكنترول نفسه يحددها مدير النظام من تبويب «المستخدمون والكنترولات» في التطبيق.</p>' +
       '<form id="cAdd" class="pf"><label>الاسم<input id="cName" required maxlength="120" placeholder="مثال: د. أحمد محمد"></label>' +
       '<label>بريد Google<input id="cEmail" required type="email" dir="ltr" placeholder="name@gmail.com"></label>' +
       '<label>ملاحظة (اختياري)<input id="cNote" maxlength="200" placeholder="الكنترول أو الصفة"></label>' +
@@ -94,15 +119,20 @@
       (users.length ? '' : '<tr><td colspan="7" style="text-align:center;color:var(--mut)">لا توجد حسابات بعد — أضف اسماً وبريداً أعلاه.</td></tr>') +
       '</tbody></table></div></div>' +
 
-      '<div class="box"><h3>سجل الدخول والنشاط</h3>' +
+      '<div class="cz cz5"><h3>🗂️ سجل الزيارات والنشاط</h3>' +
       '<div class="ra" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
       '<select id="cfU"><option value="">كل المستخدمين</option>' + users.map(u => '<option value="' + e(u.id) + '">' + e(u.name) + '</option>').join('') + '</select>' +
       '<select id="cfA"><option value="">كل الأنشطة</option>' + Object.entries(ACTIONS).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select>' +
       '<button class="btn sm" id="cfGo">عرض</button><button class="btn ghost sm" id="cfCsv">⬇ تصدير CSV</button></div>' +
       '<div id="cLog"><div class="loading"><div class="spin"></div>جارٍ تحميل السجل…</div></div></div>' +
-      '<p style="color:var(--mut);font-size:13px;margin-top:10px">متصل باسم <span dir="ltr">' + e(email) + '</span></p>';
+      '<div class="cz cz6" style="padding:10px 16px;font-size:13px">🔑 متصل باسم <span dir="ltr">' + e(email) + '</span></div>';
 
     q('#cVis').onclick = async () => { try { await rpc('control_portal_set', { p_visible: !data.visible, p_app_url: data.app_url, p_notice: data.notice }); say(data.visible ? 'أُخفيت البوابة' : 'أصبحت البوابة ظاهرة'); open(); } catch (x) { say('تعذر: ' + x.message); } };
+    body().querySelectorAll('input[name=cMode]').forEach(r => r.onchange = () => body().querySelectorAll('.mode label').forEach(l => l.classList.toggle('on', l.querySelector('input').checked)));
+    if (hasDirect) q('#cMode').onclick = async () => {
+      const v = (body().querySelector('input[name=cMode]:checked') || {}).value === '1';
+      try { await rpc('control_portal_set_direct', { p_direct: v }); say(v ? 'الدخول الآن مباشر إلى تطبيق الكنترول ✓' : 'رجع الدخول بحساب Google ✓'); open(); } catch (x) { say('تعذر: ' + x.message); }
+    };
     q('#cCopyUrl').onclick = () => navigator.clipboard.writeText(portalUrl()).then(() => say('نُسخ الرابط'));
     q('#cSet').onsubmit = async ev => {
       ev.preventDefault();
@@ -125,7 +155,7 @@
     if (!u) return;
     try {
       if (a === 'copy') {
-        await navigator.clipboard.writeText('السلام عليكم ' + u.name + '،\nيمكنك الدخول إلى «بوابة الكنترول» من الرابط:\n' + portalUrl() + '\nادخل بحساب Google: ' + u.email);
+        await navigator.clipboard.writeText('السلام عليكم ' + u.name + '،\nيمكنك الدخول إلى «بوابة الكنترول» من الرابط:\n' + portalUrl() + (data.direct === false ? '\nادخل بحساب Google: ' + u.email : '\nستنتقل مباشرة إلى صفحة دخول تطبيق الكنترول.'));
         say('نُسخت رسالة الدعوة');
       } else if (a === 'edit') {
         const name = prompt('الاسم:', u.name); if (name == null) return;
@@ -165,14 +195,15 @@
   function mockClient() {
     const users = [{ id: 'c1', name: 'د. أحمد محمد', email: 'ahmed.mohamed.control@gmail.com', active: true, note: 'كنترول الماجستير', created_at: new Date().toISOString(), last_login: new Date().toISOString(), logins: 4, opens: 3 },
       { id: 'c2', name: 'أ. منى السيد', email: 'mona.elsayed@gmail.com', active: false, note: null, created_at: new Date().toISOString(), last_login: null, logins: 0, opens: 0 }];
-    const S = { visible: true, app_url: 'https://studyplanmang2026-star.github.io/Postgraduate-Control/', notice: '' };
+    const S = { visible: true, direct: true, app_url: 'https://studyplanmang2026-star.github.io/Postgraduate-Control/', notice: '' };
     const t = m => new Date(Date.now() - m * 60e3).toISOString();
     const ev = [{ at: t(2), user_id: 'c1', user_name: 'د. أحمد محمد', email: 'ahmed.mohamed.control@gmail.com', action: 'open_app', user_agent: 'Mozilla Android' },
       { at: t(3), user_id: 'c1', user_name: 'د. أحمد محمد', email: 'ahmed.mohamed.control@gmail.com', action: 'login', user_agent: 'Mozilla Android' },
       { at: t(40), user_id: null, user_name: null, email: 'stranger@gmail.com', action: 'denied', user_agent: 'Mozilla Windows' }];
     const api = {
       is_app_owner: () => true,
-      control_portal_admin_get: () => Object.assign({}, S, { users, stats: { logins_today: 1, opens_total: 3, denied_today: 1 } }),
+      control_portal_admin_get: () => Object.assign({}, S, { users, stats: { logins_today: 1, opens_total: 3, denied_today: 1, visits_today: 5, visits_total: 42 } }),
+      control_portal_set_direct: a => { S.direct = a.p_direct; return true; },
       control_portal_set: a => { S.visible = a.p_visible; S.app_url = a.p_app_url; S.notice = a.p_notice; return true; },
       control_portal_user_save: a => { if (a.p_id) Object.assign(users.find(u => u.id === a.p_id), { name: a.p_name, email: a.p_email, active: a.p_active, note: a.p_note }); else users.unshift({ id: 'c' + Date.now(), name: a.p_name, email: a.p_email, active: true, note: a.p_note, created_at: new Date().toISOString(), logins: 0, opens: 0 }); return 'ok'; },
       control_portal_user_delete: a => { users.splice(users.findIndex(u => u.id === a.p_id), 1); return true; },
