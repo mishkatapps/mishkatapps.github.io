@@ -87,3 +87,14 @@ td.ltr{direction:ltr;text-align:left;color:var(--mut)}
 .vid .vt{padding:12px 14px}.vid .vt b{color:var(--pink);font-size:16.5px}.vid .vt p{margin:4px 0 6px;font-size:14.5px}
 @media(max-width:700px){.vids{grid-template-columns:1fr}
 .top{padding:10px 12px;gap:8px}.who,.brand span{display:none}.top .btn.sm{padding:4px 9px;font-size:12.5px}.phead:after{width:140px;height:140px;left:-70px;bottom:-90px}.phead h2{font-size:23px}.ttl h1{font-size:21px}.ttl small{display:none}.snav{top:58px}.swot{grid-template-columns:1fr}main{padding:14px 10px 30px}.sec{padding:14px}}
+
+/* بطاقات التقارير الملوّنة */
+.rcard .hd{padding-inline-start:86px;min-height:118px}
+.rcard .ric{position:absolute;inset-inline-start:20px;top:22px;width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:28px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.rcard .hd:before{content:"";position:absolute;right:-30px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14)}
+.rcard .ft{flex:1;align-content:flex-start}
+
+/* قسم مرصد الخريج الزراعي */
+.msec{margin:34px 0 14px;padding:16px 20px;border-radius:20px;background:linear-gradient(120deg,#ecfdf5,#fef9c3);border:1px solid #d9f2c4}
+.msec h2{margin:0;font:700 26px Amiri,serif;color:#0f5132}.msec .note{margin:2px 0 0}
+.mcards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.mcards .pcard h3{font-size:20px}

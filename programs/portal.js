@@ -37,7 +37,10 @@
   /* ---------- الحالة ---------- */
   const S = { name: '', content: null, prog: null, deg: 'master', cfg: { hidden: [], reports: [] } };
   // البرامج الظاهرة فقط (المدير يحذف برنامجاً من البوابة عبر portal-settings.json دون مسح ملفاته)
-  const progs = () => S.content.programs.filter(p => !(S.cfg.hidden || []).includes(p.id));
+  /* ألوان مميّزة لبعض البرامج (تتقدم على ألوان content.json) */
+  const PTHEME = [{ match: 'الإدارة البيئية المستدامة', theme: { primary: '#1e3a8a', primary2: '#0284c7', accent: '#f59e0b', ink: '#1e3a8a', bg: '#f0f7ff', pale: '#dbeafe', soft: '#bfdbfe' } }];
+  const themed = p => { const o = PTHEME.find(x => (p.name || '').includes(x.match)); if (o && !p._themed) { p.theme = Object.assign({}, p.theme, o.theme); p._themed = 1; } return p; };
+  const progs = () => S.content.programs.filter(p => !(S.cfg.hidden || []).includes(p.id)).map(themed);
 
   async function boot() {
     loading('جارٍ فتح بوابة البرامج…');
@@ -125,8 +128,10 @@
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     const prog = progs().find(p => p.id === parts[0]);
     const rep = parts[0] === 'r' && (S.cfg.reports || []).find(r => r.id === parts[1]);
+    const mir = parts[0] === 'm' && MIRSAD.find(m => m.id === parts[1]);
     const key = location.hash || '#/';
-    if (key !== lastLogged) { lastLogged = key; log('view', rep ? 'report/' + rep.id : prog ? (prog.id + '/' + (parts[1] || 'overview')) : 'home'); }
+    if (key !== lastLogged) { lastLogged = key; log('view', mir ? 'mirsad/' + mir.id : rep ? 'report/' + rep.id : prog ? (prog.id + '/' + (parts[1] || 'overview')) : 'home'); }
+    if (mir) { window.scrollTo({ top: 0 }); return renderMirsad(mir); }
     if (rep) { window.scrollTo({ top: 0 }); return renderReport(rep); }
     if (!prog) return renderHome();
     S.prog = prog; applyTheme(prog.theme);
@@ -139,6 +144,41 @@
     r.setProperty('--pink', t.ink); r.setProperty('--pbg', t.bg); r.setProperty('--ppale', t.pale); r.setProperty('--psoft', t.soft);
   }
 
+  /* بطاقة تقرير ملوّنة: تقرأ subtitle وicon وcolors وchips من إعدادات التقرير إن وُجدت */
+  const RPAL = [['#7c3aed', '#db2777'], ['#c2410c', '#f59e0b'], ['#0f766e', '#84cc16'], ['#be123c', '#fb7185'], ['#0e7490', '#2dd4bf']];
+  function reportCard(r, i) {
+    const c = (r.colors && r.colors.length === 2) ? r.colors : RPAL[i % RPAL.length];
+    const date = r.updated ? new Date(r.updated).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    const chips = (r.chips && r.chips.length ? r.chips : ['📊 تقرير تفاعلي']).concat(date ? ['🕒 ' + date] : []);
+    return '<a class="pcard rcard" href="#/r/' + esc(r.id) + '"><div class="hd" style="background:linear-gradient(125deg,' + c[0] + ',' + c[1] + ')">' +
+      '<span class="ric">' + esc(r.icon || '📊') + '</span><h3>' + esc(r.title) + '</h3><div class="en" style="direction:rtl">' + esc(r.subtitle || 'تقرير') + '</div></div>' +
+      '<div class="ft">' + chips.map(t => '<span class="chip" style="background:' + c[0] + '1a;color:' + c[0] + '">' + esc(t) + '</span>').join('') + '</div></a>';
+  }
+
+  /* مرصد الخريج الزراعي — مخرجات ثابتة على الموقع (admin/agri-jobs)، كل بطاقة تفتح قسمًا بلون مختلف */
+  const MIRSAD_URL = '../admin/agri-jobs/';
+  const MIRSAD = [
+    { id: 'home', icon: '🌾', t: 'مرصد الخريج الزراعي', s: 'الملخص وأهم النتائج', c: ['#0f766e', '#84cc16'], chips: ['📊 تقرير تفاعلي', '9 أقسام'] },
+    { id: 'col', icon: '🎓', t: 'كليات الزراعة وخريجوها', s: '31 كلية ومعهدًا · الخريجون والدراسات العليا', c: ['#6d28d9', '#c026d3'], chips: ['🎓 الكليات', '📜 الدراسات العليا'] },
+    { id: 'pdf', icon: '📄', t: 'كليات الزراعة والخريجون (PDF)', s: 'نسخة ملوّنة للطباعة والمشاركة', c: ['#be123c', '#fb7185'], chips: ['🖨️ للطباعة', '3 صفحات'], file: 'agri-colleges-graduates.pdf' },
+    { id: 'dash', icon: '📊', t: 'لوحة البيانات', s: 'رسوم بيانية للإعلانات والوظائف', c: ['#1d4ed8', '#22d3ee'], chips: ['9 رسوم'] },
+    { id: 'ads', icon: '🏭', t: 'إعلانات الشركات', s: '48 إعلانًا مصنّفًا مع لقطاتها', c: ['#047857', '#10b981'], chips: ['🔎 فرز وبحث'] },
+    { id: 'phr', icon: '🔍', t: 'تفكيك عبارات الإعلانات', s: 'ماذا تعني كل عبارة للخريج', c: ['#db2777', '#f472b6'], chips: ['17 عبارة'] },
+    { id: 'gov', icon: '🏛️', t: 'الوظائف الحكومية', s: 'الزراعة · العدل · البيئة · الحجر · سلامة الغذاء', c: ['#b45309', '#f59e0b'], chips: ['7 جهات'] },
+    { id: 'foe', icon: '🚜', t: 'جهاز مستقبل مصر', s: 'إعلانات التوظيف وقنوات المتابعة', c: ['#4d7c0f', '#a3e635'], chips: ['⏳ خط زمني'] },
+    { id: 'gal', icon: '🖼️', t: 'صور الإعلانات', s: '15 لقطة موثّقة من المصادر', c: ['#c2410c', '#fb923c'], chips: ['🖼️ معرض'] }];
+  function mirsadCard(m) {
+    return '<a class="pcard rcard" href="#/m/' + m.id + '"><div class="hd" style="background:linear-gradient(125deg,' + m.c[0] + ',' + m.c[1] + ')">' +
+      '<span class="ric">' + m.icon + '</span><h3>' + esc(m.t) + '</h3><div class="en" style="direction:rtl">' + esc(m.s) + '</div></div>' +
+      '<div class="ft">' + m.chips.map(t => '<span class="chip" style="background:' + m.c[0] + '1a;color:' + m.c[0] + '">' + esc(t) + '</span>').join('') + '</div></a>';
+  }
+  function renderMirsad(m) {
+    const src = MIRSAD_URL + (m.file ? m.file : 'index.html#' + m.id);
+    app.innerHTML = '<div class="hello" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>' + m.icon + ' ' + esc(m.t) + '</h2>' +
+      '<span style="display:flex;gap:8px"><a class="btn sm" href="' + src + '" target="_blank" rel="noopener">↗ صفحة مستقلة</a><a class="btn sm" href="#/">↩ البرامج</a></span></div>' +
+      '<iframe title="' + esc(m.t) + '" src="' + src + '" style="width:100%;height:calc(100vh - 170px);min-height:520px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.12)"></iframe>';
+  }
+
   function renderHome() {
     app.innerHTML = '<div class="hello"><h2>بوابة البرامج</h2></div>' +
       '<p class="note" style="margin-top:-10px">اختر البرنامج للاطلاع على رؤيته وخططه ومقرراته وملفاته والعرض التقديمي.</p>' +
@@ -148,11 +188,9 @@
           '<h3>' + esc(p.name) + '</h3><div class="en">' + esc(p.nameEn) + '</div></div>' +
           '<div class="ft">' + ['diploma', 'master', 'phd'].map(k => '<span class="chip" style="background:' + p.theme.pale + ';color:' + p.theme.ink + '">' + esc(d[k].name) + ' · ' + d[k].hours + ' ساعة</span>').join('') +
           '<span class="chip" style="background:' + p.theme.soft + ';color:' + p.theme.ink + '">' + p.library.length + ' ملفاً</span></div></a>';
-      }).join('') + (S.cfg.reports || []).map(r =>
-        '<a class="pcard" href="#/r/' + esc(r.id) + '"><div class="hd" style="background:linear-gradient(120deg,#123e35,#14836d)">' +
-          '<h3>' + esc(r.title) + '</h3><div class="en">تقرير</div></div>' +
-          '<div class="ft"><span class="chip" style="background:#e7f2ec;color:#123e35">📊 تقرير تفاعلي</span>' +
-          (r.updated ? '<span class="chip" style="background:#e7f2ec;color:#123e35">آخر تحديث ' + esc(new Date(r.updated).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })) + '</span>' : '') + '</div></a>').join('') + '</div>';
+      }).join('') + (S.cfg.reports || []).map((r, i) => reportCard(r, i)).join('') + '</div>' +
+      '<div class="msec"><h2>🌾 مرصد الخريج الزراعي</h2><p class="note">من المدرّج إلى سوق العمل — مخرجات بحث كليات الزراعة وخريجيها ووظائفهم في مصر. اختر القسم.</p></div>' +
+      '<div class="pcards mcards">' + MIRSAD.map(mirsadCard).join('') + '</div>';
   }
 
   /* تقرير HTML مرفوع من لوحة المدير: يُعرض داخل إطار معزول */
