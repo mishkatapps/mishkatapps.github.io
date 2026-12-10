@@ -8,7 +8,7 @@
   const VGA = 'https://vga-games.github.io/';
   const GAMES = [
     { ar: 'حيوانات فرحة', en: 'Happy Animals', url: VGA + 'animals/', img: VGA + 'animals/icons/icon-192.png', c: '#E8833A,#F2B544',
-      d: '70 حيوان بصورهم وأصواتهم، وألعاب الأسماء والأصوات والذاكرة، بالعربي والإنجليزي.' },
+      d: '100 حيوان بصورهم وأصواتهم، وألعاب الأسماء والأصوات والذاكرة، بالعربي والإنجليزي.' },
     { ar: 'خط الرمال', en: 'SANDLINE', url: VGA + 'sandline.html', img: VGA + 'icons/sandline-192.png', c: '#1E6B9C,#3FA7C9',
       d: 'ارسم خطوط في البحر واقفل مساحات عشان تكشف صور عالية الجودة للأهرامات والقاهرة وسينا. اقفل 75% وتعدّي المرحلة.' },
     { ar: 'حيطة الطوب', en: 'WALLBREAKER', url: VGA + 'wallbreaker.html', img: VGA + 'icons/wallbreaker-192.png', c: '#B8432F,#E07A3E',
