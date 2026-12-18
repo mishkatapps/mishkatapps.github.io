@@ -137,5 +137,6 @@ if(g('dodShare'))g('dodShare').onclick=async function(){if(navigator.share){try{
  Promise.all(jobs.map(function(j){return j[1].then(function(v){set(j[0],v)}).catch(function(){})})).then(function(){document.getElementById('stUpd').textContent=(window.MK_EN?'Last updated: ':'آخر تحديث: ')+new Date().toLocaleString(window.MK_EN?'en-GB':'ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})});
 })();
 </script>
+<script src="preview/bg.js?v=1"></script>
 </body>
 </html>

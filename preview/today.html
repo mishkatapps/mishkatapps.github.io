@@ -57,5 +57,6 @@ var g=function(i){return document.getElementById(i)};if(g('dodCat'))g('dodCat').
 function toast(m){var t=g('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
 if(g('dodCopy'))g('dodCopy').onclick=async function(){try{await navigator.clipboard.writeText(share);toast(EN?'Copied':'تم النسخ')}catch(e){}};
 if(g('dodShare'))g('dodShare').onclick=async function(){if(navigator.share){try{await navigator.share({title:EN?'Dhikr of the Day':'ذكر اليوم',text:share})}catch(e){}}else{try{await navigator.clipboard.writeText(share);toast(EN?'Copied — paste it anywhere':'تم النسخ — الصقه حيث تشاء')}catch(e){}}};})();</script>
+<script src="preview/bg.js?v=1"></script>
 </body>
 </html>

@@ -52,5 +52,6 @@ var ua=navigator.userAgent;show(/android/i.test(ua)?'android':/iphone|ipad|ipod/
 document.querySelectorAll('[data-d]').forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.d)}});
 fetch('https://api.github.com/repos/mohammadelshennawy-bit/Quran-app/releases/latest').then(function(r){return r.json()}).then(function(j){if(j.tag_name)document.getElementById('ver').textContent=T('الإصدار ','Version ')+j.tag_name.replace(/^v/i,'')}).catch(function(){document.getElementById('ver').textContent=''});
 })();</script>
+<script src="preview/bg.js?v=1"></script>
 </body>
 </html>

@@ -49,5 +49,6 @@
 <script>document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.langbtn');if(b)b.href=location.pathname+'?lang='+(window.MK_EN?'ar':'en')+location.hash;var c=document.querySelector('.pvbar a');if(c)c.href='./?lang='+(window.MK_EN?'en':'ar')});</script>
 <script>(function(){if(!/android/i.test(navigator.userAgent))document.getElementById('notAndroid').hidden=false;
 fetch('https://api.github.com/repos/mohammadelshennawy-bit/mishkat-live-themes/releases/latest').then(function(r){return r.json()}).then(function(j){document.getElementById('ver').textContent=j.tag_name?(window.MK_EN?'Version ':'الإصدار ')+j.tag_name.replace(/^v/i,''):''}).catch(function(){document.getElementById('ver').textContent=''});})();</script>
+<script src="preview/bg.js?v=1"></script>
 </body>
 </html>
