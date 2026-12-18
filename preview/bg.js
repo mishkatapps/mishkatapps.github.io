@@ -207,7 +207,7 @@
     var host = document.querySelector('header.hero2 .wrap') || document.querySelector('header.hero .wrap') || [].filter.call(document.querySelectorAll('.wrap'), function (w) { return !w.closest('nav,footer'); })[0]; if (!host) return;
     greetEl = document.createElement('div'); greetEl.className = 'mkbg-greet'; greetEl.setAttribute('data-noi18n', '');
     greetEl.textContent = '✦ ' + T(G.g[0], G.g[1]) + ' ✦';
-    host.insertBefore(greetEl, host.firstChild);
+    host.parentNode.insertBefore(greetEl, host);
   }
   function apply() {
     var r = resolve(new Date());
