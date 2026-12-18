@@ -185,3 +185,23 @@ details.faq p{margin:6px 0 0;color:#d6cfbd}
   .stat .n{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* صفحة الملصقات: قائمة مدمجة — سطر لكل تطبيق، ويُفتح عند اختياره */
+.stkpage #stkApps{display:flex!important;flex-direction:column;gap:10px}
+.stkpage .app.stk{padding:10px 16px!important;gap:0!important;transition:border-color .2s}
+.stkpage .app.stk .h{cursor:pointer;min-height:64px;flex-wrap:nowrap}
+.stkpage .app.stk .h>div{flex:1;min-width:0}
+.stkpage .app.stk .stkL{width:48px!important;height:48px!important;font-size:24px!important;border-radius:14px!important}
+.stkpage .app.stk h3{font-size:22px!important}
+.stkpage .app.stk .h small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:var(--mut)}
+.stkpage .app.stk .h .ver{display:inline-block;font-size:12px;font-weight:700;color:#14202a;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:999px;padding:0 10px;margin-top:2px}
+.stkSample{width:60px;height:60px;flex-shrink:0;background:#ece5dd;border-radius:14px;padding:4px;object-fit:contain}
+.stkTog{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold);font-size:20px;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.app.stk.open .stkTog{transform:rotate(180deg)}
+.stkBody{display:none;max-width:620px;padding:10px 0 8px}
+.app.stk.open{border-color:var(--gold)!important}
+.app.stk.open .stkBody{display:block}
+.app.stk.open .stkSample{visibility:hidden}
+.stkBody .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:640px){.stkSample{width:48px;height:48px}.stkpage .app.stk h3{font-size:19px!important}.stkpage .app.stk .h small{display:none}}
+@media(prefers-reduced-motion:reduce){.stkTog{transition:none}}

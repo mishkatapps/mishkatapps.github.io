@@ -37,6 +37,28 @@
 <div><b>تواصل</b><a href="mailto:mishkatapps@gmail.com" style="direction:ltr;text-align:right">mishkatapps@gmail.com</a><a href="support.html">ادعم مشكاة</a><a href="admin/" rel="nofollow" style="opacity:.5;font-size:13px">🔒 دخول الإدارة</a></div>
 </div><div class="copy">© مشكاة · MISHKAT APPS — برمجيات نافعة للهاتف والحاسب</div></footer>
 <div class="toast" id="toast"></div>
-<script src="js/stk-apps.js?v=2"></script>
+<script src="js/stk-apps.js?v=2"></script><script>
+(function(){ // تحويل بطاقات الملصقات إلى قائمة مدمجة قابلة للفتح
+ var box=document.getElementById('stkApps');if(!box)return;
+ function build(){
+  box.querySelectorAll('article.app.stk:not(.acc)').forEach(function(ar){
+   ar.classList.add('acc');var h=ar.querySelector('.h');if(!h)return;
+   var name=(ar.querySelector('h3')||{}).textContent||'';
+   var first=ar.querySelector('.stkStrip img');
+   if(first){var im=document.createElement('img');im.className='stkSample';im.src=first.src;im.alt='';h.appendChild(im)}
+   var b=document.createElement('button');b.type='button';b.className='stkTog';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','عرض '+name);b.innerHTML='<span aria-hidden="true">⌄</span>';h.appendChild(b);
+   var body=document.createElement('div');body.className='stkBody';
+   Array.prototype.slice.call(ar.children).forEach(function(c){if(c!==h)body.appendChild(c)});
+   ar.appendChild(body);
+  });
+ }
+ function toggle(ar){var open=!ar.classList.contains('open');
+  box.querySelectorAll('article.stk.open').forEach(function(o){if(o!==ar){o.classList.remove('open');o.querySelector('.stkTog').setAttribute('aria-expanded','false')}});
+  ar.classList.toggle('open',open);ar.querySelector('.stkTog').setAttribute('aria-expanded',String(open));
+  if(open){var r=ar.getBoundingClientRect();if(r.top<70||r.top>innerHeight*0.6)ar.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+ box.addEventListener('click',function(e){var h=e.target.closest('article.stk .h');if(h)toggle(h.closest('article.stk'))});
+ new MutationObserver(build).observe(box,{childList:true});build();
+})();
+</script>
 </body>
 </html>
