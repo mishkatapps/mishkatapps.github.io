@@ -12,9 +12,9 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="preview/preview.css?v=2">
+<link rel="stylesheet" href="preview/preview.css?v=4">
 <link rel="stylesheet" href="css/site.css?v=13">
-<link rel="stylesheet" href="preview/preview.css?v=2">
+<link rel="stylesheet" href="preview/preview.css?v=4">
 
 </head>
 <body class="">
@@ -37,17 +37,20 @@
 <div><b>التطبيقات</b><a href="preview/quran.html">المصحف الشريف</a><a href="preview/rawd.html">روض الذكر</a><a href="preview/stickers.html">ملصقات مشكاة</a><a href="preview/themes.html">ثيمات الهاتف</a><a href="home-budget/">ميزانية البيت</a></div>
 <div><b>البوابات</b><a href="programs/">بوابة البرامج</a><a href="control/">بوابة الكنترول</a><a href="fun/">بوابة الترفيه</a></div>
 <div><b>مساعدة</b><a href="preview/today.html">اليوم والمواقيت</a><a href="preview/quran.html#install">طريقة التثبيت</a><a href="media.html">الإعلانات والفيديو</a></div>
-<div><b>تواصل</b><a href="mailto:mishkatapps@gmail.com" style="direction:ltr;text-align:right">mishkatapps@gmail.com</a><a href="support.html">ادعم مشكاة</a><a href="admin/" rel="nofollow" style="opacity:.5;font-size:13px">🔒 دخول الإدارة</a></div>
+<div><b>تواصل</b><a href="mailto:mishkatapps@gmail.com" style="direction:ltr;text-align:start;unicode-bidi:plaintext">mishkatapps@gmail.com</a><a href="support.html">ادعم مشكاة</a><a href="admin/" rel="nofollow" style="opacity:.5;font-size:13px">🔒 دخول الإدارة</a></div>
 </div><div class="copy">© مشكاة · MISHKAT APPS — برمجيات نافعة للهاتف والحاسب</div></footer>
 <div class="toast" id="toast"></div>
+<script src="preview/en.js?v=2"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.langbtn');if(b)b.href=location.pathname+'?lang='+(window.MK_EN?'ar':'en')+location.hash;var c=document.querySelector('.pvbar a');if(c)c.href='./?lang='+(window.MK_EN?'en':'ar')});</script>
 <script>(function(){var U="https://mohammadelshennawy-bit.github.io/Quran-app/",D=U+"download.html";
-var S={android:["أندرويد",'<a class="btn gold" href="'+U+'">ثبّت من Chrome (يتحدّث تلقائيًا)</a><a class="btn" href="'+D+'">تحميل ملف APK</a>',"افتح الرابط في Chrome ← القائمة ⋮ ← «تثبيت التطبيق»."],
-ios:["آيفون وآيباد",'<a class="btn gold" href="'+U+'">افتح في Safari</a>',"في Safari: زر المشاركة ← «إضافة إلى الشاشة الرئيسية»."],
-desk:["ويندوز وماك",'<a class="btn gold" href="'+U+'">افتح وثبّت</a><a class="btn" href="'+D+'">صفحة التحميل</a>',"في Edge أو Chrome: أيقونة التثبيت في شريط العنوان."]};
+var EN=!!window.MK_EN,T=function(a,e){return EN?e:a};
+var S={android:[T("أندرويد","Android"),'<a class="btn gold" href="'+U+'">'+T('ثبّت من Chrome (يتحدّث تلقائيًا)','Install from Chrome (auto-updates)')+'</a><a class="btn" href="'+D+'">'+T('تحميل ملف APK','Download the APK file')+'</a>',T("افتح الرابط في Chrome ← القائمة ⋮ ← «تثبيت التطبيق».","Open the link in Chrome → menu ⋮ → “Install app”.")],
+ios:[T("آيفون وآيباد","iPhone & iPad"),'<a class="btn gold" href="'+U+'">'+T('افتح في Safari','Open in Safari')+'</a>',T("في Safari: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».","In Safari: Share button → “Add to Home Screen”.")],
+desk:[T("ويندوز وماك","Windows & Mac"),'<a class="btn gold" href="'+U+'">'+T('افتح وثبّت','Open & install')+'</a><a class="btn" href="'+D+'">'+T('صفحة التحميل','Download page')+'</a>',T("في Edge أو Chrome: أيقونة التثبيت في شريط العنوان.","In Edge or Chrome: the install icon in the address bar.")]};
 function show(k){var s=S[k];document.getElementById('dev').textContent=s[0];document.getElementById('getrow').innerHTML=s[1];document.getElementById('steps').textContent=s[2]}
 var ua=navigator.userAgent;show(/android/i.test(ua)?'android':/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'desk');
 document.querySelectorAll('[data-d]').forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.d)}});
-fetch('https://api.github.com/repos/mohammadelshennawy-bit/Quran-app/releases/latest').then(function(r){return r.json()}).then(function(j){if(j.tag_name)document.getElementById('ver').textContent='الإصدار '+j.tag_name.replace(/^v/i,'')}).catch(function(){document.getElementById('ver').textContent=''});
+fetch('https://api.github.com/repos/mohammadelshennawy-bit/Quran-app/releases/latest').then(function(r){return r.json()}).then(function(j){if(j.tag_name)document.getElementById('ver').textContent=T('الإصدار ','Version ')+j.tag_name.replace(/^v/i,'')}).catch(function(){document.getElementById('ver').textContent=''});
 })();</script>
 </body>
 </html>
