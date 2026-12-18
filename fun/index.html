@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>بوابة الترفيه — مشكاة</title>
+<script>/* اللغة: نفس مفتاح موقع مشكاة (mk-lang) و ?lang=en */(function(){var K='mk-lang',q=/[?&]lang=(ar|en)\b/.exec(location.search),L='ar';try{L=(q&&q[1])||localStorage.getItem(K)||'ar';if(q)localStorage.setItem(K,L)}catch(e){}if(L!=='en')L='ar';var d=document.documentElement;d.lang=L;d.dir=L==='en'?'ltr':'rtl';d.classList.add('lang-'+L);window.MK_EN=L==='en';if(window.MK_EN)document.title='Entertainment Portal — Mishkat'})();</script>
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
@@ -28,19 +29,35 @@
 .game p{margin:0;padding:12px 16px 4px;color:var(--mut);font-size:14.5px;flex:1}
 .game .go{margin:10px 16px 16px;align-self:flex-start}
 .ends{color:var(--mut);font-size:14px;margin:-8px 0 14px}
+/* شعار مشكاة: النجمة والمشكاة + «مشكاة» + MISHKAT APPS */
+.brand{gap:10px}.brand img{width:44px;height:44px}
+.brand .bt{display:flex;flex-direction:column;line-height:1}
+.brand .bt b{font:700 24px Amiri,serif;color:var(--gold2)}
+.brand .bt i{font:500 9px Tajawal,Arial,sans-serif;font-style:normal;letter-spacing:3px;color:var(--gold2);opacity:.9;direction:ltr;margin-top:3px}
+.langb{color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font:700 13.5px Tajawal,sans-serif;text-decoration:none;white-space:nowrap}
+.langb:hover{background:rgba(255,255,255,.12)}
+html.lang-en .gate .fld,html.lang-en .gate .fld input,html.lang-en .gate .fld textarea{text-align:left;direction:ltr}
+html.lang-en .game .en{text-align:left}
+html.lang-en body{font-family:Tajawal,"Segoe UI",sans-serif}
+#vids{max-width:1100px;margin:6px auto 30px;padding:0 16px}
+#vids .sec h3{margin:0 0 4px}
+.vid .vt b{color:var(--navy)}
+@media(max-width:700px){.top .brand .bt{display:flex!important}.brand img{width:36px;height:36px}.brand .bt b{font-size:19px}.brand .bt i{font-size:7px;letter-spacing:2px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../"><img src="../img/mishkat.svg" alt=""><span>مشكاة</span></a>
-  <div class="ttl"><h1>بوابة الترفيه</h1><small>ألعاب مشكاة — الدخول بموافقة الإدارة</small></div>
+  <a class="brand" href="../" aria-label="مشكاة Mishkat Apps"><img src="../img/mishkat.svg" alt=""><span class="bt"><b>مشكاة</b><i>MISHKAT APPS</i></span></a>
+  <div class="ttl"><h1 id="tH">بوابة الترفيه</h1><small id="tS">ألعاب مشكاة — الدخول بموافقة الإدارة</small></div>
   <div class="sp"></div>
+  <a class="langb" id="langBtn" href="?lang=en">English</a>
   <span class="who" id="who" hidden></span>
-  <button class="btn ghost sm" id="outBtn" hidden>⎋ خروج</button>
+  <button class="btn ghost sm" id="outBtn" hidden>⎋ <span id="outT">خروج</span></button>
 </header>
 <main id="app"><div class="loading"><div class="spin"></div>جارٍ التحميل…</div></main>
+<section id="vids" aria-label="فيديوهات"></section>
 <div class="toast" id="toast"></div>
-<footer>مشكاة · بوابة الترفيه (مؤقتة) — الدخول بحساب Google بعد موافقة مدير مشكاة.</footer>
-<script src="fun.js?v=2"></script>
+<footer id="ft">مشكاة · بوابة الترفيه (مؤقتة) — الدخول بحساب Google بعد موافقة مدير مشكاة.</footer>
+<script src="fun.js?v=3"></script>
 </body>
 </html>
