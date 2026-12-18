@@ -116,7 +116,7 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
   const whenOf = k => { const G = BG.GROUPS[k]; if (G.fri) return 'كل يوم جمعة'; if (!G.h) return ''; const [m1, d1, m2, d2] = G.h; return (m1 === m2 && d1 === 1 && d2 === 30) ? 'الشهر كله (' + HM[m1] + ')' : (d1 === d2 && m1 === m2 ? d1 + ' ' + HM[m1] : d1 + '–' + d2 + ' ' + HM[m1]); };
 
   async function start() {
-    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]mock/.test(location.search)) { cfg = BG.defaults(); saved = JSON.stringify(cfg); dbReady = false; return render(); }
+    if (/[?&](mock|demo)\b/.test(location.search)) { cfg = BG.defaults(); saved = JSON.stringify(cfg); dbReady = false; return render(); }
     try {
       const { data: { session } } = await client().auth.getSession();
       if (!session) return renderLogin();
