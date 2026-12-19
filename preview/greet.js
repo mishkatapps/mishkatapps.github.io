@@ -225,7 +225,7 @@
   function gallery() {
     var go = function (list) {
       var c = context(new Date()), now = BANK ? BANK.occ.filter(function (o) { return active(o, c); }).map(function (o) { return o.key; }) : [];
-      upcoming().forEach(function (r) { now.push(r.occ.key); });
+      
       var score = function (it) { var o = it.occ || []; return o.some(function (k) { return now.indexOf(k) >= 0; }) ? 0 : !o.length ? 1 : /^g-/.test(it.id) ? 2 : 3; };
       list = list.slice().sort(function (a, b) { return score(a) - score(b); });
       var BYID = {}; list.forEach(function (it) { BYID[it.id] = it; });
