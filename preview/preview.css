@@ -225,3 +225,5 @@ html.lang-en .hero2 .ayah{text-align:left}
 .panel.dod .txt{flex:1;display:flex;align-items:center}
 .panel.dod .btns{margin-top:auto}
 #mkHadith.hadith{margin-top:26px}
+.portal .pic{float:inline-start;width:64px;height:64px;border-radius:16px;margin-inline-end:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.portal:has(.pic){display:flow-root}
