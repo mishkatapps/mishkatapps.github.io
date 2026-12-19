@@ -46,3 +46,7 @@
 .panel.dod .lbl{background:rgba(0,0,0,.25)}
 @media (max-width:600px){.panel.dod .fx.lamp{width:40px;height:104px;left:22px}}
 @media (prefers-reduced-motion:reduce){.panel.dod .fx.lamp,.panel.big .fx.stars{animation:none}}
+/* اتجاه الإنجليزية: نعكس الزخارف حتى لا تغطي العناوين */
+html[dir=ltr] .panel.big .fx.orb,html[dir=ltr] .panel.dod .fx.frame{transform:scaleX(-1)}
+html[dir=ltr] .panel.dod .fx.lamp{left:auto;right:34px}
+@media (max-width:600px){html[dir=ltr] .panel.dod .fx.lamp{right:22px}}
