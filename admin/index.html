@@ -220,6 +220,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
   <button class="tab" data-tab="c">🎓 بوابة الكنترول</button>
   <button class="tab" data-tab="f">🎮 بوابة الترفيه <span class="badge" id="bF" hidden>0</span></button>
   <button class="tab" data-tab="j">🌾 مرصد الخريج الزراعي</button>
+  <button class="tab" data-tab="b">🖼 خلفيات الموقع</button>
 </div>
 
 <main>
@@ -267,6 +268,9 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
   </section>
   <section class="panel" id="pC" hidden>
     <div id="cBody"><div class="empty-st">افتح هذا التبويب لإدارة بوابة الكنترول</div></div>
+  </section>
+  <section class="panel" id="pB" hidden>
+    <iframe id="bFrame" title="خلفيات الموقع" style="display:block;width:100%;height:calc(100vh - 170px);min-height:560px;border:0;border-radius:14px;background:#f6f3ea"></iframe>
   </section>
   <section class="panel" id="pF" hidden>
     <div id="fBody"><div class="empty-st">افتح هذا التبويب لإدارة بوابة الترفيه</div></div>
@@ -345,7 +349,7 @@ const STATUSES = ['جديد', 'تمت القراءة', 'قيد التنفيذ', 
 /* ---------- التبويبات ---------- */
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f'; $('#pA').hidden = b.dataset.tab !== 'a'; $('#pJ').hidden = b.dataset.tab !== 'j';
+  $('#pB').hidden = b.dataset.tab !== 'b'; $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f'; $('#pA').hidden = b.dataset.tab !== 'a'; $('#pJ').hidden = b.dataset.tab !== 'j';
   try { b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) {}
   if (b.dataset.tab === 'c' && window.mkControl) mkControl.open();
   if (b.dataset.tab === 'f' && window.mkFun) mkFun.open();
@@ -355,6 +359,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.tab === 'a' && window.mkAnimals) mkAnimals.open();
   if (b.dataset.tab === 'j') { const fr = $('#jFrame'); if (!fr.src) { fr.onload = () => { try { const d = fr.contentDocument, fit = () => { fr.style.height = Math.max(560, Math.ceil(d.body.getBoundingClientRect().height)) + 'px'; }; fit(); new ResizeObserver(fit).observe(d.body); } catch (x) {} }; fr.src = 'agri-jobs/index.html?v=2'; } }
   if (b.dataset.tab === 'g' && window.mkPortal) mkPortal.open();
+  if (b.dataset.tab === 'b') { const fr = $('#bFrame'); if (!fr.src) fr.src = 'backgrounds.html?embed=1' + (/[?&](mock|demo)\b/.test(location.search) ? '&demo' : ''); }
   if (b.dataset.tab === 'm' && !M.loaded) loadMail();
 });
 $('#refresh').onclick = () => { loadRatings(); if (!$('#pM').hidden || M.loaded) loadMail(); if (!$('#pH').hidden && window.mkHadith) mkHadith.reload(); if (!$('#pS').hidden && window.mkStickers) mkStickers.reload(); if (!$('#pG').hidden && window.mkPortal) mkPortal.reload(); if (!$('#pC').hidden && window.mkControl) mkControl.reload(); if (!$('#pF').hidden && window.mkFun) mkFun.reload(); };

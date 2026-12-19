@@ -88,6 +88,8 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
 <div class="toast" id="toast"></div>
 
 <script>window.MK_BG_NOAPPLY = true;</script>
+<script>if (/[?&]embed\b/.test(location.search)) { document.documentElement.classList.add('embed'); }</script>
+<style>.embed body>header{display:none}.embed main{padding-top:14px}</style>
 <script src="js/mk-bg.js?v=2"></script>
 <script>
 (function () {
@@ -154,7 +156,7 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
       <b>فترة اليوم</b><span>${e(BG.GROUPS[per].ar)}</span>
       <b>مناسبة اليوم</b><span>${occ ? e(BG.GROUPS[occ].ar) : 'لا توجد'}</span>
       <b>الصورة</b><span>${cur ? e(capOf(cur)) : '—'}</span>
-      <span></span><span><a class="btn sm" target="_blank" href="./${r && r.id ? '?bg=' + encodeURIComponent(r.id) : ''}">👁 افتح الموقع التجريبي</a></span></div></div></div>`;
+      <span></span><span><a class="btn sm" target="_blank" href="./${r && r.id ? '?bg=' + encodeURIComponent(r.id) : ''}">👁 افتح الموقع</a></span></div></div></div>`;
     html += `<div class="box"><h2>نظام التبديل</h2><p class="hint">اختر كيف تتغير خلفية الموقع.</p><div class="modes">
       ${modeCard('auto', '🌙 تلقائي (موصى به)', 'صورة المناسبة في أيامها (رمضان، العيد، الجمعة…)، وفي باقي الأيام صورة تناسب وقت اليوم.')}
       ${modeCard('time', '🕰 وقت اليوم فقط', 'تتبدل الصورة مع مواقيت الصلاة: الفجر، الشروق، الظهر، العصر، المغرب، العشاء.')}
@@ -206,7 +208,7 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
     let bar = $('#savebar');
     if (!bar) {
       bar = document.createElement('div'); bar.id = 'savebar'; bar.className = 'savebar';
-      bar.innerHTML = '<small id="sbmsg"></small><span class="sp"></span><button class="btn ghost sm" id="reset" style="color:#fff;border-color:rgba(255,255,255,.35)">↺ الإعدادات الافتراضية</button><button class="btn" id="save">💾 حفظ ونشر على الموقع التجريبي</button>';
+      bar.innerHTML = '<small id="sbmsg"></small><span class="sp"></span><button class="btn ghost sm" id="reset" style="color:#fff;border-color:rgba(255,255,255,.35)">↺ الإعدادات الافتراضية</button><button class="btn" id="save">💾 حفظ ونشر على الموقع</button>';
       document.body.appendChild(bar);
       $('#save').onclick = save;
       $('#reset').onclick = () => { if (confirm('الرجوع لكل الإعدادات الافتراضية؟ (لن يُحفظ إلا بعد الضغط على حفظ)')) { const c = cfg.custom; cfg = BG.defaults(); cfg.custom = c; render(); } };
