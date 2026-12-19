@@ -66,7 +66,7 @@
  Promise.all(jobs.map(function(j){return j[1].then(function(v){set(j[0],v)}).catch(function(){})})).then(function(){var u=document.getElementById('stUpd');if(u)u.textContent=(window.MK_EN?'Last updated: ':'آخر تحديث: ')+new Date().toLocaleString(window.MK_EN?'en-GB':'ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})});
 })();
 </script>
-<script src="js/mk-bg.js?v=2"></script>
+<script src="js/mk-bg.js?v=3"></script>
 <script>(function(){try{var GC='https://mishkat.goatcounter.com/count';function send(p,t,ev){var i=new Image();i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2)}
 var k='mk-site-'+'/site/about';if(window.self===window.top&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');send('/site/about','موقع مشكاة')}
 document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){send('/site/'+a.dataset.ev,'موقع مشكاة — '+a.textContent.trim(),true)})})}catch(e){}})();</script>

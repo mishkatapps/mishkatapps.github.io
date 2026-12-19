@@ -59,7 +59,7 @@
 
   function imgList() { // المكتبة + الصور المضافة من المدير
     var all = {}; for (var k in IMGS) all[k] = IMGS[k];
-    (CFG.custom || []).forEach(function (c) { if (c && c.id && c.url) all[c.id] = { g: c.g, url: c.url, a: c.credit || '', l: c.lic || '', title: c.title || '' }; });
+    (CFG.custom || []).forEach(function (c) { if (c && c.id && c.url) all[c.id] = { g: c.g, url: c.url, a: c.credit || '', l: c.lic || '', title: c.title || '', up: !!c.up }; });
     return all;
   }
   function src(im, tall) {

@@ -50,7 +50,7 @@
 <script>
 var cb=document.getElementById('copy');if(cb)cb.onclick=async function(){var t='moshen2026@instapay';try{await navigator.clipboard.writeText(t)}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}var o=document.getElementById('toast');o.textContent=window.MK_EN?'InstaPay address copied':'تم نسخ عنوان InstaPay';o.classList.add('on');setTimeout(function(){o.classList.remove('on')},1800)};
 </script>
-<script src="js/mk-bg.js?v=2"></script>
+<script src="js/mk-bg.js?v=3"></script>
 <script>(function(){try{var GC='https://mishkat.goatcounter.com/count';function send(p,t,ev){var i=new Image();i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2)}
 var k='mk-site-'+'/site/support';if(window.self===window.top&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');send('/site/support','موقع مشكاة')}
 document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){send('/site/'+a.dataset.ev,'موقع مشكاة — '+a.textContent.trim(),true)})})}catch(e){}})();</script>

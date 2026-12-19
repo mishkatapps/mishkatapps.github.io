@@ -49,7 +49,7 @@ var ua=navigator.userAgent;show(/android/i.test(ua)?'android':/iphone|ipad|ipod/
 document.querySelectorAll('[data-d]').forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.d)}});
 fetch('https://api.github.com/repos/mohammadelshennawy-bit/rawd-azkar/releases/latest').then(function(r){return r.json()}).then(function(j){if(j.tag_name)document.getElementById('ver').textContent=T('الإصدار ','Version ')+j.tag_name.replace(/^v/i,'')}).catch(function(){document.getElementById('ver').textContent=''});
 })();</script>
-<script src="js/mk-bg.js?v=2"></script>
+<script src="js/mk-bg.js?v=3"></script>
 <script>(function(){try{var GC='https://mishkat.goatcounter.com/count';function send(p,t,ev){var i=new Image();i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2)}
 var k='mk-site-'+'/site/rawd';if(window.self===window.top&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');send('/site/rawd','موقع مشكاة')}
 document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){send('/site/'+a.dataset.ev,'موقع مشكاة — '+a.textContent.trim(),true)})})}catch(e){}})();</script>

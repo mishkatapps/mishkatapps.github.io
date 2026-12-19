@@ -74,6 +74,15 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
 .res .act{display:flex;gap:6px;padding:0 8px 8px}
 .toast{position:fixed;bottom:70px;left:0;right:0;margin-inline:auto;width:max-content;max-width:90vw;background:var(--navy);color:var(--gold2);padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
+
+.tile.add{background:#fffdf6!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fffdf6;border:2px dashed var(--gold2,#c99a45);color:#0a3a40;text-align:center;padding:6px}
+.tile.add b{font-size:28px;line-height:1}.tile.add span{font:700 13px Tajawal}.tile.add small{font-size:11px;color:var(--mut)}
+.tile.add:hover{background:#fff6dc}.tile.add.busy{opacity:.6;pointer-events:none}
+.specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 10px}
+.specgrid div{background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.specgrid b{display:block;color:var(--navy,#0a3a40);font-size:15px}
+.spec .tips{margin:0 0 6px;padding-inline-start:20px;font-size:14px;line-height:1.9}
+.tile .up{position:absolute;top:6px;inset-inline-start:6px;background:#2f7d4f;color:#fff;border-radius:999px;font:700 10.5px Tajawal;padding:1px 7px}
 </style>
 </head>
 <body>
@@ -90,7 +99,7 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
 <script>window.MK_BG_NOAPPLY = true;</script>
 <script>if (/[?&]embed\b/.test(location.search)) { document.documentElement.classList.add('embed'); }</script>
 <style>.embed body>header{display:none}.embed main{padding-top:14px}</style>
-<script src="js/mk-bg.js?v=2"></script>
+<script src="js/mk-bg.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -172,6 +181,16 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
       <label>عند وجود أكثر من صورة: <select id="rot"><option value="day" ${cfg.rotate !== 'visit' ? 'selected' : ''}>صورة مختلفة كل يوم</option><option value="visit" ${cfg.rotate === 'visit' ? 'selected' : ''}>صورة مختلفة كل زيارة</option></select></label>
       <label>تعديل التاريخ الهجري: <select id="hadj">${[-2, -1, 0, 1, 2].map(v => `<option value="${v}" ${+cfg.hijriAdjust === v ? 'selected' : ''}>${v > 0 ? '+' + v : v} يوم</option>`).join('')}</select></label></div>
       <p class="hint" style="margin-top:8px">التقويم المستخدم «أم القرى». لو بدأ رمضان أو العيد في مصر بيوم مختلف، عدّل التاريخ هنا بيوم.</p></div>`;
+    html += `<div class="box spec"><h2>📐 مواصفات الصورة التي ترفعها</h2><div class="specgrid">
+      <div><b>الاتجاه</b>أفقية (العرض أكبر من الارتفاع)</div>
+      <div><b>المقاس</b><bdi dir="ltr">1920 × 1080</bdi> بكسل على الأقل — والأفضل <bdi dir="ltr">2560 × 1440</bdi></div>
+      <div><b>النسبة</b><bdi dir="ltr">16:9</bdi> (مثل شاشة التلفزيون)</div>
+      <div><b>الصيغة</b>JPG أو PNG أو WebP — حتى 15 ميجا</div></div>
+      <ul class="tips"><li>منظر هادئ: سماء، صحراء، بحر، طبيعة، أو زخارف — لأن نصوص الموقع تظهر فوقه.</li>
+      <li>العنصر المهم (هلال، مسجد، شمس) يكون قريبًا من المنتصف؛ الأطراف قد تُقص على الهاتف.</li>
+      <li>بدون كتابة أو شعارات أو وجوه أشخاص، وبدون علامة مائية.</li>
+      <li>أن تكون الصورة من تصويرك أو مسموحًا لك باستخدامها.</li></ul>
+      <p class="hint">الصورة تُصغَّر وتُضغط تلقائيًا قبل الرفع (عرض 2560 بحد أقصى، بصيغة WebP)، فلا تقلق من حجمها. اضغط «＋ إضافة صورة من جهازك» داخل أي فترة أو مناسبة بالأسفل.</p></div>`;
     html += `<div class="box"><h2>صور أوقات اليوم</h2><p class="hint">اضغط على الصورة لتفعيلها أو إيقافها في الفترة. الفترات تتبع مواقيت الصلاة لمدينة الزائر (القاهرة افتراضيًا).</p>${BG.TIME_ORDER.map(k => groupHTML(k, cfg.periods[k], all, false)).join('')}</div>`;
     html += `<div class="box"><h2>صور المناسبات والأشهر</h2><p class="hint">في الوضع التلقائي تظهر صورة المناسبة في أيامها، بالأولوية من الأعلى إلى الأسفل (العيد قبل الجمعة، والجمعة قبل الشهر).</p>${BG.OCC_ORDER.map(k => groupHTML(k, (cfg.occ[k] || {}).imgs, all, true)).join('')}</div>`;
     html += `<div class="box"><h2>إضافة صور</h2><p class="hint">ابحث في ويكيميديا كومنز (صور حرة الاستخدام مع ذكر المصوّر) وأضف الصورة إلى أي فترة أو مناسبة، أو ألصق رابط صورة مباشرًا.</p>
@@ -192,7 +211,7 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
       <b>${e(BG.GROUPS[k].ar)}</b><span class="when">${isOcc ? e(whenOf(k)) : ''}</span><span class="sp"></span>
       <a class="btn ghost sm" target="_blank" href="./?bg=${k}">معاينة</a></div>
       <div class="tiles">${own.map(id => `<div class="tile ${sel.includes(id) ? 'on' : ''}" data-g="${k}" data-id="${e(id)}" style="background-image:url('${e(thumb(id, all[id]))}')"><span class="ck">✓</span>
-      <button class="pv" data-pv="${e(id)}">معاينة</button>${id.startsWith('c-') ? `<button class="del" data-del="${e(id)}">حذف</button>` : ''}<div class="cap">${e(capOf(all[id]))}</div></div>`).join('') || '<small style="color:var(--mut)">لا توجد صور — أضف من الأسفل.</small>'}</div></div>`;
+      <button class="pv" data-pv="${e(id)}">معاينة</button>${id.startsWith('c-') ? `<button class="del" data-del="${e(id)}">حذف</button>` : ''}${all[id].up ? '<span class="up">من جهازك</span>' : ''}<div class="cap">${e(capOf(all[id]))}</div></div>`).join('')}<label class="tile add" title="مقاس 1920×1080 أو أكبر، أفقية، JPG أو PNG أو WebP"><input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-up="${k}"><b>＋</b><span>إضافة صورة من جهازك</span><small>أفقية · <bdi dir="ltr">1920 × 1080</bdi> أو أكبر</small></label></div></div>`;
   }
   function resolveNow() {
     // نفس منطق الموقع: نستدعي المحرك مع الإعدادات الحالية
@@ -245,16 +264,52 @@ select,input[type=text],input[type=url],input[type=datetime-local],input[type=se
     app.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => window.open('./?bg=' + encodeURIComponent(b.dataset.pv), '_blank'));
     app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
       if (!confirm('حذف هذه الصورة من المكتبة؟')) return;
-      const id = b.dataset.del; cfg.custom = cfg.custom.filter(c => c.id !== id);
+      const id = b.dataset.del; const gone = cfg.custom.find(c => c.id === id);
+      if (gone && gone.path && dbReady) client().storage.from('site-bg').remove([gone.path]).catch(() => {});
+      cfg.custom = cfg.custom.filter(c => c.id !== id);
       Object.values(cfg.periods).forEach(l => { const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); });
       Object.values(cfg.occ).forEach(o => { const i = o.imgs.indexOf(id); if (i >= 0) o.imgs.splice(i, 1); });
       render();
     });
+    app.querySelectorAll('[data-up]').forEach(inp => inp.onchange = () => uploadFiles([...inp.files], inp.dataset.up, inp.closest('.tile')));
     $('#qs').onclick = search; $('#q').onkeydown = ev => { if (ev.key === 'Enter') search(); };
     $('#ca').onclick = () => {
       const url = $('#cu').value.trim(); if (!/^https:\/\//.test(url)) return toast('اكتب رابطًا يبدأ بـ https://');
       addCustom({ url, credit: $('#cc').value.trim(), title: '', lic: '' }, $('#cg').value);
     };
+  }
+  function loadImg(file) { return new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('ملف صورة غير صالح')); im.src = u; }); }
+  function encode(im) {
+    const sc = Math.min(1, 2560 / im.naturalWidth), w = Math.round(im.naturalWidth * sc), h = Math.round(im.naturalHeight * sc);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h);
+    return new Promise(ok => c.toBlob(b => b && b.type === 'image/webp' ? ok({ b, ext: 'webp', w, h }) : c.toBlob(j => ok({ b: j, ext: 'jpg', w, h }), 'image/jpeg', 0.86), 'image/webp', 0.85));
+  }
+  async function uploadFiles(files, g, tile) {
+    if (!files.length) return;
+    if (!dbReady) return toast('الرفع يعمل بعد تسجيل الدخول وتشغيل ملف SQL');
+    tile && tile.classList.add('busy');
+    let n = 0;
+    for (const f of files) {
+      try {
+        if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { toast('«' + f.name + '»: الصيغة المقبولة JPG أو PNG أو WebP'); continue; }
+        if (f.size > 15 * 1048576) { toast('«' + f.name + '» أكبر من 15 ميجا'); continue; }
+        const im = await loadImg(f), W = im.naturalWidth, H = im.naturalHeight;
+        if (W < 1280 || H < 720) { alert('«' + f.name + '» صغيرة (' + W + '×' + H + ').\nالمطلوب 1920×1080 على الأقل حتى لا تظهر مشوّشة على الشاشات الكبيرة.'); continue; }
+        if (W <= H && !confirm('«' + f.name + '» صورة طولية (' + W + '×' + H + ').\nالأفضل صورة أفقية؛ الطولية ستُقص كثيرًا على الكمبيوتر. هل ترفعها رغم ذلك؟')) continue;
+        if (W < 1920 && !confirm('«' + f.name + '» مقاسها ' + W + '×' + H + ' أقل من 1920×1080 المطلوب، وقد تبدو أقل وضوحًا على الشاشات الكبيرة. هل ترفعها؟')) continue;
+        toast('جارٍ رفع «' + f.name + '»…');
+        const { b, ext } = await encode(im);
+        const id = 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), path = id + '.' + ext;
+        const { error } = await client().storage.from('site-bg').upload(path, b, { contentType: b.type, cacheControl: '31536000', upsert: false });
+        if (error) throw error;
+        const url = client().storage.from('site-bg').getPublicUrl(path).data.publicUrl;
+        cfg.custom.push({ id, url, g, credit: '', lic: '', title: f.name.replace(/\.[^.]+$/, '').slice(0, 50), up: true, path });
+        const isOcc = !!(BG.GROUPS[g].h || BG.GROUPS[g].fri); (isOcc ? cfg.occ[g].imgs : cfg.periods[g]).push(id);
+        n++;
+      } catch (x) { toast('تعذّر رفع «' + f.name + '»: ' + (/bucket|not found/i.test(x.message || '') ? 'شغّل ملف SQL الخاص بالرفع أولًا' : (x.message || x))); }
+    }
+    tile && tile.classList.remove('busy');
+    if (n) { render(); toast('رُفعت ' + n + ' صورة إلى «' + BG.GROUPS[g].ar + '» — اضغط «حفظ ونشر» لتظهر في الموقع'); }
   }
   function addCustom(c, g) {
     const id = 'c-' + Date.now().toString(36);

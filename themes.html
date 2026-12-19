@@ -46,7 +46,7 @@
 <script>document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.langbtn');if(b)b.href=location.pathname+'?lang='+(window.MK_EN?'ar':'en')+location.hash});</script>
 <script>(function(){if(!/android/i.test(navigator.userAgent))document.getElementById('notAndroid').hidden=false;
 fetch('https://api.github.com/repos/mohammadelshennawy-bit/mishkat-live-themes/releases/latest').then(function(r){return r.json()}).then(function(j){document.getElementById('ver').textContent=j.tag_name?(window.MK_EN?'Version ':'الإصدار ')+j.tag_name.replace(/^v/i,''):''}).catch(function(){document.getElementById('ver').textContent=''});})();</script>
-<script src="js/mk-bg.js?v=2"></script>
+<script src="js/mk-bg.js?v=3"></script>
 <script>(function(){try{var GC='https://mishkat.goatcounter.com/count';function send(p,t,ev){var i=new Image();i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2)}
 var k='mk-site-'+'/site/themes';if(window.self===window.top&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');send('/site/themes','موقع مشكاة')}
 document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){send('/site/'+a.dataset.ev,'موقع مشكاة — '+a.textContent.trim(),true)})})}catch(e){}})();</script>

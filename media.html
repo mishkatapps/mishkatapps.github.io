@@ -80,7 +80,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 function go(i){i=Math.max(0,Math.min(n-1,i));imgs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
 nx.onclick=function(){go(cur+1)};pv.onclick=function(){go(cur-1)};dots.forEach(function(d){d.onclick=function(){go(+d.dataset.i)}})});
 </script><script>document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.on)return;b.dataset.on=1;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.title=b.querySelector('b').textContent;b.querySelector('.th').replaceWith(f)})});</script>
-<script src="js/mk-bg.js?v=2"></script>
+<script src="js/mk-bg.js?v=3"></script>
 <script>(function(){try{var GC='https://mishkat.goatcounter.com/count';function send(p,t,ev){var i=new Image();i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2)}
 var k='mk-site-'+'/site/media';if(window.self===window.top&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');send('/site/media','موقع مشكاة')}
 document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){send('/site/'+a.dataset.ev,'موقع مشكاة — '+a.textContent.trim(),true)})})}catch(e){}})();</script>
