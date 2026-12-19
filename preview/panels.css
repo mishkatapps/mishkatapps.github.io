@@ -1,0 +1,48 @@
+/* ===== خلفيات لوحتي «مواقيت الصلاة» و«ذكر اليوم» ===== */
+.panel.big,.panel.dod{position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(233,207,140,.45);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.panel.big>*,.panel.dod>*{position:relative;z-index:2}
+.panel .fx{position:absolute!important;inset:0;z-index:0!important;pointer-events:none}
+
+/* ---------- مواقيت الصلاة: سماء تتبدّل مع وقت اليوم ---------- */
+.panel.big{--s1:#0b1640;--s2:#2a2370;--s3:#7a3d7a;--orb:#fff3c4;--orbx:12%;--orby:42px;--glow:rgba(255,235,170,.35);--stars:0;--sil:#061019;
+ background:linear-gradient(180deg,var(--s1) 0%,var(--s2) 55%,var(--s3) 100%);transition:background 1s}
+.panel.big[data-sky=fajr]{--s1:#0d1238;--s2:#3b2a6e;--s3:#c0607a;--orb:#fde7ff;--orbx:12%;--orby:42px;--glow:rgba(255,170,200,.35);--stars:.7}
+.panel.big[data-sky=shuruq]{--s1:#1d3f7a;--s2:#c66a5c;--s3:#f2b35b;--orb:#ffe7a0;--orbx:22%;--orby:42px;--glow:rgba(255,200,110,.55);--stars:0}
+.panel.big[data-sky=zuhr]{--s1:#0b4f86;--s2:#1673a6;--s3:#2f97b8;--orb:#fffbe0;--orbx:38%;--orby:42px;--glow:rgba(255,250,210,.45);--stars:0}
+.panel.big[data-sky=asr]{--s1:#13567a;--s2:#3f7f8a;--s3:#d59a4d;--orb:#ffe3a3;--orbx:28%;--orby:42px;--glow:rgba(255,205,120,.45);--stars:0}
+.panel.big[data-sky=maghrib]{--s1:#2a1a55;--s2:#8b2f5c;--s3:#ef7a3b;--orb:#ffb36b;--orbx:16%;--orby:42px;--glow:rgba(255,130,70,.55);--stars:.25}
+.panel.big[data-sky=isha]{--s1:#050a24;--s2:#0f1d4d;--s3:#1d2f6b;--orb:#f4f0d8;--orbx:10%;--orby:42px;--glow:rgba(230,230,255,.25);--stars:1}
+.panel.big .fx.orb{background:radial-gradient(circle at var(--orbx) var(--orby),var(--orb) 0 20px,var(--glow) 21px,transparent 120px)}
+.panel.big[data-sky=isha] .fx.orb,.panel.big[data-sky=fajr] .fx.orb{background:radial-gradient(circle at calc(var(--orbx) + 9px) calc(var(--orby) - 6px),var(--s1) 0 18px,transparent 19px),radial-gradient(circle at var(--orbx) var(--orby),var(--orb) 0 20px,var(--glow) 21px,transparent 110px)}
+.panel.big .fx.stars{opacity:var(--stars);transition:opacity 1s;background-image:
+ radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent),radial-gradient(1.6px 1.6px at 46% 26%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 63% 12%,#fff 50%,transparent),radial-gradient(1.3px 1.3px at 77% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 90% 10%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 36% 40%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 70% 46%,#fff 50%,transparent),radial-gradient(1px 1px at 8% 50%,#fff 50%,transparent);animation:mkTw 5s ease-in-out infinite alternate}
+@keyframes mkTw{from{filter:brightness(.7)}to{filter:brightness(1.3)}}
+.panel.big .fx.sky-sil{top:auto;height:150px;bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 150' preserveAspectRatio='none'%3E%3Cpath fill='%23061019' d='M0 150V118h40v-10h20v10h30V96c0-14 22-26 22-26s22 12 22 26v22h18V52l4-8 4 8v66h22v-30c0-24 44-42 44-42s44 18 44 42v30h22V40l5-10 5 10v78h26v-18c0-10 16-18 16-18s16 8 16 18v18h40v-14h30v14h24V60l4-8 4 8v58h20v-26c0-18 32-32 32-32s32 14 32 32v26h40V108h30v42z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;opacity:.9}
+.panel.big .fx.shade{background:linear-gradient(180deg,transparent 30%,rgba(3,12,20,.35) 100%)}
+.panel.big .pnext,.panel.big .pt,.panel.big .pctl select,.panel.big .pctl button{background:rgba(4,18,30,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgba(255,255,255,.18)}
+.panel.big .pt.next,.panel.big .pt.on{border-color:var(--gold)}
+.panel.big .pdate,.panel.big .pt b{color:#e7e2d2}
+
+/* ---------- ذكر اليوم: لوحة مخطوطة بلون يتغيّر مع أيام الأسبوع ---------- */
+.panel.dod{--d1:#0b4a3f;--d2:#06302b;--dg:rgba(233,207,140,.28);background:radial-gradient(ellipse at 50% 55%,rgba(255,240,200,.12),transparent 60%),linear-gradient(150deg,var(--d1),var(--d2))}
+.panel.dod[data-day="0"]{--d1:#0c4b6e;--d2:#06253f}           /* الأحد: لازوردي */
+.panel.dod[data-day="1"]{--d1:#5a1f3d;--d2:#2b0d22}           /* الاثنين: عنابي */
+.panel.dod[data-day="2"]{--d1:#3b2a78;--d2:#1a1140}           /* الثلاثاء: بنفسجي */
+.panel.dod[data-day="3"]{--d1:#0f5d5a;--d2:#06302f}           /* الأربعاء: فيروزي */
+.panel.dod[data-day="4"]{--d1:#4a4a14;--d2:#23240a}           /* الخميس: زيتوني */
+.panel.dod[data-day="5"]{--d1:#0b5a3a;--d2:#04291b}           /* الجمعة: أخضر زمردي */
+.panel.dod[data-day="6"]{--d1:#1b2f6b;--d2:#0a1435}           /* السبت: كحلي ملكي */
+.panel.dod .fx.girih{opacity:.22;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e9cf8c' stroke-width='1'%3E%3Cpath d='M40 12l8 20 20 8-20 8-8 20-8-20-20-8 20-8z'/%3E%3Cpath d='M20 20h40v40H20z' transform='rotate(45 40 40)'/%3E%3Cpath d='M20 20h40v40H20z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M0 0l12 12M80 0L68 12M0 80l12-12M80 80L68 68'/%3E%3C/g%3E%3C/svg%3E") 0 0/80px 80px;
+ -webkit-mask:radial-gradient(ellipse at 50% 55%,transparent 40%,#000 90%);mask:radial-gradient(ellipse at 50% 55%,transparent 40%,#000 90%)}
+.panel.dod .fx.frame{inset:10px;border:1px solid var(--dg);border-radius:18px}
+.panel.dod .fx.frame::before,.panel.dod .fx.frame::after{content:"";position:absolute;width:70px;height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 70'%3E%3Cg fill='none' stroke='%23e9cf8c' stroke-width='1.4'%3E%3Cpath d='M2 68V30C2 14 14 2 30 2h38'/%3E%3Cpath d='M10 68V34c0-13 11-24 24-24h34' opacity='.6'/%3E%3Cpath d='M18 18c6 0 10 4 10 10-6 0-10-4-10-10z' fill='%23e9cf8c' fill-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") no-repeat;opacity:.8}
+.panel.dod .fx.frame::before{top:-1px;right:-1px;transform:scaleX(-1)}
+.panel.dod .fx.frame::after{bottom:-1px;left:-1px;transform:scaleY(-1)}
+.panel.dod .fx.lamp{inset:0 auto auto 34px;width:58px;height:150px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 150'%3E%3Cg fill='none' stroke='%23e9cf8c' stroke-width='1.6'%3E%3Cpath d='M29 0v52'/%3E%3Cpath d='M22 52h14l-3 8h-8z'/%3E%3Cpath d='M15 62h28c0 0 6 14 6 30s-6 30-6 30H15s-6-14-6-30 6-30 6-30z'/%3E%3Cpath d='M29 62v60M19 66c-4 10-4 42 0 52M39 66c4 10 4 42 0 52'/%3E%3Cpath d='M17 122h24l-4 10H21z'/%3E%3Cpath d='M29 132v10'/%3E%3C/g%3E%3Ccircle cx='29' cy='92' r='7' fill='%23ffd97a'/%3E%3C/svg%3E") top/contain no-repeat;filter:drop-shadow(0 0 10px rgba(255,210,120,.7));transform-origin:50% 0;animation:mkSway 6s ease-in-out infinite alternate}
+@keyframes mkSway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.panel.dod .txt{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.panel.dod .lbl{background:rgba(0,0,0,.25)}
+@media (max-width:600px){.panel.dod .fx.lamp{width:40px;height:104px;left:22px}}
+@media (prefers-reduced-motion:reduce){.panel.dod .fx.lamp,.panel.big .fx.stars{animation:none}}

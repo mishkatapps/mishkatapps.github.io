@@ -56,7 +56,7 @@ var EN=!!window.MK_EN,clean=function(x){return String(x||'').replace(/[ \t]+\n/g
 var g=function(i){return document.getElementById(i)};if(g('dodCat'))g('dodCat').textContent=EN?(it.ce||it.c):it.c;if(g('dodSrc'))g('dodSrc').textContent=EN?(it.se||it.s||''):(it.s||'');var box=g('dodTxt');if(box){if(EN&&it.tl){box.innerHTML='';box.classList.add('en');[['tl',clean(it.tl)],['ar',txt],['tr',clean(it.en)]].forEach(function(p){if(!p[1])return;var e=document.createElement('div');e.className=p[0];e.textContent=p[1];if(p[0]==='ar')e.lang='ar';box.appendChild(e)})}else box.textContent=txt}
 function toast(m){var t=g('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
 if(g('dodCopy'))g('dodCopy').onclick=async function(){try{await navigator.clipboard.writeText(share);toast(EN?'Copied':'تم النسخ')}catch(e){}};
-if(g('dodShare'))g('dodShare').onclick=async function(){if(navigator.share){try{await navigator.share({title:EN?'Dhikr of the Day':'ذكر اليوم',text:share})}catch(e){}}else{try{await navigator.clipboard.writeText(share);toast(EN?'Copied — paste it anywhere':'تم النسخ — الصقه حيث تشاء')}catch(e){}}};})();</script>
+if(g('dodShare'))g('dodShare').onclick=async function(){if(navigator.share){try{await navigator.share({title:EN?'Dhikr of the Day':'ذكر اليوم',text:share})}catch(e){}}else{try{await navigator.clipboard.writeText(share);toast(EN?'Copied — paste it anywhere':'تم النسخ — الصقه حيث تشاء')}catch(e){}}};})();</script><link rel="stylesheet" href="preview/panels.css?v=1"><script src="preview/panels.js?v=1"></script>
 <script src="preview/bg.js?v=2"></script>
 </body>
 </html>
