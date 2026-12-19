@@ -4,231 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مشكاة — برمجيات نافعة للهاتف والحاسب</title>
-<meta name="description" content="مشكاة: برمجيات نافعة للهاتف والحاسب — سهلة الاستخدام وتحترم خصوصية المستخدم. من إصداراتها: المصحف الشريف وروض الذكر.">
-<meta name="theme-color" content="#05292e">
+<meta name="description" content="مشكاة: برمجيات نافعة للهاتف والحاسب — سهلة الاستخدام وتحترم خصوصية المستخدم. من إصداراتها: المصحف الشريف، وروض الذكر، وملصقات مشكاة، وثيمات الهاتف، وميزانية البيت.">
 <meta name="mk-title-en" content="Mishkat — Useful Software for Phone and Computer">
-<script src="js/i18n.js"></script>
 <meta property="og:title" content="مشكاة — برمجيات نافعة للهاتف والحاسب">
-<meta property="og:description" content="برمجيات نافعة للهاتف والحاسب، سهلة الاستخدام وتحترم خصوصيتك. من إصداراتها: المصحف الشريف وروض الذكر.">
+<meta property="og:description" content="برمجيات نافعة للهاتف والحاسب، سهلة الاستخدام وتحترم خصوصيتك.">
 <meta property="og:image" content="https://mishkatapps.github.io/img/share.png">
-<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="shortcut icon" href="favicon.ico">
+<link rel="shortcut icon" href="favicon.ico">
+<meta name="theme-color" content="#05292e">
+<script src="js/i18n.js"></script>
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
-<style>
-:root{--bg:#042328;--navy:#0a3d43;--card:rgba(12,84,90,.72);--line:rgba(212,175,95,.4);--gold:#e9cf8c;--gold2:#c99a45;--ink:#f3ead3;--mut:#b9b3a2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d8a8c 0%,#0a3d43 40%,#042328 85%) fixed var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
-a{color:var(--gold)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:5;background:rgba(3,30,34,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font-family:Amiri,serif;font-size:28px;font-weight:700}
-.brand img{width:40px;height:40px}
-.links{display:flex;gap:4px;flex-wrap:wrap}
-.links a{text-decoration:none;color:var(--ink);font-size:15px;padding:6px 12px;border-radius:999px}
-.links a:hover{background:rgba(233,207,140,.12);color:var(--gold)}
-.links a.cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14202a;font-weight:800}
-header.hero{text-align:center;padding:64px 0 40px}
-.hero img{width:150px;height:150px;filter:drop-shadow(0 10px 30px rgba(233,207,140,.25))}
-.hero h1{font-family:Amiri,serif;font-size:clamp(54px,10vw,88px);line-height:1.2;margin:10px 0 0;color:var(--gold);font-weight:700}
-.hero .en{letter-spacing:10px;color:var(--mut);font-size:15px;direction:ltr}
-.hero p.lead{font-size:clamp(18px,2.6vw,22px);max-width:640px;margin:18px auto 0}
-.ayah{font-family:Amiri,serif;font-size:clamp(22px,3.4vw,30px);color:#f6e7bd;margin:22px 0 0}
-.ayah small{font-family:Tajawal,sans-serif;font-size:14px;color:var(--mut)}
-.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
-.badges span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14.5px;background:rgba(255,255,255,.04)}
-section{padding:40px 0}
-h2{font-family:Amiri,serif;font-weight:700;font-size:clamp(32px,5vw,42px);color:var(--gold);text-align:center;margin:0 0 6px}
-.sub{text-align:center;color:var(--mut);margin:0 0 28px}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.app{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.app .h{display:flex;align-items:center;gap:16px}
-.app .h img{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
-.app h3{font-family:Amiri,serif;font-size:34px;margin:0;line-height:1.2;color:var(--gold)}
-.app .h small{color:var(--mut);font-size:14.5px}
-.app ul{list-style:none;padding:0;margin:0}
-.app li{position:relative;padding-right:22px;margin:3px 0;font-size:15.5px}
-.app li::before{content:"◆";position:absolute;right:0;color:var(--gold);font-size:11px;top:6px}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border-radius:999px;padding:11px 20px;font-weight:800;font-size:15.5px;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;font-family:inherit}
-.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14202a;border:0}
-.btn:hover{filter:brightness(1.08)}
-.ver{display:block;width:max-content;margin-top:4px;font-size:13px;font-weight:700;color:#14202a;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:999px;padding:1px 12px;direction:rtl}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.how div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
-.how b{color:var(--gold);font-size:19px;display:block;margin-bottom:4px}
-.how p{margin:0;font-size:15px}
-.support{background:#F7F1E3;color:#0A3A40;border-radius:30px;padding:28px 22px;max-width:560px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
-.support .ip{font-size:44px;font-weight:800;font-family:Arial,sans-serif;line-height:1}
-.qr{width:220px;height:220px;background:#fff;border-radius:16px;padding:8px}.qr img{width:100%;height:100%;display:block}
-.addr{direction:ltr;font-family:Arial,sans-serif;font-weight:800;font-size:clamp(22px,5vw,30px);background:#0A3A40;color:#D9B15C;border-radius:18px;padding:10px 24px}
-.support .btn{border-color:#0A3A40;color:#0A3A40}
-.support small{color:#4a5568;font-size:14px}
-.sayah{font-family:Amiri,serif;font-size:24px;color:#8a6a22}
-.about{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;text-align:center;max-width:640px;margin:0 auto}
-.about b{font-size:26px;display:block}
-.about .mail{direction:ltr;display:inline-block;font-size:18px;margin-top:6px;border:1px solid var(--line);border-radius:999px;padding:6px 20px;text-decoration:none}
-footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 20px calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:30px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0A3A40;color:var(--gold);border:1px solid var(--gold);padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
-.toast.on{opacity:1}
-.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;align-items:stretch}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 22px 18px;display:flex;flex-direction:column}
-.panel h3{margin:0 0 10px;font-family:Amiri,serif;color:var(--gold);font-size:28px;display:flex;align-items:center;gap:8px}
-.dod .lbl{align-self:flex-start;font-size:13.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin-bottom:10px}
-.dod .txt{font-family:Amiri,serif;font-size:clamp(22px,3vw,27px);line-height:2;color:#f6e7bd;text-align:center;flex:1;display:flex;align-items:center;justify-content:center;white-space:pre-line}
-.dod .src{color:var(--mut);font-size:13.5px;text-align:center;margin-top:8px}
-.dod .btns{justify-content:center}
-.pnext{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(233,207,140,.08);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
-.pnext small{color:var(--mut);font-size:13.5px;display:block}
-.pnext b{font-family:Amiri,serif;font-size:30px;color:var(--gold);line-height:1.2}
-.pnext .at{font-size:20px;font-weight:800;margin-inline-start:8px}
-.pnext .cd{font-family:Arial,sans-serif;font-weight:800;font-size:clamp(24px,4vw,30px);color:var(--gold);direction:ltr;letter-spacing:1px}
-.pdate{color:var(--mut);font-size:13.5px;margin:8px 2px 4px;text-align:center}
-.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.pt{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,95,.22);border-radius:14px;padding:8px 6px;text-align:center;line-height:1.5}
-.pt .i{display:block;font-size:20px}.pt b{display:block;font-size:15px}.pt .t{font-weight:800;font-size:16px;color:var(--gold)}
-.pt.next{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14202a;border-color:transparent}.pt.next .t{color:#14202a}
-.pt.cur{border-color:var(--gold)}
-.pctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.pctl select,.pctl button{flex:1;min-width:120px;background:rgba(3,30,34,.6);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center}
-.stat .ic{font-size:28px}.stat .n{font-family:Arial,sans-serif;font-weight:800;font-size:clamp(32px,5vw,42px);color:var(--gold);line-height:1.3;direction:ltr}
-.stat .l{font-size:15px}.stat small{display:block;color:var(--mut);font-size:12.5px}
-.upd{text-align:center;color:var(--mut);font-size:13px;margin-top:14px}
-@media(max-width:640px){.plist{grid-template-columns:repeat(2,1fr)}}
-</style>
+<link rel="stylesheet" href="css/mishkat.css?v=6">
 <link rel="stylesheet" href="css/site.css?v=13">
-<link rel="stylesheet" href="css/stk-apps.css?v=3">
-<link rel="stylesheet" href="css/andalus.css?v=1">
-</head>
-<body>
-<nav><div class="wrap"><a class="brand" href="#top"><img src="img/mishkat.svg" alt=""><span data-en="Mishkat">مشكاة</span></a>
-<div class="links"><a href="#today" data-en="Today">اليوم والمواقيت</a><a href="#apps" data-en="Apps">التطبيقات</a><a href="#install" data-en="Install">التثبيت</a><a href="media.html" data-en="Ads &amp; Video">الإعلانات</a><a href="#stats" data-en="Numbers">بالأرقام</a><a href="#about" data-en="About">عن مشكاة</a><a href="programs/" id="mkPortalLink" style="display:none" data-en="Programs Portal">بوابة البرامج</a><a href="control/" id="mkControlLink" style="display:none" data-en="Control Portal">بوابة الكنترول</a><a href="fun/" id="mkFunLink" style="display:none" data-en="Fun Portal">بوابة الترفيه</a><a class="cta" href="support.html" data-en="♡ Support us">♡ ادعمنا</a></div></div></nav>
-<script>/* يظهر رابطا «بوابة البرامج» و«بوابة الكنترول» فقط إذا فعّلهما المدير */(function(){try{fetch("https://uakmtakkctlkjvuityug.supabase.co/rest/v1/rpc/portal_status",{method:"POST",headers:{apikey:"sb_publishable_qHWTZdtAJgTlYMmYuGq2mA_6nE8nX-J","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(v){if(v===true){var a=document.getElementById("mkPortalLink");if(a)a.style.display=""}}).catch(function(){});fetch("https://uakmtakkctlkjvuityug.supabase.co/rest/v1/rpc/control_portal_status",{method:"POST",headers:{apikey:"sb_publishable_qHWTZdtAJgTlYMmYuGq2mA_6nE8nX-J","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(v){if(v===true){var a=document.getElementById("mkControlLink");if(a)a.style.display=""}}).catch(function(){});fetch("https://uakmtakkctlkjvuityug.supabase.co/rest/v1/rpc/fun_portal_status",{method:"POST",headers:{apikey:"sb_publishable_qHWTZdtAJgTlYMmYuGq2mA_6nE8nX-J","Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(v){if(v===true){var a=document.getElementById("mkFunLink");if(a)a.style.display=""}}).catch(function(){})}catch(e){}})();</script>
+<link rel="stylesheet" href="css/mishkat.css?v=6">
 
-<header class="hero" id="top"><div class="wrap">
-<div class="heroapps"><a class="appbtn" href="https://mohammadelshennawy-bit.github.io/Quran-app/" data-ev="open-quran"><img src="img/quran-icon.png?v=2" alt=""><span data-en="The Noble Quran">المصحف الشريف</span></a><a class="appbtn" href="https://mohammadelshennawy-bit.github.io/rawd-azkar/" data-ev="open-rawd"><img src="img/rawd-icon.png?v=2" alt=""><span data-en="Rawd al-Dhikr">روض الذكر</span></a></div>
-<img src="img/mishkat.svg" alt="شعار مشكاة" data-en-alt="Mishkat logo">
-<h1 data-en="Mishkat">مشكاة</h1>
-<div class="en">MISHKAT APPS</div>
-<p class="lead" data-en="Useful software for phone and computer — easy to use, carefully crafted, and respectful of your privacy.">برمجيات نافعة للهاتف والحاسب — سهلة الاستخدام، متقنة، وتحترم خصوصيتك.</p>
-<div class="ayah"><span lang="ar" dir="rtl">﴿مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ﴾</span> <small data-en="[An-Nur 24:35] — “The example of His light is like a niche (mishkat) within which is a lamp.”">[النور: 35]</small></div>
-<div class="platbar"><span data-en="📱 Android">📱 أندرويد</span><span data-en="🍎 iPhone &amp; iPad">🍎 آيفون وآيباد</span><span data-en="💻 Windows &amp; Mac">💻 ويندوز وماك</span></div>
-<div class="dates" id="mkDates"></div>
+</head>
+<body class="">
+<nav><div class="wrap"><a class="brand" href="./"><img src="img/mishkat.svg" alt=""><span>مشكاة</span></a>
+<div class="links"><a href="apps.html">التطبيقات</a><a href="today.html">اليوم والمواقيت</a><a href="portals.html">البوابات</a><a href="media.html">الإعلانات والفيديو</a><a href="about.html">عن مشكاة</a><a class="cta" href="support.html">♡ ادعمنا</a></div></div></nav>
+
+<header class="hero2" id="top"><div class="wrap">
+<div>
+ <div class="logo"><img src="img/mishkat.svg" alt="شعار مشكاة"><div><h1>مشكاة</h1><div class="tag">MISHKAT APPS</div></div></div>
+ <p class="lead">برمجيات نافعة للهاتف والحاسب — سهلة الاستخدام، متقنة، وتحترم خصوصيتك.</p>
+ <div class="ayah">﴿مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ﴾ <small>[النور: 35]</small></div>
+ <div class="cta"><a class="btn gold" href="apps.html">تصفّح كل التطبيقات</a><a class="appchip" href="https://mohammadelshennawy-bit.github.io/Quran-app/"><img src="img/quran-icon.png?v=2" alt="">المصحف الشريف</a><a class="appchip" href="https://mohammadelshennawy-bit.github.io/rawd-azkar/"><img src="img/rawd-icon.png?v=2" alt="">روض الذكر</a></div>
+ <div class="plats"><span>📱 أندرويد</span><span>🍎 آيفون وآيباد</span><span>💻 ويندوز وماك</span></div>
+</div>
+<aside class="todaycard" aria-label="اليوم">
+ <div class="dates" id="mkDates"></div>
+ <div class="pnext"><div><small>الصلاة القادمة · <span id="prCity"></span></small><b id="prNext"></b><span class="at" id="prAt"></span></div><div style="text-align:center"><small>متبقٍّ</small><div class="cd" id="prCd">--:--:--</div></div></div>
+<div class="pdate" id="prDate"></div>
+<div class="plist" id="prList"></div>
+<div class="pctl"><select id="prCitySel" aria-label="المدينة"></select><select id="prMethod" aria-label="طريقة الحساب"></select><button id="prGeo">📍 موقعي</button></div>
+ <div class="mini-dod"><div class="lbl">✦ ذكر اليوم</div><div class="txt" id="dodTxt"></div></div>
+ <a class="more" href="today.html">صفحة «اليوم» كاملة: المواقيت، وذكر اليوم، وحديث اليوم ←</a>
+</aside>
 </div></header>
 
-<section id="today"><div class="wrap">
-<div class="today one">
- <article class="panel prayer"><h3 data-en="🕌 Prayer Times">🕌 مواقيت الصلاة</h3>
-  <div class="pnext"><div><small><span data-en="Next prayer">الصلاة القادمة</span> · <span id="prCity"></span></small><b id="prNext"></b><span class="at" id="prAt"></span></div><div style="text-align:center"><small data-en="Remaining">متبقٍّ</small><div class="cd" id="prCd">--:--:--</div></div></div>
-  <div class="pdate" id="prDate"></div>
-  <div class="plist" id="prList"></div>
-  <div class="pctl"><select id="prCitySel" aria-label="المدينة" data-en-aria-label="City"></select><select id="prMethod" aria-label="طريقة الحساب" data-en-aria-label="Calculation method"></select><button id="prGeo" data-en="📍 My location">📍 موقعي</button></div></article>
-</div>
-<div class="greet" id="greet" hidden></div>
-<section class="hadith" id="mkHadith" hidden></section>
-<div class="today one">
- <article class="panel dod"><h3 data-en="✦ Dhikr of the Day">✦ ذكر اليوم</h3><span class="lbl" id="dodCat"></span><div class="txt" id="dodTxt"></div><div class="src" id="dodSrc"></div>
-  <div class="btns"><button class="btn" id="dodCopy" data-en="⧉ Copy">⧉ نسخ</button><button class="btn" id="dodShare" data-en="↗ Share">↗ مشاركة</button><a class="btn gold" href="https://mohammadelshennawy-bit.github.io/rawd-azkar/" data-ev="open-rawd-dod" data-en="More in Rawd al-Dhikr">المزيد في روض الذكر</a></div></article>
-</div>
-</div></section>
+<div class="wrap"><div class="trust">
+<div><b>مجانية تمامًا</b><span>التطبيقات الإسلامية كلها</span></div>
+<div><b>بلا إعلانات</b><span>وتحترم خصوصيتك</span></div>
+<div><b>تعمل دون إنترنت</b><span>بعد التثبيت مرة واحدة</span></div>
+<div><b>لكل الأجهزة</b><span>هاتف، لوحي، حاسب</span></div>
+</div></div>
 
-<section id="apps"><div class="wrap">
-<h2 data-en="Our Apps">تطبيقاتنا</h2><p class="sub" data-en="Download the app you want — or open it in your browser from the buttons at the top of the page">حمّل التطبيق الذي تريده — أو افتحه في المتصفح من الزرين أعلى الصفحة</p>
-<div class="apps">
- <article class="app"><div class="h"><img src="img/quran-icon.png?v=2" alt=""><div><h3 data-en="The Noble Quran">المصحف الشريف</h3><small data-en="Hafs ʿan ʿAsim narration">برواية حفص عن عاصم</small><span class="ver" id="verQuran">…</span></div></div>
-  <ul data-en="&lt;li&gt;The complete Holy Quran in the Uthmani script&lt;/li&gt;&lt;li&gt;5 Mushaf fonts, including the Madinah Mushaf (Hafs), with adjustable size&lt;/li&gt;&lt;li&gt;Page view or continuous scroll, with night and day modes&lt;/li&gt;&lt;li&gt;Reading statistics: letters, words, verses and time for every session, with Khatma tracking&lt;/li&gt;&lt;li&gt;Surah and Juz index, search in the Quran text, and bookmarks&lt;/li&gt;&lt;li&gt;Prayer times for 52 cities or your location, with a countdown to the next prayer&lt;/li&gt;&lt;li&gt;Backup of your data; works fully offline — free and ad-free&lt;/li&gt;"><li>القرآن الكريم كاملًا بالرسم العثماني</li><li>5 خطوط للمصحف منها خط مصحف المدينة النبوية، مع تكبير الخط</li><li>عرض صفحات أو تمرير متصل، ووضع ليلي ونهاري</li><li>إحصاءات القراءة: الأحرف والكلمات والآيات وزمن كل جلسة، مع متابعة الختمة</li><li>فهرس السور والأجزاء، والبحث في نص القرآن، وعلامات مرجعية</li><li>مواقيت الصلاة لـ52 مدينة أو لموقعك، مع عدّاد للصلاة القادمة</li><li>نسخ احتياطي لبياناتك، ويعمل كاملًا دون إنترنت — مجاني وبلا إعلانات</li></ul>
-  <div class="btns"><a class="btn gold" href="https://mohammadelshennawy-bit.github.io/Quran-app/download.html" data-ev="dl-quran" data-en="⬇ Download &amp; install">⬇ تحميل وتثبيت</a></div></article>
- <article class="app"><div class="h"><img src="img/rawd-icon.png?v=2" alt=""><div><h3 data-en="Rawd al-Dhikr">روض الذكر</h3><small data-en="Fully-vowelled adhkar &amp; duas — Arabic &amp; English">الأذكار والأدعية مشكولةً — بالعربية والإنجليزية</small><span class="ver" id="verRawd">…</span></div></div>
-  <ul data-en="&lt;li&gt;347 adhkar and duas in 16 sections, from Hisn al-Muslim and the Prophet’s ﷺ comprehensive supplications&lt;/li&gt;&lt;li&gt;Smart counter for every dhikr: complete or reset with one tap, with virtue and source&lt;/li&gt;&lt;li&gt;Automatic reset by prayer times: morning at Fajr, evening at Asr, sleep at Maghrib&lt;/li&gt;&lt;li&gt;“Mishkat al-Nubuwwa”: a fully-vowelled Prophetic hadith every day, from 300 hadiths, on a shareable card&lt;/li&gt;&lt;li&gt;Occasion greetings with stickers and images to share, and early reminders of upcoming occasions&lt;/li&gt;&lt;li&gt;Prayer times, “Suggested for you now”, and morning/evening/sleep reminders&lt;/li&gt;&lt;li&gt;Electronic tasbih with ready adhkar and your own custom adhkar&lt;/li&gt;&lt;li&gt;English: transliteration and translation under every dhikr · 3 themes and 4 Quranic fonts&lt;/li&gt;"><li>347 ذكرًا ودعاءً في 16 بابًا من «حصن المسلم» وجوامع دعاء النبي <span style="font-family:Amiri,serif">ﷺ</span></li><li>عدّاد ذكي لكل ذكر: إتمام العدّ والتصفير بضغطة، مع الفضل والتخريج</li><li>تصفير تلقائي بمواقيت الصلاة: الصباح عند الفجر، والمساء عند العصر، والنوم عند المغرب</li><li>«مشكاة النبوة»: حديث نبوي مشكول كل يوم من 300 حديث في بطاقة للمشاركة</li><li>تهاني المناسبات مع ملصقات وصور للمشاركة، وتذكير مسبق بالمناسبات</li><li>مواقيت الصلاة و«مقترح لك الآن» وتذكيرات الصباح والمساء والنوم</li><li>سبحة إلكترونية بأذكار جاهزة وأذكارك الخاصة</li><li>الإنجليزية: النطق والترجمة تحت كل ذكر · 3 سمات و4 خطوط قرآنية</li></ul>
-  <div class="btns"><a class="btn gold" href="https://mohammadelshennawy-bit.github.io/rawd-azkar/download.html" data-ev="dl-rawd" data-en="⬇ Download &amp; install">⬇ تحميل وتثبيت</a></div></article>
-</div>
-<div class="stkHead"><h3><img src="img/stickers-icon.png" alt="" style="width:40px;height:40px;vertical-align:middle;border-radius:10px"> <span id="stkTitle" data-en="Mishkat Stickers — five WhatsApp apps">ملصقات مشكاة — خمسة تطبيقات لواتساب</span><span class="ver" id="verStk">…</span></h3>
-<p data-en="Islamic stickers added to WhatsApp as real stickers — each app holds up to 10 packs. Free and ad-free.">ملصقات إسلامية تُضاف إلى واتساب ملصقاتٍ حقيقية — كل تطبيق يحمل حتى 10 حزم. مجانية وبلا إعلانات.</p>
-<p class="stkSum" id="stkSum"></p>
-<p style="margin-top:10px"><a class="btn sm" href="stickers/" data-ev="open-stickers2" data-en="🌐 Browse all stickers">🌐 تصفّح كل الملصقات</a></p></div>
-<div class="apps" id="stkApps"><p class="sub" data-en="Loading the sticker packs…">جارٍ تحميل حزم الملصقات…</p></div>
-<p style="text-align:center;margin-top:24px"><a class="btn" href="media.html" data-en="🎬 Watch the ads &amp; video">🎬 شاهد الإعلانات والفيديو</a></p></div></section>
-
-<section id="install"><div class="wrap">
-<h2 data-en="How to Install">طريقة التثبيت</h2><p class="sub" data-en="Each app’s download page detects your device and shows you the right steps">صفحة التحميل لكل تطبيق تتعرّف على جهازك وتعرض لك الخطوات المناسبة</p>
-<div class="how">
- <div><b data-en="Android">أندرويد</b><p data-en="Open the app link in Chrome → menu ⋮ → “Install app”. It updates automatically. Or download the APK file from the download page.">افتح رابط التطبيق في Chrome ← القائمة ⋮ ← «تثبيت التطبيق». يتحدث تلقائيًا. أو حمّل ملف APK من صفحة التحميل.</p></div>
- <div><b data-en="iPhone &amp; iPad">آيفون وآيباد</b><p data-en="Open the link in Safari → Share button → “Add to Home Screen”.">افتح الرابط في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p></div>
- <div><b data-en="Windows &amp; Mac">ويندوز وماك</b><p data-en="Open the link in Edge or Chrome → the install icon in the address bar.">افتح الرابط في Edge أو Chrome ← أيقونة التثبيت في شريط العنوان.</p></div>
+<section id="apps" class="band" style="margin-top:40px"><div class="wrap">
+<div class="shead"><div><h2>تطبيقات مشكاة</h2><p class="sub">كل تطبيق في بطاقة واحدة، والتفاصيل في صفحته</p></div>
+<div class="chips" id="chips"><button class="on" data-c="all">الكل</button><button data-c="isl">إسلامية</button><button data-c="stk">ملصقات واتساب</button><button data-c="phone">تخصيص الهاتف</button><button data-c="home">البيت والبيانات</button></div></div>
+<div class="grid3">
+ <article class="acard" data-c="isl"><div class="h"><img src="img/quran-icon.png?v=2" alt=""><div><h3>المصحف الشريف</h3><span class="cat">إسلامية</span><span class="ver" id="verQuran"></span></div></div>
+  <p>القرآن الكريم كاملًا بالرسم العثماني برواية حفص، بخمسة خطوط، مع إحصاءات القراءة ومتابعة الختمة ومواقيت الصلاة.</p><div class="pl">أندرويد · آيفون وآيباد · ويندوز وماك</div>
+  <div class="btns"><a class="btn gold" href="https://mohammadelshennawy-bit.github.io/Quran-app/download.html">⬇ تحميل وتثبيت</a><a class="btn" href="quran.html">التفاصيل</a></div></article>
+ <article class="acard" data-c="isl"><div class="h"><img src="img/rawd-icon.png?v=2" alt=""><div><h3>روض الذكر</h3><span class="cat">إسلامية</span><span class="ver" id="verRawd"></span></div></div>
+  <p>347 ذكرًا ودعاءً في 16 بابًا، بعدّاد ذكي وتصفير تلقائي بمواقيت الصلاة، وحديث كل يوم، بالعربية والإنجليزية.</p><div class="pl">أندرويد · آيفون وآيباد · ويندوز وماك</div>
+  <div class="btns"><a class="btn gold" href="https://mohammadelshennawy-bit.github.io/rawd-azkar/download.html">⬇ تحميل وتثبيت</a><a class="btn" href="rawd.html">التفاصيل</a></div></article>
+ <article class="acard" data-c="stk"><div class="h"><img src="img/stickers-icon.png" alt=""><div><h3>ملصقات مشكاة</h3><span class="cat">ملصقات واتساب</span><span class="ver" id="verStk"></span></div></div>
+  <p id="stkLine">تطبيقات تضيف ملصقات إسلامية حقيقية إلى واتساب، منها ملصقات متحركة — مجانية وبلا إعلانات.</p><div class="pl">أندرويد · ويندوز (واتساب ديسكتوب)</div>
+  <div class="btns"><a class="btn gold" href="stickers.html">اختر تطبيقك</a><a class="btn" href="stickers/">تصفّح الملصقات</a></div></article>
+ <article class="acard" data-c="phone"><div class="h"><img src="img/themes-icon.png?v=1" alt=""><div><h3>ثيمات الهاتف</h3><span class="cat">تخصيص الهاتف</span></div></div>
+  <p>ساعة تناظرية وحالة البطارية ومواقيت الصلاة على خلفيات من الطبيعة، مع ودجات للشاشة الرئيسية.</p><div class="pl">أندرويد</div>
+  <div class="btns"><a class="btn gold" href="https://github.com/mohammadelshennawy-bit/mishkat-live-themes/releases/latest/download/mishkat-live-themes.apk">⬇ تحميل APK</a><a class="btn" href="themes.html">التفاصيل</a></div></article>
+ <article class="acard" data-c="home"><div class="h"><img src="img/budget-icon.png?v=1" alt=""><div><h3>ميزانية البيت</h3><span class="cat">البيت والبيانات</span></div></div>
+  <p>سجّل الدخل والمصروفات وتابع ميزانية الأسرة، ويشترك فيها أفراد البيت برمز دعوة.</p><div class="pl">يعمل في المتصفح على أي جهاز</div>
+  <div class="btns"><a class="btn gold" href="home-budget/">افتح التطبيق</a></div></article>
 </div></div></section>
 
-<section id="stats"><div class="wrap">
-<h2 data-en="Mishkat in Numbers">مشكاة بالأرقام</h2><p class="sub" data-en="Live counters for the site and the apps">عدّادات حيّة لمتابعة الموقع والتطبيقات</p>
-<div class="stats">
- <div class="stat"><div class="ic">👁️</div><div class="n" id="stSite">—</div><div class="l" data-en="Mishkat site visits">زيارات موقع مشكاة</div></div>
- <div class="stat"><div class="ic">📊</div><div class="n" id="stAll">—</div><div class="l" data-en="Total visits &amp; usage">إجمالي الزيارات والاستخدام</div><small data-en="The site and both apps">الموقع والتطبيقان معًا</small></div>
- <div class="stat"><div class="ic">📖</div><div class="n" id="stQuran">—</div><div class="l" data-en="The Noble Quran downloads">تحميلات المصحف الشريف</div><small data-en="Android version (APK)">نسخة أندرويد (APK)</small></div>
- <div class="stat"><div class="ic">📿</div><div class="n" id="stRawd">—</div><div class="l" data-en="Rawd al-Dhikr downloads">تحميلات روض الذكر</div><small data-en="Android version (APK)">نسخة أندرويد (APK)</small></div>
-</div>
-<p class="upd" id="stUpd"></p></div></section>
-
-<section id="supportcta"><div class="wrap" style="text-align:center">
-<h2 data-en="Support Mishkat">ادعم مشكاة</h2><p class="sub" data-en="Help develop Mishkat’s free apps and keep them ad-free">ساهم في تطوير تطبيقات مشكاة المجانية وإبقائها بلا إعلانات</p>
-<a class="btn gold" href="support.html" style="font-size:18px;padding:13px 34px" data-en="♡ Support Mishkat">♡ ادعم مشكاة</a></div></section>
-
-<section id="about"><div class="wrap">
-<h2 data-en="About Mishkat">عن مشكاة</h2>
-<div class="about">
- <p style="margin-top:0" data-en="“Mishkat” produces useful software for phone and computer, combining ease of use, careful craftsmanship and respect for user privacy. It began with free Islamic apps and extends to software for data management, databases and other fields.">«مشكاة» مبادرة لإنتاج برمجيات نافعة للهاتف والحاسب، تجمع بين سهولة الاستخدام وإتقان العمل واحترام خصوصية المستخدم. بدأت بتطبيقات إسلامية مجانية، وتمتد إلى برمجيات لإدارة البيانات وقواعد البيانات وغيرها من المجالات.</p>
- <b data-en="Dr. Mohammad El-Shennawy">د. محمد الشناوي</b>
- <a class="mail" href="mailto:mishkatapps@gmail.com">✉ mishkatapps@gmail.com</a>
- <p style="font-family:Amiri,serif;font-size:22px;color:#f6e7bd;margin:18px 0 0" data-en="We ask Allah to make it an ongoing charity and a benefit to everyone who uses it.">نسأل الله أن يجعلها صدقةً جاريةً ونفعًا لكل من استخدمها</p>
+<section id="explore"><div class="wrap">
+<div class="shead"><div><h2>اكتشف مشكاة</h2><p class="sub">كل قسم في صفحة مستقلة</p></div></div>
+<div class="grid3 quick">
+ <a class="portal" href="apps.html"><b>🗂 التطبيقات</b><p>كل تطبيقات مشكاة مع التصنيفات وصفحات التفاصيل</p></a>
+ <a class="portal" href="today.html"><b>🕌 اليوم والمواقيت</b><p>مواقيت الصلاة، وذكر اليوم، وحديث اليوم، والتهاني</p></a>
+ <a class="portal" href="portals.html"><b>🚪 البوابات</b><p>بوابة البرامج، وبوابة الكنترول، وبوابة الترفيه</p></a>
+ <a class="portal" href="media.html"><b>🎬 الإعلانات والفيديو</b><p>إعلانات التطبيقات وفيديوهات قناة مشكاة</p></a>
+ <a class="portal" href="about.html"><b>✦ عن مشكاة</b><p>من نحن، ومشكاة بالأرقام، والتواصل</p></a>
 </div></div></section>
-
-<footer><span data-en="© Mishkat · MISHKAT APPS — Useful software for phone and computer">© مشكاة · MISHKAT APPS — برمجيات نافعة للهاتف والحاسب</span><br><a href="admin/" rel="nofollow" style="color:inherit;opacity:.55;font-size:12.5px;text-decoration:none" data-en="🔒 Admin">🔒 دخول الإدارة</a></footer>
+<div style="display:none"><div id="greet" hidden></div><section id="mkHadith" hidden></section></div>
+<footer class="ft"><div class="wrap cols">
+<div><b>التطبيقات</b><a href="quran.html">المصحف الشريف</a><a href="rawd.html">روض الذكر</a><a href="stickers.html">ملصقات مشكاة</a><a href="themes.html">ثيمات الهاتف</a><a href="home-budget/">ميزانية البيت</a></div>
+<div><b><a href="portals.html" style="color:inherit">البوابات</a></b><a href="programs/">بوابة البرامج</a><a href="control/">بوابة الكنترول</a><a href="fun/">بوابة الترفيه</a></div>
+<div><b>مساعدة</b><a href="today.html">اليوم والمواقيت</a><a href="quran.html#install">طريقة التثبيت</a><a href="media.html">الإعلانات والفيديو</a></div>
+<div><b>تواصل</b><a href="mailto:mishkatapps@gmail.com" style="direction:ltr;text-align:start;unicode-bidi:plaintext">mishkatapps@gmail.com</a><a href="support.html">ادعم مشكاة</a><a href="admin/" rel="nofollow" style="opacity:.5;font-size:13px">🔒 دخول الإدارة</a></div>
+</div><div class="copy">© مشكاة · MISHKAT APPS — برمجيات نافعة للهاتف والحاسب</div></footer>
 <div class="toast" id="toast"></div>
+<script src="js/mk-en.js?v=4"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.langbtn');if(b)b.href=location.pathname+'?lang='+(window.MK_EN?'ar':'en')+location.hash});</script>
+
 <script src="js/prayer.js"></script>
 <script src="js/greet-data.js?v=12"></script>
 <script src="js/hadith-data.js?v=13"></script>
-<script src="js/greet.js?v=13"></script>
+<script src="js/mk-greet.js?v=2"></script>
 <script src="js/dhikr.js"></script>
-<script src="js/stk-apps.js?v=2"></script>
+<script>(function(){var P=window.MK_DHIKR||[];if(!P.length)return;var d=new Date(),it=P[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%P.length];
+var EN=!!window.MK_EN,clean=function(x){return String(x||'').replace(/[ \t]+\n/g,'\n').replace(/\n\s*\n+/g,'\n').trim()};var txt=clean(it.t),share=EN?(clean(it.tl)+'\n\n'+txt+'\n\n'+clean(it.en)+'\n\n'+(it.se||it.s||'')+'\n— Mishkat: https://mishkatapps.github.io/?lang=en'):(txt+'\n\n'+(it.s||'')+'\n— من موقع مشكاة: https://mishkatapps.github.io/');
+var g=function(i){return document.getElementById(i)};if(g('dodCat'))g('dodCat').textContent=EN?(it.ce||it.c):it.c;if(g('dodSrc'))g('dodSrc').textContent=EN?(it.se||it.s||''):(it.s||'');var box=g('dodTxt');if(box){if(EN&&it.tl){box.innerHTML='';box.classList.add('en');[['tl',clean(it.tl)],['ar',txt],['tr',clean(it.en)]].forEach(function(p){if(!p[1])return;var e=document.createElement('div');e.className=p[0];e.textContent=p[1];if(p[0]==='ar')e.lang='ar';box.appendChild(e)})}else box.textContent=txt}
+function toast(m){var t=g('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+if(g('dodCopy'))g('dodCopy').onclick=async function(){try{await navigator.clipboard.writeText(share);toast(EN?'Copied':'تم النسخ')}catch(e){}};
+if(g('dodShare'))g('dodShare').onclick=async function(){if(navigator.share){try{await navigator.share({title:EN?'Dhikr of the Day':'ذكر اليوم',text:share})}catch(e){}}else{try{await navigator.clipboard.writeText(share);toast(EN?'Copied — paste it anywhere':'تم النسخ — الصقه حيث تشاء')}catch(e){}}};})();</script><script>/* البوابات تظهر فقط إذا فعّلها المدير — كما في الموقع الحالي */(function(){var U="https://uakmtakkctlkjvuityug.supabase.co/rest/v1/rpc/",K="sb_publishable_qHWTZdtAJgTlYMmYuGq2mA_6nE8nX-J";[["portal_status","pvProg"],["control_portal_status","pvCtrl"],["fun_portal_status","pvFun"]].forEach(function(p){try{fetch(U+p[0],{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(v){if(v===true){var a=document.getElementById(p[1]);if(a){a.hidden=false;var s=document.getElementById("portals");if(s)s.hidden=false}}}).catch(function(){})}catch(e){}})})();</script>
 <script>
-(function(){ // ذكر اليوم — نفس اختيار تطبيق روض الذكر
-  var EN=!!window.MK_EN,P=window.MK_DHIKR||[];if(!P.length)return;var d=new Date(),it=P[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%P.length];
-  var clean=function(x){return String(x||'').replace(/[ \t]+\n/g,'\n').replace(/\n\s*\n+/g,'\n').trim()};
-  var txt=clean(it.t),box=document.getElementById('dodTxt'),share;
-  document.getElementById('dodCat').textContent=EN?(it.ce||it.c):it.c;
-  document.getElementById('dodSrc').textContent=EN?(it.se||it.s||''):(it.s||'');
-  if(EN&&it.tl){ // الترتيب: النطق اللاتيني ← النص العربي ← الترجمة
-    box.classList.add('en');box.innerHTML='';
-    [['tl',clean(it.tl)],['ar',txt],['tr',clean(it.en)]].forEach(function(p){if(!p[1])return;var e=document.createElement('div');e.className=p[0];e.textContent=p[1];if(p[0]==='ar')e.lang='ar';box.appendChild(e)});
-    share=clean(it.tl)+'\n\n'+txt+'\n\n'+clean(it.en)+'\n\n'+(it.se||it.s||'')+'\n— Mishkat: https://mishkatapps.github.io/?lang=en';
-  } else { box.textContent=txt; share=txt+'\n\n'+(it.s||'')+'\n— من موقع مشكاة: https://mishkatapps.github.io/'; }
-  function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
-  document.getElementById('dodCopy').onclick=async function(){try{await navigator.clipboard.writeText(share);toast(EN?'Copied':'تم النسخ')}catch(e){}};
-  document.getElementById('dodShare').onclick=async function(){if(navigator.share){try{await navigator.share({title:EN?'Dhikr of the Day':'ذكر اليوم',text:share})}catch(e){}}else{try{await navigator.clipboard.writeText(share);toast(EN?'Copied — paste it anywhere':'تم النسخ — الصقه حيث تشاء')}catch(e){}}};
+(function(){ // تصنيف التطبيقات
+ var bs=document.querySelectorAll('#chips button'),cs=document.querySelectorAll('.acard');
+ bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});cs.forEach(function(c){c.hidden=!(b.dataset.c==='all'||c.dataset.c===b.dataset.c)})}});
 })();
-(function(){ // العدّادات
-  var fmt=function(n){return n==null?'—':Number(n).toLocaleString('en-US')};
-  var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=fmt(v)};
-  var C='mk-stats',c=null;try{c=JSON.parse(localStorage.getItem(C)||'null')}catch(e){}
-  if(c){['stSite','stAll','stQuran','stRawd'].forEach(function(k){if(c[k]!=null)set(k,c[k])})}
-  var out=Object.assign({},c||{});
-  var gc=function(path){return fetch('https://mishkat.goatcounter.com/counter/'+encodeURIComponent(path)+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return +String(j.count).replace(/[^0-9]/g,'')})};
-  var setVer=function(id,v){var e=document.getElementById(id);if(e&&v)e.textContent=(window.MK_EN?'Version ':'الإصدار ')+String(v).replace(/^v/i,'')};
-  if(c){setVer('verQuran',c.verQuran);setVer('verRawd',c.verRawd);setVer('verStk',c.verStk)}
-  var gh=function(repo,vk){return fetch('https://api.github.com/repos/mohammadelshennawy-bit/'+repo+'/releases?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){var n=0,latest=null;a.forEach(function(x){if(!latest&&!x.draft&&!x.prerelease)latest=x.tag_name;(x.assets||[]).forEach(function(s){if(/\.apk$/i.test(s.name))n+=s.download_count})});if(latest){out[vk]=latest;setVer(vk,latest)}return n})};
-  var jobs=[['stSite',gc('/site/home')],['stAll',gc('TOTAL')],['stQuran',gh('Quran-app','verQuran')],['stRawd',gh('rawd-azkar','verRawd')],['stStk',gh('mishkat-stickers','verStk')]];
-  Promise.all(jobs.map(function(j){return j[1].then(function(v){out[j[0]]=v;set(j[0],v)}).catch(function(){})})).then(function(){
-    try{localStorage.setItem(C,JSON.stringify(out))}catch(e){}
-    document.getElementById('stUpd').textContent=(window.MK_EN?'Last updated: ':'آخر تحديث: ')+new Date().toLocaleString(window.MK_EN?'en-GB':'ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'});
-  });
+(function(){ // ملخص الملصقات من الكتالوج نفسه
+ fetch('img/stickers/catalog.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(c){var A=c.apps||[],P={};(c.packs||[]).forEach(function(p){P[p.id]=p});var np=0,ns=0;A.forEach(function(a){(a.packs||[]).forEach(function(id){var p=P[id];if(p){np++;ns+=(p.ids||[]).length}})});
+ document.getElementById('stkLine').textContent=window.MK_EN?(A.length+' apps that add '+ns+' real stickers to WhatsApp in '+np+' packs, including animated ones — free and ad-free.'):(A.length+' تطبيقات تضيف '+ns+' ملصقًا حقيقيًا إلى واتساب في '+np+' حزمة، منها ملصقات متحركة — مجانية وبلا إعلانات.')}).catch(function(){});
+})();
+(function(){ // العدّادات والإصدارات — نفس مصادر الموقع الحالي (بدون تسجيل زيارة للنسخة التجريبية)
+ var fmt=function(n){return n==null?'—':Number(n).toLocaleString('en-US')};var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=fmt(v)};
+ var c=null;try{c=JSON.parse(localStorage.getItem('mk-stats')||'null')}catch(e){}
+ var setVer=function(id,v){var e=document.getElementById(id);if(e&&v)e.textContent=(window.MK_EN?'Version ':'الإصدار ')+String(v).replace(/^v/i,'')};
+ if(c){['stSite','stAll','stQuran','stRawd'].forEach(function(k){if(c[k]!=null)set(k,c[k])});setVer('verQuran',c.verQuran);setVer('verRawd',c.verRawd);setVer('verStk',c.verStk)}
+ var gc=function(p){return fetch('https://mishkat.goatcounter.com/counter/'+encodeURIComponent(p)+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return +String(j.count).replace(/[^0-9]/g,'')})};
+ var gh=function(repo,vk){return fetch('https://api.github.com/repos/mohammadelshennawy-bit/'+repo+'/releases?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){var n=0,l=null;a.forEach(function(x){if(!l&&!x.draft&&!x.prerelease)l=x.tag_name;(x.assets||[]).forEach(function(s){if(/\.apk$/i.test(s.name))n+=s.download_count})});if(l)setVer(vk,l);return n})};
+ var jobs=[['stSite',gc('/site/home')],['stAll',gc('TOTAL')],['stQuran',gh('Quran-app','verQuran')],['stRawd',gh('rawd-azkar','verRawd')],['x',gh('mishkat-stickers','verStk')]];
+ Promise.all(jobs.map(function(j){return j[1].then(function(v){set(j[0],v)}).catch(function(){})})).then(function(){var u=document.getElementById('stUpd');if(u)u.textContent=(window.MK_EN?'Last updated: ':'آخر تحديث: ')+new Date().toLocaleString(window.MK_EN?'en-GB':'ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})});
 })();
 </script>
-<script>
-var cb=document.getElementById('copy');if(cb)cb.onclick=async function(){var t='moshen2026@instapay';try{await navigator.clipboard.writeText(t)}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}var o=document.getElementById('toast');o.textContent='تم نسخ عنوان InstaPay';o.classList.add('on');setTimeout(function(){o.classList.remove('on')},1800)};
-(function(){try{var GC='https://mishkat.goatcounter.com/count';function send(p,t,ev){var i=new Image();i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2)}
-if(window.self===window.top&&!sessionStorage.getItem('mk-site')){sessionStorage.setItem('mk-site','1');send('/site/home','موقع مشكاة')}
-document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){send('/site/'+a.dataset.ev,'موقع مشكاة — '+a.textContent.trim(),true)})})}catch(e){}})();
-</script>
+<script src="js/mk-bg.js?v=2"></script>
+<script>(function(){try{var GC='https://mishkat.goatcounter.com/count';function send(p,t,ev){var i=new Image();i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2)}
+var k='mk-site-'+'/site/home';if(window.self===window.top&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');send('/site/home','موقع مشكاة')}
+document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){send('/site/'+a.dataset.ev,'موقع مشكاة — '+a.textContent.trim(),true)})})}catch(e){}})();</script>
 </body>
 </html>

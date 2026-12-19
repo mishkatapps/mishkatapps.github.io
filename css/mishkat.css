@@ -1,4 +1,4 @@
-/* مشكاة — النسخة التجريبية للتصميم الجديد (preview) */
+/* مشكاة — تصميم الموقع */
 :root{--bg:#042328;--navy:#0a3d43;--card:rgba(12,84,90,.72);--card2:#0b4249;--line:rgba(212,175,95,.4);--line2:rgba(212,175,95,.2);--gold:#e9cf8c;--gold2:#c99a45;--ink:#f3ead3;--mut:#bdb7a6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d8a8c 0%,#0a3d43 40%,#042328 85%) fixed var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.8}

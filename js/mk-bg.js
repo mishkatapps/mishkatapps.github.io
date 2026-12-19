@@ -1,4 +1,4 @@
-/* ===== مشكاة — نظام خلفيات الموقع (الموقع التجريبي) =====
+/* ===== مشكاة — نظام خلفيات الموقع  =====
    يختار خلفية الصفحة حسب وقت اليوم (بمواقيت الصلاة) أو حسب المناسبة (بالتقويم الهجري)،
    أو صورة ثابتة يحددها المدير، ويضع فوقها طبقة لونية ونقش مشكاة الزخرفي.
    الإعدادات تُقرأ من Supabase (site_bg_get) وتُعدَّل من صفحة «خلفيات الموقع» في لوحة المدير.
@@ -9,8 +9,7 @@
   var KEY = 'sb_publishable_qHWTZdtAJgTlYMmYuGq2mA_6nE8nX-J';
   var EN = !!window.MK_EN;
   var T = function (a, e) { return EN ? e : a; };
-  var BASE = (document.querySelector('base') ? '' : '../') + 'preview/bg/';
-  if (/\/admin\//.test(location.pathname)) BASE = '../preview/bg/';
+  var BASE = (document.querySelector('base') || !/\/admin\//.test(location.pathname)) ? 'img/bg/' : '../img/bg/';
 
   // ---------- الفترات والمناسبات ----------
   var GROUPS = {

@@ -1,4 +1,4 @@
-/* مشكاة — النسخة التجريبية: ترجمة النصوص الثابتة إلى الإنجليزية عند اختيار English.
+/* مشكاة — ترجمة النصوص الثابتة إلى الإنجليزية عند اختيار English.
    يعمل بعد js/i18n.js (الذي يضبط اللغة والاتجاه)، ويستبدل كل نص عربي ثابت بمقابله الإنجليزي.
    النصوص التي تبنيها السكربتات (المواقيت، الملصقات، التهاني...) تترجمها سكربتاتها بنفسها. */
 (function () {
@@ -198,11 +198,11 @@
     'كيف أحدّث التطبيق؟': 'How do I update the app?',
     'حمّل أحدث إصدار من هذه الصفحة وثبّته فوق القديم، وتبقى إعداداتك كما هي.': 'Download the latest version from this page and install it over the old one; your settings stay as they are.',
     /* عناوين الصفحات */
-    'مشكاة — التصميم الجديد (تجريبي)': 'Mishkat — New design (preview)',
-    'اليوم والمواقيت — مشكاة (تجريبي)': 'Today & Prayer Times — Mishkat (preview)',
-    'ملصقات مشكاة — (تجريبي)': 'Mishkat Stickers — (preview)',
-    'المصحف الشريف — مشكاة (تجريبي)': 'The Noble Quran — Mishkat (preview)',
-    'روض الذكر — مشكاة (تجريبي)': 'Rawd al-Dhikr — Mishkat (preview)',
+    'مشكاة — برمجيات نافعة للهاتف والحاسب': 'Mishkat — Useful Software for Phone and Computer',
+    'اليوم والمواقيت — مشكاة': 'Today & Prayer Times — Mishkat',
+    'ملصقات مشكاة': 'Mishkat Stickers',
+    'المصحف الشريف — مشكاة': 'The Noble Quran — Mishkat',
+    'روض الذكر — مشكاة': 'Rawd al-Dhikr — Mishkat',
     '/ التطبيقات': '/ Apps',
     '/ البوابات': '/ Portals',
     '/ الإعلانات والفيديو': '/ Ads & Videos',
@@ -230,13 +230,13 @@
     'كنترول الدراسات العليا — فيديو تعريفي': 'Postgraduate Control — intro video',
     'لعبة «حيوانات فرحة»': '“Happy Animals” game',
     'عربي': 'Arabic',
-    'تطبيقات مشكاة — (تجريبي)': 'Mishkat Apps — (preview)',
-    'البوابات — مشكاة (تجريبي)': 'Portals — Mishkat (preview)',
-    'عن مشكاة — (تجريبي)': 'About Mishkat — (preview)',
-    'الإعلانات والفيديو — مشكاة (تجريبي)': 'Ads & Videos — Mishkat (preview)',
-    'ادعم مشكاة — (تجريبي)': 'Support Mishkat — (preview)',
+    'تطبيقات مشكاة': 'Mishkat Apps',
+    'البوابات — مشكاة': 'Portals — Mishkat',
+    'عن مشكاة': 'About Mishkat',
+    'الإعلانات والفيديو — مشكاة': 'Ads & Videos — Mishkat',
+    'ادعم مشكاة': 'Support Mishkat',
     'ساهم في تطوير تطبيقات مشكاة المجانية وإبقائها بلا إعلانات': 'Help develop Mishkat’s free apps and keep them ad-free',
-    'ثيمات الهاتف — مشكاة (تجريبي)': 'Phone Themes — Mishkat (preview)'
+    'ثيمات الهاتف — مشكاة': 'Phone Themes — Mishkat'
   };
   D['ث'] = 'T'; D['ب'] = 'B';
   var KEEP = { '﴿مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ﴾': 1 };

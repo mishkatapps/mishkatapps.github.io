@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ملصقات مشكاة</title>
+<meta name="theme-color" content="#05292e">
+<script src="js/i18n.js"></script>
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/mishkat.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/mishkat.css?v=6">
+<link rel="stylesheet" href="css/stk-apps.css?v=3">
+</head>
+<body class="stkpage">
+<nav><div class="wrap"><a class="brand" href="./"><img src="img/mishkat.svg" alt=""><span>مشكاة</span></a>
+<div class="links"><a href="apps.html" class="on">التطبيقات</a><a href="today.html">اليوم والمواقيت</a><a href="portals.html">البوابات</a><a href="media.html">الإعلانات والفيديو</a><a href="about.html">عن مشكاة</a><a class="cta" href="support.html">♡ ادعمنا</a></div></div></nav>
+
+<div class="wrap"><div class="crumbs"><a href="./">مشكاة</a> / <a href="apps.html">التطبيقات</a> / ملصقات مشكاة</div></div>
+<section style="padding-top:18px"><div class="wrap">
+<div class="shead"><div><h2 id="stkTitle">ملصقات مشكاة لواتساب</h2><p class="sub" id="stkSum"></p><p class="sub">ملصقات إسلامية تُضاف إلى واتساب ملصقاتٍ حقيقية — اختر ما يناسبك أو ثبّتها كلها. مجانية وبلا إعلانات.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="stickers/">🌐 تصفّح كل الملصقات</a><a class="btn" href="https://github.com/mohammadelshennawy-bit/mishkat-stickers/releases/latest/download/mishkat-stickers-windows.zip">💻 نسخة ويندوز</a></div></div>
+<div id="stkApps"><p class="sub">جارٍ تحميل تطبيقات الملصقات…</p></div>
+<div class="howto" style="margin-top:22px"><b style="color:var(--gold);font-size:19px">كيف أضيفها إلى واتساب؟</b>
+<ol><li>حمّل التطبيق الذي تريده لأندرويد وثبّته.</li><li>افتحه، واضغط «إضافة إلى واتساب» بجانب الحزمة.</li><li>ستجدها في قائمة الملصقات داخل أي محادثة.</li></ol></div>
+</div></section>
+<footer class="ft"><div class="wrap cols">
+<div><b>التطبيقات</b><a href="quran.html">المصحف الشريف</a><a href="rawd.html">روض الذكر</a><a href="stickers.html">ملصقات مشكاة</a><a href="themes.html">ثيمات الهاتف</a><a href="home-budget/">ميزانية البيت</a></div>
+<div><b><a href="portals.html" style="color:inherit">البوابات</a></b><a href="programs/">بوابة البرامج</a><a href="control/">بوابة الكنترول</a><a href="fun/">بوابة الترفيه</a></div>
+<div><b>مساعدة</b><a href="today.html">اليوم والمواقيت</a><a href="quran.html#install">طريقة التثبيت</a><a href="media.html">الإعلانات والفيديو</a></div>
+<div><b>تواصل</b><a href="mailto:mishkatapps@gmail.com" style="direction:ltr;text-align:start;unicode-bidi:plaintext">mishkatapps@gmail.com</a><a href="support.html">ادعم مشكاة</a><a href="admin/" rel="nofollow" style="opacity:.5;font-size:13px">🔒 دخول الإدارة</a></div>
+</div><div class="copy">© مشكاة · MISHKAT APPS — برمجيات نافعة للهاتف والحاسب</div></footer>
+<div class="toast" id="toast"></div>
+<script src="js/mk-en.js?v=4"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.langbtn');if(b)b.href=location.pathname+'?lang='+(window.MK_EN?'ar':'en')+location.hash});</script>
+<script src="js/stk-apps.js?v=2"></script><script>
+(function(){ // تحويل بطاقات الملصقات إلى قائمة مدمجة قابلة للفتح
+ var box=document.getElementById('stkApps');if(!box)return;
+ function build(){
+  box.querySelectorAll('article.app.stk:not(.acc)').forEach(function(ar){
+   ar.classList.add('acc');var h=ar.querySelector('.h');if(!h)return;
+   var name=(ar.querySelector('h3')||{}).textContent||'';
+   var first=ar.querySelector('.stkStrip img');
+   if(first){var im=document.createElement('img');im.className='stkSample';im.src=first.src;im.alt='';h.appendChild(im)}
+   var b=document.createElement('button');b.type='button';b.className='stkTog';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',(window.MK_EN?'Show ':'عرض ')+name);b.innerHTML='<span aria-hidden="true">⌄</span>';h.appendChild(b);
+   var body=document.createElement('div');body.className='stkBody';
+   Array.prototype.slice.call(ar.children).forEach(function(c){if(c!==h)body.appendChild(c)});
+   ar.appendChild(body);
+  });
+ }
+ function toggle(ar){var open=!ar.classList.contains('open');
+  box.querySelectorAll('article.stk.open').forEach(function(o){if(o!==ar){o.classList.remove('open');o.querySelector('.stkTog').setAttribute('aria-expanded','false')}});
+  ar.classList.toggle('open',open);ar.querySelector('.stkTog').setAttribute('aria-expanded',String(open));
+  if(open){var r=ar.getBoundingClientRect();if(r.top<70||r.top>innerHeight*0.6)ar.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+ box.addEventListener('click',function(e){var h=e.target.closest('article.stk .h');if(h)toggle(h.closest('article.stk'))});
+ new MutationObserver(build).observe(box,{childList:true});build();
+})();
+</script>
+<script src="js/mk-bg.js?v=2"></script>
+<script>(function(){try{var GC='https://mishkat.goatcounter.com/count';function send(p,t,ev){var i=new Image();i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t)+(ev?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2)}
+var k='mk-site-'+'/site/stickers';if(window.self===window.top&&!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');send('/site/stickers','موقع مشكاة')}
+document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){send('/site/'+a.dataset.ev,'موقع مشكاة — '+a.textContent.trim(),true)})})}catch(e){}})();</script>
+</body>
+</html>
