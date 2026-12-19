@@ -30,7 +30,7 @@
     'طريقة الحساب': 'Calculation method',
     '📍 موقعي': '📍 My location',
     '✦ ذكر اليوم': '✦ Dhikr of the Day',
-    'صفحة «اليوم» كاملة: حديث اليوم، التهاني، الملصقات ←': 'Full “Today” page: hadith of the day, greetings, stickers →',
+    'صفحة «اليوم» كاملة: المواقيت، وذكر اليوم، وحديث اليوم ←': 'Full “Today” page: prayer times, dhikr and hadith of the day →',
     'مجانية تمامًا': 'Completely free',
     'التطبيقات الإسلامية كلها': 'All the Islamic apps',
     'بلا إعلانات': 'No ads',
@@ -97,7 +97,7 @@
     /* صفحة اليوم */
     '/ اليوم والمواقيت': '/ Today & Prayer Times',
     'اليوم': 'Today',
-    'مواقيت الصلاة، وتهنئة اليوم، وحديث اليوم، وذكر اليوم — في مكان واحد': 'Prayer times, today’s greeting, hadith and dhikr — all in one place',
+    'مواقيت الصلاة، وذكر اليوم، وحديث اليوم — في مكان واحد': 'Prayer times, dhikr and hadith of the day — all in one place',
     '🕌 مواقيت الصلاة': '🕌 Prayer Times',
     '⧉ نسخ': '⧉ Copy',
     '↗ مشاركة': '↗ Share',
