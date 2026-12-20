@@ -15,8 +15,8 @@
     { id: 'eWzVyhmPJx4', lang: 'en', t: 'Happy Animals', d: 'Learn 100 animals with pictures, sounds and videos, plus games for kids.' },
   ];
   const GAMES = [
-    { ar: 'حيوانات فرحة', en: 'Happy Animals', url: VGA + 'animals/', img: VGA + 'animals/icons/icon-192.png', c: '#E8833A,#F2B544',
-      d: '100 حيوان بصورهم وأصواتهم، وألعاب الأسماء والأصوات والذاكرة، بالعربي والإنجليزي.', dEn: '100 animals with pictures and sounds, plus name, sound and memory games — in Arabic and English.' },
+    { ar: 'وادي', en: 'WADI', url: VGA + 'animals/', img: VGA + 'animals/icons/icon-192.png', c: '#E8833A,#F2B544',
+      d: 'حيوانات: معلومات ومسابقات. 100 حيوان بصورهم وأصواتهم، وألعاب الأسماء والأصوات والذاكرة، بالعربي والإنجليزي.', dEn: 'Animals: Facts & Quizzes. 100 animals with pictures and sounds, plus name, sound and memory games — in Arabic and English.' },
     { ar: 'خط الرمال', en: 'SANDLINE', url: VGA + 'sandline.html', img: VGA + 'icons/sandline-192.png', c: '#1E6B9C,#3FA7C9',
       d: 'ارسم خطوط في البحر واقفل مساحات عشان تكشف صور عالية الجودة للأهرامات والقاهرة وسينا. اقفل 75% وتعدّي المرحلة.', dEn: 'Draw lines across the sea and close off areas to reveal sharp photos of the Pyramids, Cairo and Sinai. Close 75% to clear the level.' },
     { ar: 'حيطة الطوب', en: 'WALLBREAKER', url: VGA + 'wallbreaker.html', img: VGA + 'icons/wallbreaker-192.png', c: '#B8432F,#E07A3E',
