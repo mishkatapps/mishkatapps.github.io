@@ -1,4 +1,4 @@
-/* ===== «حيوانات فرحة»: السعر والاشتراكات (شهري أو سنوي، وأطول مدة سنة) والسماح لحسابات Google (الجداول في animals/supabase/animals.sql بمشروع اللعبة) ===== */
+/* ===== «وادي»: السعر والاشتراكات (شهري أو سنوي، وأطول مدة سنة) والسماح لحسابات Google (الجداول في animals/supabase/animals.sql بمشروع اللعبة) ===== */
 (function () {
   const SB_URL = 'https://uakmtakkctlkjvuityug.supabase.co';
   const FLAG = 'mk-open-animals';
@@ -25,7 +25,7 @@
 
   async function open() {
     if (busy) return; busy = true;
-    loading('جارٍ الاتصال بقاعدة «حيوانات فرحة»…');
+    loading('جارٍ الاتصال بقاعدة «وادي»…');
     try {
       const c = client();
       let { data: { session } } = await c.auth.getSession();
@@ -50,7 +50,7 @@
   }
 
   function renderLogin() {
-    body().innerHTML = '<div class="box" style="max-width:560px"><h3>🐾 حيوانات فرحة</h3>' +
+    body().innerHTML = '<div class="box" style="max-width:560px"><h3>🐾 وادي</h3>' +
       '<p>سجّل الدخول بحساب Google المسجَّل كصاحب للتطبيق لإدارة السعر والاشتراكات.</p>' +
       '<button class="btn" id="aLogin">تسجيل الدخول</button></div>';
     q('#aLogin').onclick = async () => {
@@ -97,7 +97,7 @@
     css();
     const v = x => esc(x == null ? '' : x);
     body().innerHTML =
-      '<div class="grid2"><div class="box"><h3>💰 السعر والاشتراك — حيوانات فرحة</h3>' +
+      '<div class="grid2"><div class="box"><h3>💰 السعر والاشتراك — وادي</h3>' +
       '<form id="aForm" class="pf">' +
       '<label>الاشتراك الشهري<input type="number" id="aMonth" min="0" step="1" value="' + v(info.month_price) + '" placeholder="فارغ = غير معروض"></label>' +
       '<label>الاشتراك السنوي (أطول مدة)<input type="number" id="aYear" min="0" step="1" value="' + v(info.year_price) + '" placeholder="فارغ = غير معروض"></label>' +
