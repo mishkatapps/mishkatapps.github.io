@@ -27,7 +27,7 @@
       d: 'كوبرا فيروزي بياكل البلح ويطول في خمس جناين ملوّنة، وكل مرحلة ليها شكل جديد.', dEn: 'A turquoise cobra eats dates and grows longer across five colourful gardens, each level with a new look.' },
     { ar: 'حارس السما', en: 'SKY SENTINEL', url: VGA + 'invaders.html', img: VGA + 'icons/invaders-192.png', c: '#0B1D3F,#3B4F8F',
       d: 'صقر دهبي بيدافع عن بيت من موجات كائنات فضائية، تحت سما ليل وغروب وشفق.', dEn: 'A golden falcon defends its home from waves of alien invaders, under night, sunset and dawn skies.' },
-    { ar: 'نطّة الضفدع', en: 'FROG HOP', url: VGA + 'frog.html', img: VGA + 'icons/frog-192.png', c: '#1F7FC4,#3FB85A',
+    { ar: 'نطّة الضفدع', en: 'NILE HOPPER', url: VGA + 'frog.html', img: VGA + 'icons/frog-192.png', c: '#1F7FC4,#3FB85A',
       d: 'عدّي الضفدع شارع زحمة بالميكروباصات والتكاتك، وبعده النيل على المراكب وورق اللوتس.', dEn: 'Get the frog across a busy street of minibuses and tuk-tuks, then over the Nile on boats and lotus leaves.' },
     { ar: 'كاسحة الألغام', en: 'MINESWEEPER', url: VGA + 'mines.html', img: VGA + 'icons/mines-192.png', c: '#8A5A1C,#E0A84A',
       d: 'احفر الرمل من غير ما تدوس على لغم. تلات مستويات: سهل ووسط وصعب.', dEn: 'Dig through the sand without stepping on a mine. Three levels: easy, medium and hard.' },
