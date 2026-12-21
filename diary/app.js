@@ -363,7 +363,7 @@ function renderSettings() {
     <main class="main">
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
         <h2 class="section-title">المكان المعتاد</h2>
-        <p class="hint" style="margin:0">يُسجَّل تلقائيًا كل يوم عند فتح التطبيق، وتغيّره بلمسة.</p>
+        <p class="hint" style="margin:0">يُسجَّل تلقائيًا في كل يوم لم تسجّل فيه مكانًا (حتى لو لم تفتح التطبيق يومها)، وتغيّره من «أنا اليوم في» بلمسة.</p>
         <select class="input" id="defplace"><option value="">— بدون —</option>${S.places.map((p) => `<option ${p === S.settings.default_place ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
@@ -523,6 +523,19 @@ function openEvent(ev = null) {
   });
 }
 
+
+/* المكان المعتاد: يُسجَّل تلقائيًا لكل يوم فات بدون مكان، حتى اليوم */
+async function backfillPlace() {
+  const place = S.settings.default_place; if (!place) return;
+  const today = todayIso();
+  const last = must(await sb.from('diary_entries').select('day').eq('category', 'place').lte('day', today).order('day', { ascending: false }).limit(1)) || [];
+  let start = last.length ? addDays(fromIso(last[0].day), 1) : fromIso(today);
+  const min = addDays(fromIso(today), -60); if (start < min) start = min;
+  const rows = [];
+  for (let d = start; iso(d) <= today; d = addDays(d, 1)) rows.push({ day: iso(d), category: 'place', text: place, ord: 0, source: 'auto' });
+  if (rows.length) must(await sb.from('diary_entries').insert(rows));
+}
+
 /* ---------------- auth & boot ---------------- */
 function renderLogin(msg = '') {
   app().innerHTML = `<div class="login">
@@ -546,6 +559,7 @@ async function realBoot() {
     return;
   }
   await loadBase();
+  await backfillPlace().catch((e) => console.warn(e));
   render();
   checkReminders(); setInterval(checkReminders, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkReminders(); } });
