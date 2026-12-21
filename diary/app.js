@@ -133,8 +133,8 @@ const REPEAT = [['none', 'مرة واحدة'], ['weekly', 'أسبوعيًا'], [
 const remindText = (ev) => { const r = (ev.remind_minutes || []).slice().sort((a, b) => b - a).map((m) => (REMIND.find((x) => x[0] === m) || [m, durText(m)])[1]); const rep = ev.repeat !== 'none' ? ' · ' + (ev.repeat === 'every_n_days' ? `كل ${ev.repeat_every} يوم` : ev.repeat === 'monthly' && ev.repeat_every > 1 ? `كل ${ev.repeat_every} أشهر` : REPEAT.find((x) => x[0] === ev.repeat)[1]) : ''; const am = (ev.alert_modes || ALERTS.map((a) => a[0])).map((m) => (ALERTS.find((a) => a[0] === m) || [m, m])[1]).join('، '); return (r.length ? 'تذكير: ' + r.map((x) => x === 'وقت الموعد' ? x : 'قبلها ' + x).join(' + ') + (am ? ` (${am})` : '') : 'بدون تذكير') + rep; };
 function durText(m) {
   const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60; const parts = [];
-  if (d) parts.push(d === 1 ? 'يوم' : d === 2 ? 'يومين' : `${d} أيام`);
-  if (h) parts.push(h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : `${h} ساعات`);
+  if (d) parts.push(d === 1 ? 'يوم' : d === 2 ? 'يومين' : d > 10 ? `${d} يومًا` : `${d} أيام`);
+  if (h) parts.push(h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h > 10 ? `${h} ساعة` : `${h} ساعات`);
   if (mi) parts.push(mi === 30 && h ? 'نصف' : `${mi} دقيقة`);
   return parts.join(' و') || 'وقت الموعد';
 }
