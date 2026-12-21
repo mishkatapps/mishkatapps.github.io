@@ -101,7 +101,7 @@ function occurrences(ev, from, to) {
   const step = () => {
     if (ev.repeat === 'weekly') d = addDays(d, 7);
     else if (ev.repeat === 'every_n_days') d = addDays(d, Math.max(1, ev.repeat_every || 1));
-    else if (ev.repeat === 'monthly') { d = new Date(base); guard2++; d.setMonth(base.getMonth() + guard2); }
+    else if (ev.repeat === 'monthly') { d = new Date(base); guard2++; d.setMonth(base.getMonth() + guard2 * Math.max(1, ev.repeat_every || 1)); }
     else if (ev.repeat === 'yearly') { d = new Date(base); guard2++; d.setFullYear(base.getFullYear() + guard2); }
     else d = new Date(8.64e15);
   };
@@ -130,7 +130,8 @@ function relLabel(at) {
 }
 const REMIND = [[0, 'وقت الموعد'], [15, '15 دقيقة'], [60, 'ساعة'], [120, 'ساعتين'], [1440, 'يوم'], [4320, '3 أيام'], [10080, 'أسبوع']];
 const REPEAT = [['none', 'مرة واحدة'], ['weekly', 'أسبوعيًا'], ['monthly', 'شهريًا'], ['yearly', 'سنويًا'], ['hijri_monthly', 'كل شهر هجري'], ['hijri_yearly', 'كل سنة هجرية'], ['every_n_days', 'كل عدد أيام']];
-const remindText = (ev) => { const r = (ev.remind_minutes || []).slice().sort((a, b) => b - a).map((m) => (REMIND.find((x) => x[0] === m) || [m, `${m} دقيقة`])[1]); const rep = ev.repeat !== 'none' ? ' · ' + (ev.repeat === 'every_n_days' ? `كل ${ev.repeat_every} يوم` : REPEAT.find((x) => x[0] === ev.repeat)[1]) : ''; return (r.length ? 'تذكير: قبلها ' + r.join(' + ') : 'بدون تذكير') + rep; };
+const remindText = (ev) => { const r = (ev.remind_minutes || []).slice().sort((a, b) => b - a).map((m) => (REMIND.find((x) => x[0] === m) || [m, `${m} دقيقة`])[1]); const rep = ev.repeat !== 'none' ? ' · ' + (ev.repeat === 'every_n_days' ? `كل ${ev.repeat_every} يوم` : ev.repeat === 'monthly' && ev.repeat_every > 1 ? `كل ${ev.repeat_every} أشهر` : REPEAT.find((x) => x[0] === ev.repeat)[1]) : ''; const am = (ev.alert_modes || ALERTS.map((a) => a[0])).map((m) => (ALERTS.find((a) => a[0] === m) || [m, m])[1]).join('، '); return (r.length ? 'تذكير: ' + r.map((x) => x === 'وقت الموعد' ? x : 'قبلها ' + x).join(' + ') + (am ? ` (${am})` : '') : 'بدون تذكير') + rep; };
+const ALERTS = [['sound', 'جرس'], ['vibrate', 'اهتزاز'], ['text', 'تنبيه مكتوب']];
 
 function dueReminders() {
   const now = new Date(); const out = [];
@@ -151,11 +152,13 @@ async function checkReminders() {
     seen.add(d.key);
     const body = `${fmtFull.format(d.at)}${d.ev.all_day ? '' : ' — ' + fmtTime.format(d.at)}`;
     try {
-      if ('Notification' in window && Notification.permission === 'granted') {
+      if ((await pushStatus().catch(() => 'off')) === 'on') { toast('تذكير: ' + d.ev.title + ' — ' + relLabel(d.at)); } // الخادم يرسل الإشعار
+      else if ('Notification' in window && Notification.permission === 'granted') {
         const reg = await navigator.serviceWorker?.getRegistration();
         if (reg) reg.showNotification('تذكير: ' + d.ev.title, { body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.key, dir: 'rtl', lang: 'ar' });
         else new Notification('تذكير: ' + d.ev.title, { body });
       } else toast('تذكير: ' + d.ev.title + ' — ' + relLabel(d.at));
+      localAlert(d.ev.alert_modes);
     } catch (e) { toast('تذكير: ' + d.ev.title); }
   }
   try { localStorage.setItem('diary_seen', JSON.stringify([...seen].slice(-500))); } catch (e) {}
@@ -166,6 +169,41 @@ function gcalLink(ev, at) {
   const dates = ev.all_day ? `${iso(s).replace(/-/g, '')}/${iso(addDays(s, 1)).replace(/-/g, '')}` : `${f(s)}/${f(new Date(+s + 3600000))}`;
   const p = new URLSearchParams({ action: 'TEMPLATE', text: ev.title, dates, details: (ev.note || '') + '\nمن دفتر الأيام', location: ev.place || '' });
   return 'https://calendar.google.com/calendar/render?' + p.toString();
+}
+
+
+/* تنبيه داخل التطبيق: جرس (صوت) واهتزاز */
+function chime() {
+  try {
+    const C = new (window.AudioContext || window.webkitAudioContext)(); const t = C.currentTime;
+    [[880, 0], [1318.5, 0.18], [1760, 0.36]].forEach(([f, dt]) => { const o = C.createOscillator(), g = C.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + dt); g.gain.exponentialRampToValueAtTime(0.35, t + dt + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 1.2); o.connect(g).connect(C.destination); o.start(t + dt); o.stop(t + dt + 1.3); });
+  } catch (e) {}
+}
+function localAlert(modes) {
+  modes = modes?.length ? modes : ['sound', 'vibrate', 'text'];
+  if (modes.includes('sound')) chime();
+  if (modes.includes('vibrate') && navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 600]);
+}
+const VAPID_PUBLIC = 'BNWo_uxKqEqlYewL3lNt-YccoqFX7U8LXdGgOufKAfrWULd6YhJkX6wXtOc7iPa4j251loR5HGkGdrFcI-nxteA';
+const b64u = (s) => { const p = '='.repeat((4 - s.length % 4) % 4); const b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, (c) => c.charCodeAt(0)); };
+async function pushStatus() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return 'unsupported';
+  const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription();
+  return sub ? 'on' : 'off';
+}
+async function enablePush() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) { toast('هذا المتصفح لا يدعم التنبيهات. جرّب Chrome على الهاتف.'); return false; }
+  const perm = await Notification.requestPermission(); if (perm !== 'granted') { toast('لم يُسمح بالإشعارات'); return false; }
+  const reg = await navigator.serviceWorker.ready;
+  const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUBLIC) });
+  const j = sub.toJSON();
+  must(await sb.from('diary_push_subs').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, device: navigator.userAgent.slice(0, 120) }, { onConflict: 'endpoint' }));
+  return true;
+}
+async function testPush() {
+  localAlert();
+  const { data, error } = await sb.functions.invoke('diary-push', { body: { test: true } });
+  if (error) toast('تعذّر إرسال التجربة: ' + error.message); else toast(data?.sent ? 'أُرسل تنبيه تجريبي — سيظهر خلال ثوانٍ' : 'فعّل التنبيهات على هذا الجهاز أولًا');
 }
 
 /* ---------------- rendering ---------------- */
@@ -359,8 +397,7 @@ async function renderSearch() {
 
 /* ---- Settings ---- */
 function renderSettings() {
-  const notif = 'Notification' in window ? Notification.permission : 'unsupported';
-  shell(`
+    shell(`
     <div class="page-head"><h1>الإعدادات</h1><button class="btn small sec" id="back">رجوع</button></div>
     <main class="main">
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
@@ -369,9 +406,10 @@ function renderSettings() {
         <select class="input" id="defplace"><option value="">— بدون —</option>${S.places.map((p) => `<option ${p === S.settings.default_place ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
       </div>
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
-        <h2 class="section-title">التذكيرات</h2>
-        <p class="hint" style="margin:0">${notif === 'granted' ? 'الإشعارات مفعّلة. تظهر التذكيرات والتطبيق مفتوح أو في الخلفية.' : notif === 'denied' ? 'الإشعارات مرفوضة من المتصفح؛ فعّلها من إعدادات المتصفح.' : 'فعّل الإشعارات ليصلك التذكير.'} ولتذكير مضمون حتى والتطبيق مغلق، استخدم زر «أضف إلى تقويم Google» في الموعد.</p>
-        ${notif === 'default' ? '<button class="btn small" id="notif">تفعيل الإشعارات</button>' : ''}
+        <h2 class="section-title">تنبيهات المواعيد</h2>
+        <p class="hint" style="margin:0" id="pst">جارٍ التحقق…</p>
+        <div class="btns"><button class="btn small" id="pon">تفعيل التنبيهات على هذا الجهاز</button><button class="btn small sec" id="ptest">تجربة التنبيه</button></div>
+        <p class="hint" style="margin:0">فعّلها على كل جهاز تريد أن يصلك عليه التذكير (الهاتف والحاسب). يصل التذكير في وقته حتى والتطبيق مغلق، بالجرس أو الاهتزاز أو كتنبيه مكتوب حسب اختيارك في كل موعد. على الهاتف: ثبّت التطبيق على الشاشة الرئيسية من قائمة Chrome ← «إضافة إلى الشاشة الرئيسية».</p>
       </div>
       ${listCard('الفئات', 'cats')}
       ${listCard('الأشخاص', 'person')}
@@ -392,7 +430,10 @@ function renderSettings() {
   $('#back').onclick = () => go('today');
   $('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
   $('#defplace').onchange = async (e) => { const v = e.target.value || null; must(await sb.from('diary_settings').upsert({ user_id: S.user.id, default_place: v })); S.settings.default_place = v; toast('تم الحفظ'); };
-  const n = $('#notif'); if (n) n.onclick = async () => { await Notification.requestPermission(); renderSettings(); };
+  const showPst = async () => { const st = await pushStatus().catch(() => 'unsupported'); $('#pst').textContent = st === 'on' ? '✓ التنبيهات مفعّلة على هذا الجهاز.' : st === 'unsupported' ? 'هذا المتصفح لا يدعم التنبيهات.' : 'التنبيهات غير مفعّلة على هذا الجهاز بعد.'; $('#pon').style.display = st === 'on' ? 'none' : ''; };
+  showPst();
+  $('#pon').onclick = async () => { if (await enablePush().catch((e) => { toast(e.message); return false; })) { toast('تم تفعيل التنبيهات'); showPst(); } };
+  $('#ptest').onclick = testPush;
   $('#csv').onclick = exportCsv;
   $('#impf').onchange = (e) => importFile(e.target.files[0]);
   bindLists();
@@ -520,7 +561,7 @@ async function openEntry(e = {}) {
 
 function openEvent(ev = null) {
   const isNew = !ev; const base = ev ? new Date(ev.starts_at) : (() => { const d = fromIso(S.view === 'calendar' ? todayIso() : S.day); d.setHours(10, 0, 0, 0); if (d < new Date()) { const t = addDays(new Date(), 1); t.setHours(10, 0, 0, 0); return t; } return d; })();
-  let sel = ev?.category || 'note'; let rem = [...(ev?.remind_minutes || [1440])]; let rep = ev?.repeat || 'none'; let allDay = !!ev?.all_day;
+  let sel = ev?.category || 'note'; let rem = [...(ev?.remind_minutes || [1440])]; let rep = ev?.repeat || 'none'; let allDay = !!ev?.all_day; let modes = [...(ev?.alert_modes || ['sound', 'vibrate', 'text'])];
   sheet(`<h2>${isNew ? 'موعد جديد' : 'تعديل الموعد'}</h2>
     <div class="field"><label for="et">العنوان</label><input class="input" id="et" value="${esc(ev?.title || '')}" placeholder="مثال: كشف أسنان — عين شمس التخصصي"></div>
     <div class="row2"><div class="field"><label for="ed">التاريخ</label><input class="input" id="ed" type="date" value="${iso(base)}"></div>
@@ -528,7 +569,8 @@ function openEvent(ev = null) {
     <div class="hint" id="ehj"></div>
     <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="ead" ${allDay ? 'checked' : ''} style="width:20px;height:20px"> طوال اليوم (بدون وقت)</label>
     <div class="field"><span class="lbl">ذكّرني قبلها</span><div class="chips" id="rm"></div></div>
-    <div class="field"><span class="lbl">التكرار</span><div class="chips" id="rp"></div><input class="input" id="rn" type="number" min="1" placeholder="كل كم يوم؟" value="${ev?.repeat_every || ''}" style="display:none"></div>
+    <div class="field"><span class="lbl">طريقة التنبيه</span><div class="chips" id="am"></div></div>
+    <div class="field"><span class="lbl">التكرار</span><div class="chips" id="rp"></div><input class="input" id="rn" type="number" min="1" placeholder="كل كم؟" value="${ev?.repeat_every || ''}" style="display:none"></div>
     <div class="field"><span class="lbl">الفئة</span><div class="chips" id="ec"></div></div>
     <div class="row2"><div class="field"><label for="ep">المكان</label><input class="input" id="ep" value="${esc(ev?.place || '')}" list="plist"><datalist id="plist">${S.places.map((p) => `<option value="${esc(p)}">`).join('')}</datalist></div><div></div></div>
     <div class="field"><label for="en">ملاحظة</label><textarea class="input" id="en">${esc(ev?.note || '')}</textarea></div>
@@ -540,7 +582,9 @@ function openEvent(ev = null) {
       $('#rm').innerHTML = chipsHtml(REMIND.map(([m, n]) => [String(m), n]), rem.map(String), 'rm');
       $('#rp').innerHTML = chipsHtml(REPEAT, [rep], 'rp');
       $('#ec').innerHTML = chipsHtml(S.cats.map((c) => [c.id, c.name, c.color]), [sel], 'ec');
-      $('#rn').style.display = rep === 'every_n_days' ? '' : 'none';
+      $('#rn').style.display = rep === 'every_n_days' || rep === 'monthly' ? '' : 'none'; $('#rn').placeholder = rep === 'monthly' ? 'كل كم شهر؟ (1 = كل شهر)' : 'كل كم يوم؟';
+      $('#am').innerHTML = chipsHtml(ALERTS, modes, 'amd');
+      document.querySelectorAll('[data-amd]').forEach((b) => b.onclick = () => { const m = b.dataset.amd; modes = modes.includes(m) ? modes.filter((x) => x !== m) : [...modes, m]; if (!modes.length) modes = ['text']; draw(); });
       $('#eh').disabled = $('#ead').checked;
       document.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => { const m = +b.dataset.rm; rem = rem.includes(m) ? rem.filter((x) => x !== m) : [...rem, m]; draw(); });
       document.querySelectorAll('[data-rp]').forEach((b) => b.onclick = () => { rep = b.dataset.rp; draw(); });
@@ -552,11 +596,11 @@ function openEvent(ev = null) {
     $('#ok').onclick = async () => {
       const title = nh($('#et').value.trim()); if (!title) { $('#et').focus(); toast('اكتب عنوان الموعد'); return; }
       const ad = $('#ead').checked; const [y, mo, da] = $('#ed').value.split('-').map(Number); const [hh, mm] = ad ? [9, 0] : ($('#eh').value || '10:00').split(':').map(Number);
-      const row = { title, category: sel, starts_at: new Date(y, mo - 1, da, hh, mm).toISOString(), all_day: ad, remind_minutes: rem, repeat: rep, repeat_every: rep === 'every_n_days' ? +$('#rn').value || 7 : null, place: nh($('#ep').value.trim()) || null, note: nh($('#en').value.trim()) || null, done: false };
+      const row = { title, category: sel, starts_at: new Date(y, mo - 1, da, hh, mm).toISOString(), all_day: ad, remind_minutes: rem, repeat: rep, repeat_every: rep === 'every_n_days' ? +$('#rn').value || 7 : rep === 'monthly' ? +$('#rn').value || 1 : null, alert_modes: modes, place: nh($('#ep').value.trim()) || null, note: nh($('#en').value.trim()) || null, done: false };
       if (isNew) { const r = must(await sb.from('diary_events').insert(row).select())[0]; S.events.push(r); }
       else { must(await sb.from('diary_events').update(row).eq('id', ev.id)); Object.assign(ev, row); }
       S.events.sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
-      close(); toast('تم حفظ الموعد'); if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+      close(); toast('تم حفظ الموعد'); pushStatus().then((st) => { if (st === 'off') enablePush().catch(() => {}); }).catch(() => {});
       render();
     };
   });
