@@ -130,7 +130,14 @@ function relLabel(at) {
 }
 const REMIND = [[0, 'وقت الموعد'], [15, '15 دقيقة'], [60, 'ساعة'], [120, 'ساعتين'], [1440, 'يوم'], [4320, '3 أيام'], [10080, 'أسبوع']];
 const REPEAT = [['none', 'مرة واحدة'], ['weekly', 'أسبوعيًا'], ['monthly', 'شهريًا'], ['yearly', 'سنويًا'], ['hijri_monthly', 'كل شهر هجري'], ['hijri_yearly', 'كل سنة هجرية'], ['every_n_days', 'كل عدد أيام']];
-const remindText = (ev) => { const r = (ev.remind_minutes || []).slice().sort((a, b) => b - a).map((m) => (REMIND.find((x) => x[0] === m) || [m, `${m} دقيقة`])[1]); const rep = ev.repeat !== 'none' ? ' · ' + (ev.repeat === 'every_n_days' ? `كل ${ev.repeat_every} يوم` : ev.repeat === 'monthly' && ev.repeat_every > 1 ? `كل ${ev.repeat_every} أشهر` : REPEAT.find((x) => x[0] === ev.repeat)[1]) : ''; const am = (ev.alert_modes || ALERTS.map((a) => a[0])).map((m) => (ALERTS.find((a) => a[0] === m) || [m, m])[1]).join('، '); return (r.length ? 'تذكير: ' + r.map((x) => x === 'وقت الموعد' ? x : 'قبلها ' + x).join(' + ') + (am ? ` (${am})` : '') : 'بدون تذكير') + rep; };
+const remindText = (ev) => { const r = (ev.remind_minutes || []).slice().sort((a, b) => b - a).map((m) => (REMIND.find((x) => x[0] === m) || [m, durText(m)])[1]); const rep = ev.repeat !== 'none' ? ' · ' + (ev.repeat === 'every_n_days' ? `كل ${ev.repeat_every} يوم` : ev.repeat === 'monthly' && ev.repeat_every > 1 ? `كل ${ev.repeat_every} أشهر` : REPEAT.find((x) => x[0] === ev.repeat)[1]) : ''; const am = (ev.alert_modes || ALERTS.map((a) => a[0])).map((m) => (ALERTS.find((a) => a[0] === m) || [m, m])[1]).join('، '); return (r.length ? 'تذكير: ' + r.map((x) => x === 'وقت الموعد' ? x : 'قبلها ' + x).join(' + ') + (am ? ` (${am})` : '') : 'بدون تذكير') + rep; };
+function durText(m) {
+  const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60; const parts = [];
+  if (d) parts.push(d === 1 ? 'يوم' : d === 2 ? 'يومين' : `${d} أيام`);
+  if (h) parts.push(h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : `${h} ساعات`);
+  if (mi) parts.push(mi === 30 && h ? 'نصف' : `${mi} دقيقة`);
+  return parts.join(' و') || 'وقت الموعد';
+}
 const ALERTS = [['sound', 'جرس'], ['vibrate', 'اهتزاز'], ['text', 'تنبيه مكتوب']];
 
 function dueReminders() {
@@ -415,6 +422,11 @@ function renderSettings() {
       ${listCard('الأشخاص', 'person')}
       ${listCard('الأماكن', 'place')}
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <h2 class="section-title">استيراد من Google Calendar</h2>
+        <p class="hint" style="margin:0">انقل مواعيدك من تقويم Google بعد إذنك. الإذن للقراءة فقط، ولا يتغير شيء في تقويمك.</p>
+        <button class="btn small sec" id="gcal">استيراد من Google Calendar</button>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
         <h2 class="section-title">استيراد المذكرات القديمة</h2>
         <p class="hint" style="margin:0">اختر الملف المجهّز «مذكرات الاستيراد.tsv» من مجلد Diary notebook.</p>
         <label class="btn small sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer">اختيار الملف<input type="file" id="impf" accept=".tsv,.txt,text/tab-separated-values,text/plain" style="display:none"></label>
@@ -436,6 +448,7 @@ function renderSettings() {
   $('#ptest').onclick = testPush;
   $('#csv').onclick = exportCsv;
   $('#impf').onchange = (e) => importFile(e.target.files[0]);
+  $('#gcal').onclick = gcalConnect;
   bindLists();
 }
 function listCard(title, kind) {
@@ -492,6 +505,91 @@ async function importFile(file) {
   S.sugs = null;
   st.textContent = `تم استيراد ${rows.length} حدث بنجاح ✓`; toast('تم الاستيراد');
   await backfillPlace().catch(() => {});
+}
+
+
+/* ---------------- استيراد من Google Calendar (بإذن صاحب الحساب، قراءة فقط) ---------------- */
+const GCAL_SCOPE = 'https://www.googleapis.com/auth/calendar.readonly';
+async function gcalConnect() {
+  if (!confirm('سيطلب منك Google الإذن بقراءة تقويمك فقط (بدون أي تعديل فيه)، ثم تختار المواعيد التي تريد نقلها. متابعة؟')) return;
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { scopes: GCAL_SCOPE, redirectTo: location.origin + location.pathname + '?gcal=1', queryParams: { prompt: 'consent', access_type: 'online', login_hint: S.user?.email || '' } } });
+  if (error) toast(error.message);
+}
+async function gapi(token, path) {
+  const r = await fetch('https://www.googleapis.com/calendar/v3' + path, { headers: { Authorization: 'Bearer ' + token } });
+  if (r.status === 401 || r.status === 403) throw new Error('انتهى الإذن أو لم يُمنح. اضغط «استيراد من Google Calendar» مرة أخرى.');
+  if (!r.ok) throw new Error('Google: ' + r.status);
+  return r.json();
+}
+function parseRule(rec) {
+  const line = (rec || []).find((x) => x.startsWith('RRULE:')); if (!line) return { repeat: 'none' };
+  const p = Object.fromEntries(line.slice(6).split(';').map((kv) => kv.split('=')));
+  const n = +p.INTERVAL || 1;
+  if (p.UNTIL) { const u = p.UNTIL.slice(0, 8); if (`${u.slice(0, 4)}-${u.slice(4, 6)}-${u.slice(6, 8)}` < todayIso()) return null; }
+  if (p.FREQ === 'DAILY') return { repeat: 'every_n_days', repeat_every: n };
+  if (p.FREQ === 'WEEKLY') { if (p.BYDAY && p.BYDAY.includes(',')) return { repeat: 'weekly', approx: true }; return n === 1 ? { repeat: 'weekly' } : { repeat: 'every_n_days', repeat_every: 7 * n }; }
+  if (p.FREQ === 'MONTHLY') return { repeat: 'monthly', repeat_every: n, approx: !!p.BYDAY };
+  if (p.FREQ === 'YEARLY') return { repeat: 'yearly', approx: n > 1 };
+  return { repeat: 'none', approx: true };
+}
+function guessCat(t) {
+  const R = [['health', /طبيب|دكتور|كشف|علاج|دواء|Vit|فيتامين|تحليل|اسنان|أسنان|مستشفى/i], ['money', /تحويل|دفع|مصاريف|فاتورة|قسط|رصيد/], ['worship', /صيام|رمضان|عيد|عمرة|حج|صلاة/], ['work', /اجتماع|مجلس|محاضرة|امتحان|كنترول|لجنة|مؤتمر/], ['family', /زيارة|عيد ميلاد|فرح|خطوبة/], ['errands', /مكالمة|شحن|فودافون|اتصالات|انترنت|سقي|صيانة|ترخيص|بنك/]];
+  for (const [k, re] of R) if (re.test(t)) return k; return 'note';
+}
+function mapGcal(ev, defaults) {
+  const rule = parseRule(ev.recurrence); if (!rule) return null;
+  const rem = ev.reminders?.useDefault ? defaults : (ev.reminders?.overrides || []);
+  const mins = rem.filter((r) => r.method === 'popup' || r.method === 'email').map((r) => r.minutes);
+  let start, remind;
+  if (ev.start?.date) { // طوال اليوم: نحوّل التذكير إلى وقت في نفس اليوم
+    const fires = mins.map((m) => -m); const pos = fires.filter((f) => f >= 0 && f < 1440);
+    const startMin = pos.length ? Math.max(...pos) : 540;
+    const [y, mo, d] = ev.start.date.split('-').map(Number); start = new Date(y, mo - 1, d, Math.floor(startMin / 60), startMin % 60);
+    remind = [...new Set((fires.length ? fires : [startMin]).map((f) => startMin - f).filter((x) => x >= 0 && x <= 20160))];
+  } else { start = new Date(ev.start.dateTime); remind = [...new Set(mins.filter((m) => m >= 0))]; }
+  const title = nh((ev.summary || 'موعد بدون عنوان').replace(/\s+/g, ' ').trim());
+  return { gcal_id: ev.id, title, starts_at: start.toISOString(), all_day: false, remind_minutes: remind.length ? remind : [0], repeat: rule.repeat, repeat_every: rule.repeat_every || null, place: ev.location ? nh(ev.location.slice(0, 120)) : null, note: ev.description ? ev.description.replace(/<[^>]+>/g, ' ').slice(0, 500) : null, alert_modes: ['sound', 'vibrate', 'text'], category: guessCat(title), approx: !!rule.approx };
+}
+async function gcalImport(token) {
+  toast('جارٍ قراءة تقويمك…');
+  let cals;
+  try { cals = (await gapi(token, '/users/me/calendarList?minAccessRole=reader')).items || []; } catch (e) { toast(e.message); return; }
+  cals = cals.filter((c) => !c.id.includes('#holiday') && !c.id.includes('#contacts'));
+  const existing = new Set(S.events.map((e) => e.gcal_id).filter(Boolean));
+  let calId = (cals.find((c) => c.primary) || cals[0])?.id;
+  let items = [];
+  const load = async () => {
+    const res = await gapi(token, `/calendars/${encodeURIComponent(calId)}/events?singleEvents=false&showDeleted=false&maxResults=250&timeMin=${encodeURIComponent(new Date().toISOString())}`);
+    items = (res.items || []).filter((e) => e.status !== 'cancelled' && !e.recurringEventId).map((e) => mapGcal(e, res.defaultReminders || [])).filter(Boolean);
+    items.forEach((x) => { x.pick = !existing.has(x.gcal_id); x.dup = existing.has(x.gcal_id); });
+  };
+  try { await load(); } catch (e) { toast(e.message); return; }
+  const repText = (x) => x.repeat === 'none' ? 'مرة واحدة' : x.repeat === 'every_n_days' ? `كل ${x.repeat_every} يوم` : x.repeat === 'monthly' && x.repeat_every > 1 ? `كل ${x.repeat_every} أشهر` : REPEAT.find((r) => r[0] === x.repeat)[1];
+  sheet(`<h2>استيراد من Google Calendar</h2>
+    <p class="hint" style="margin:0">اختر المواعيد التي تريد نقلها، وحدد فئة كل موعد. لن يتغير شيء في تقويم Google.</p>
+    ${cals.length > 1 ? `<div class="field"><label for="gcs">التقويم</label><select class="input" id="gcs">${cals.map((c) => `<option value="${esc(c.id)}" ${c.id === calId ? 'selected' : ''}>${esc(c.summaryOverride || c.summary)}</option>`).join('')}</select></div>` : ''}
+    <div id="gcl" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="btns"><button class="btn" id="ok">نقل المحدد</button><button class="btn sec" id="cancel">إلغاء</button></div>`, (close) => {
+    const draw = () => {
+      $('#gcl').innerHTML = items.length ? items.map((x, i) => `<div class="card" style="display:flex;flex-direction:column;gap:6px;${x.dup ? 'opacity:.55' : ''}">
+        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-gi="${i}" ${x.pick ? 'checked' : ''} ${x.dup ? 'disabled' : ''} style="width:20px;height:20px;margin-top:2px">
+        <span style="display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">${esc(x.title)}</b><span class="hint">${fmtFull.format(new Date(x.starts_at))} — ${fmtTime.format(new Date(x.starts_at))} · ${repText(x)}${x.approx ? ' (تقريبي)' : ''}${x.dup ? ' · منقول من قبل' : ''}</span></span></label>
+        ${x.dup ? '' : `<select class="input" style="height:40px" data-gc="${i}" aria-label="فئة ${esc(x.title)}">${S.cats.map((c) => `<option value="${c.id}" ${c.id === x.category ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>`}</div>`).join('') : '<div class="empty">لا توجد مواعيد قادمة في هذا التقويم.</div>';
+      document.querySelectorAll('[data-gi]').forEach((c) => c.onchange = () => { items[+c.dataset.gi].pick = c.checked; });
+      document.querySelectorAll('[data-gc]').forEach((c) => c.onchange = () => { items[+c.dataset.gc].category = c.value; });
+    };
+    draw();
+    const sel = $('#gcs'); if (sel) sel.onchange = async () => { calId = sel.value; $('#gcl').innerHTML = '<div class="hint">جارٍ التحميل…</div>'; try { await load(); } catch (e) { toast(e.message); } draw(); };
+    $('#cancel').onclick = close;
+    $('#ok').onclick = async () => {
+      const rows = items.filter((x) => x.pick && !x.dup).map(({ pick, dup, approx, ...r }) => r);
+      if (!rows.length) { toast('لم تختر أي موعد'); return; }
+      const ins = must(await sb.from('diary_events').insert(rows).select());
+      S.events.push(...ins); S.events.sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+      close(); toast(`تم نقل ${ins.length} موعد`); go('upcoming');
+      pushStatus().then((st) => { if (st === 'off') enablePush().catch(() => {}); }).catch(() => {});
+    };
+  });
 }
 
 /* ---------------- sheets ---------------- */
@@ -643,7 +741,12 @@ async function realBoot() {
   }
   await loadBase();
   await backfillPlace().catch((e) => console.warn(e));
-  render();
+  if (new URLSearchParams(location.search).has('gcal')) {
+    history.replaceState(null, '', location.pathname);
+    S.view = 'settings'; render();
+    const tok = (await sb.auth.getSession()).data.session?.provider_token;
+    if (tok) gcalImport(tok); else toast('لم يصل إذن Google. حاول مرة أخرى.');
+  } else render();
   checkReminders(); setInterval(checkReminders, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkReminders(); } });
 }
