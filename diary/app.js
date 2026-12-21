@@ -375,6 +375,12 @@ function renderSettings() {
       ${listCard('الأشخاص', 'person')}
       ${listCard('الأماكن', 'place')}
       <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <h2 class="section-title">استيراد المذكرات القديمة</h2>
+        <p class="hint" style="margin:0">اختر الملف المجهّز «مذكرات الاستيراد.tsv» من مجلد Diary notebook.</p>
+        <label class="btn small sec" style="display:flex;align-items:center;justify-content:center;cursor:pointer">اختيار الملف<input type="file" id="impf" accept=".tsv,.txt,text/tab-separated-values,text/plain" style="display:none"></label>
+        <div class="hint" id="impst" aria-live="polite"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
         <h2 class="section-title">نسخ احتياطي</h2>
         <button class="btn small sec" id="csv">تنزيل كل اليوميات (Excel / CSV)</button>
       </div>
@@ -386,6 +392,7 @@ function renderSettings() {
   $('#defplace').onchange = async (e) => { const v = e.target.value || null; must(await sb.from('diary_settings').upsert({ user_id: S.user.id, default_place: v })); S.settings.default_place = v; toast('تم الحفظ'); };
   const n = $('#notif'); if (n) n.onclick = async () => { await Notification.requestPermission(); renderSettings(); };
   $('#csv').onclick = exportCsv;
+  $('#impf').onchange = (e) => importFile(e.target.files[0]);
   bindLists();
 }
 function listCard(title, kind) {
@@ -412,6 +419,36 @@ async function exportCsv() {
   const lines = ['التاريخ,التاريخ الهجري,الوقت,الفئة,الحدث,الأشخاص,المبلغ,ملاحظة', ...all.map((r) => [r.day, hijri(fromIso(r.day)), r.at_time || '', cat(r.category).name, r.text, (r.people || []).join('، '), r.amount ?? '', r.note || ''].map(q).join(','))];
   const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `daftar-alayam-${todayIso()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+}
+
+
+const CODE = { p: 'place', f: 'family', w: 'work', h: 'health', r: 'worship', m: 'money', e: 'errands', n: 'note' };
+async function importFile(file) {
+  const st = $('#impst'); if (!file) return;
+  const lines = (await file.text()).replace(/^\ufeff/, '').split(/\r?\n/).filter((l) => l.trim());
+  const rows = []; let day = null; let ord = 0;
+  for (const l of lines) {
+    const f = l.split('\t');
+    if (f[0]) { day = `${f[0].slice(0, 4)}-${f[0].slice(4, 6)}-${f[0].slice(6, 8)}`; ord = 0; }
+    if (!day || !f[2]) continue;
+    rows.push({ day, category: CODE[f[1]] || 'note', text: f[2], amount: f[3] ? +f[3] : null, note: f[4] || null, ord: ord++, source: 'excel', people: S.people.filter((p) => f[2].includes(p)) });
+  }
+  if (!rows.length) { st.textContent = 'الملف لا يحتوي على بيانات صالحة.'; return; }
+  const { count } = await sb.from('diary_entries').select('id', { count: 'exact', head: true }).eq('source', 'excel');
+  if (count) { st.textContent = `تم استيراد المذكرات من قبل (${count} حدث)، فلن تُكرَّر.`; return; }
+  if (!confirm(`استيراد ${rows.length} حدث من ${rows[0].day} إلى ${rows[rows.length - 1].day}؟`)) return;
+  for (let i = 0; i < rows.length; i += 500) {
+    st.textContent = `جارٍ الاستيراد… ${Math.min(i + 500, rows.length)} من ${rows.length}`;
+    must(await sb.from('diary_entries').insert(rows.slice(i, i + 500)));
+  }
+  // حذف المكان التلقائي في الأيام التي جاء لها مكان من الملف
+  const excelPlaceDays = new Set(rows.filter((r) => r.category === 'place').map((r) => r.day));
+  const autos = must(await sb.from('diary_entries').select('id,day').eq('source', 'auto')) || [];
+  const dup = autos.filter((a) => excelPlaceDays.has(a.day)).map((a) => a.id);
+  if (dup.length) must(await sb.from('diary_entries').delete().in('id', dup));
+  S.sugs = null;
+  st.textContent = `تم استيراد ${rows.length} حدث بنجاح ✓`; toast('تم الاستيراد');
+  await backfillPlace().catch(() => {});
 }
 
 /* ---------------- sheets ---------------- */
