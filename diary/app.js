@@ -27,6 +27,8 @@ const hijri = (d) => fmtHijri.format(d).replace(/\s*هـ$/, '') + ' هـ';
 const timeLabel = (t) => { if (!t) return ''; const [h, m] = t.split(':').map(Number); const d = new Date(); d.setHours(h, m, 0, 0); return fmtTime.format(d); };
 const WD = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
 
+// الألف في أول الكلمة بدون همزة (اختيار صاحب الدفتر)
+const nh = (t) => t == null ? t : String(t).replace(/(^|[\s(«"/،,\-])(و?)[أإ]/g, '$1$2ا');
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600); }
 function must(res) { if (res.error) { console.error(res.error); throw new Error(res.error.message); } return res.data; }
 const ICON = {
@@ -406,7 +408,7 @@ function bindLists() {
   app().querySelectorAll('[data-ccolor]').forEach((i) => i.onchange = async () => { must(await sb.from('diary_categories').update({ color: i.value }).eq('id', i.dataset.ccolor)); S.catMap[i.dataset.ccolor].color = i.value; toast('تم الحفظ'); });
   app().querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => { const k = b.dataset.del, nm = b.dataset.name; if (!confirm(`حذف «${nm}» من القائمة؟ (لن تُحذف اليوميات المسجّلة)`)) return; must(await sb.from('diary_lists').delete().eq('kind', k).eq('name', nm)); if (k === 'person') S.people = S.people.filter((x) => x !== nm); else S.places = S.places.filter((x) => x !== nm); renderSettings(); });
   app().querySelectorAll('[data-add]').forEach((f) => f.onsubmit = async (e) => {
-    e.preventDefault(); const v = f.querySelector('input').value.trim(); if (!v) return; const k = f.dataset.add;
+    e.preventDefault(); const v = nh(f.querySelector('input').value.trim()); if (!v) return; const k = f.dataset.add;
     if (k === 'cats') { const id = 'c' + Date.now().toString(36); const row = must(await sb.from('diary_categories').insert({ id, name: v, color: '#7A5C3E', sort: S.cats.length + 1 }).select())[0]; S.cats.push(row); S.catMap[id] = row; }
     else { must(await sb.from('diary_lists').insert({ kind: k, name: v, sort: 99 })); (k === 'person' ? S.people : S.places).push(v); }
     renderSettings();
@@ -473,7 +475,7 @@ function openPlace(entry) {
     $('#cancel').onclick = close;
     const del = $('#del'); if (del) del.onclick = async () => { must(await sb.from('diary_entries').delete().eq('id', entry.id)); close(); render(); };
     $('#ok').onclick = async () => {
-      const v = $('#plx').value.trim(); if (!v) return;
+      const v = nh($('#plx').value.trim()); if (!v) return;
       if (entry) must(await sb.from('diary_entries').update({ text: v, updated_at: new Date().toISOString() }).eq('id', entry.id));
       else must(await sb.from('diary_entries').insert({ day: S.day, category: 'place', text: v, ord: 0 }));
       close(); toast('تم الحفظ'); render();
@@ -507,8 +509,8 @@ async function openEntry(e = {}) {
     $('#cancel').onclick = close;
     const del = $('#del'); if (del) del.onclick = async () => { if (!confirm('حذف هذا الحدث؟')) return; must(await sb.from('diary_entries').delete().eq('id', e.id)); close(); toast('تم الحذف'); render(); };
     $('#ok').onclick = async () => {
-      const text = $('#tx').value.trim(); if (!text) { $('#tx').focus(); toast('اكتب الحدث أولًا'); return; }
-      const am = $('#am').value; const row = { day: $('#dy').value || S.day, category: sel, text, people, at_time: $('#tm').value || null, amount: am === '' ? null : +am, note: $('#nt').value.trim() || null, updated_at: new Date().toISOString() };
+      const text = nh($('#tx').value.trim()); if (!text) { $('#tx').focus(); toast('اكتب الحدث أولًا'); return; }
+      const am = $('#am').value; const row = { day: $('#dy').value || S.day, category: sel, text, people, at_time: $('#tm').value || null, amount: am === '' ? null : +am, note: nh($('#nt').value.trim()) || null, updated_at: new Date().toISOString() };
       if (isNew) must(await sb.from('diary_entries').insert({ ...row, ord: 10 })); else must(await sb.from('diary_entries').update(row).eq('id', e.id));
       if (S.sugs) { (S.sugs[sel] ||= []); if (!S.sugs[sel].includes(text)) S.sugs[sel].unshift(text); }
       close(); toast('تم الحفظ'); render();
@@ -548,9 +550,9 @@ function openEvent(ev = null) {
     $('#cancel').onclick = close;
     const del = $('#del'); if (del) del.onclick = async () => { if (!confirm('حذف هذا الموعد؟')) return; must(await sb.from('diary_events').delete().eq('id', ev.id)); S.events = S.events.filter((x) => x.id !== ev.id); close(); toast('تم الحذف'); render(); };
     $('#ok').onclick = async () => {
-      const title = $('#et').value.trim(); if (!title) { $('#et').focus(); toast('اكتب عنوان الموعد'); return; }
+      const title = nh($('#et').value.trim()); if (!title) { $('#et').focus(); toast('اكتب عنوان الموعد'); return; }
       const ad = $('#ead').checked; const [y, mo, da] = $('#ed').value.split('-').map(Number); const [hh, mm] = ad ? [9, 0] : ($('#eh').value || '10:00').split(':').map(Number);
-      const row = { title, category: sel, starts_at: new Date(y, mo - 1, da, hh, mm).toISOString(), all_day: ad, remind_minutes: rem, repeat: rep, repeat_every: rep === 'every_n_days' ? +$('#rn').value || 7 : null, place: $('#ep').value.trim() || null, note: $('#en').value.trim() || null, done: false };
+      const row = { title, category: sel, starts_at: new Date(y, mo - 1, da, hh, mm).toISOString(), all_day: ad, remind_minutes: rem, repeat: rep, repeat_every: rep === 'every_n_days' ? +$('#rn').value || 7 : null, place: nh($('#ep').value.trim()) || null, note: nh($('#en').value.trim()) || null, done: false };
       if (isNew) { const r = must(await sb.from('diary_events').insert(row).select())[0]; S.events.push(r); }
       else { must(await sb.from('diary_events').update(row).eq('id', ev.id)); Object.assign(ev, row); }
       S.events.sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
