@@ -84,6 +84,11 @@ begin
   select count(*) into v_fails from public.portal_events
     where uid = v_uid and action = 'login_failed' and at > now() - interval '15 minutes';
   if v_fails >= 8 then return json_build_object('ok', false, 'reason', 'locked'); end if;
+  -- حد عام لكل الجلسات: بدء جلسة جديدة لا يعيد عداد التخمين
+  perform pg_advisory_xact_lock(hashtext('portal_login'));
+  if (select count(*) from public.portal_events where action = 'login_failed' and at > now() - interval '15 minutes') >= 40 then
+    return json_build_object('ok', false, 'reason', 'locked');
+  end if;
   select * into v_user from public.portal_users where code = trim(p_code) and active limit 1;
   if v_user.id is null then
     insert into public.portal_events (uid, action, detail, user_agent)
