@@ -45,6 +45,7 @@
     'إسلامية': 'Islamic',
     'ملصقات واتساب': 'WhatsApp stickers',
     'تخصيص الهاتف': 'Phone customisation',
+    'أدوات الشبكة': 'Network tools',
     'البيت والبيانات': 'Home & data',
     'القرآن الكريم كاملًا بالرسم العثماني برواية حفص، بخمسة خطوط، مع إحصاءات القراءة ومتابعة الختمة ومواقيت الصلاة.': 'The complete Quran in the Uthmani script (Hafs narration), with five fonts, reading statistics, Khatma tracking and prayer times.',
     'أندرويد · آيفون وآيباد · ويندوز وماك': 'Android · iPhone & iPad · Windows & Mac',
