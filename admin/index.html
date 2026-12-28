@@ -540,7 +540,7 @@ initGoogle();
     try {
       const c = client();
       const { data: { session } } = await c.auth.getSession();
-      if (location.search.includes('code=')) history.replaceState(null, '', location.pathname);
+      if (location.search.includes('code=')) history.replaceState(history.state, '', location.pathname);
       if (!session) return renderLogin();
       const { data: owner, error } = await c.rpc('is_app_owner');
       if (error) return fail('تعذر التحقق من الصلاحية: ' + error.message, '<p>إن كانت الرسالة عن دالة غير موجودة فشغّل ملف المخطط supabase/schema.sql في مشروع mishkatapps-budget أولاً.</p>' + switchBtn());
@@ -808,11 +808,12 @@ initGoogle();
 
 <link rel="stylesheet" href="stickers.css?v=3">
 <script src="stickers.js?v=3"></script>
-<script src="portal-admin.js?v=5"></script>
+<script src="portal-admin.js?v=6"></script>
 <script src="control-admin.js?v=2"></script>
 <script src="fun-admin.js?v=1"></script>
 <script src="animals-admin.js?v=5"></script>
 <script src="building-admin.js?v=2"></script>
-<script src="apps-admin.js?v=2"></script>
+<script src="apps-admin.js?v=3"></script>
+<script src="nav.js?v=1"></script>
 </body>
 </html>
