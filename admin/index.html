@@ -187,6 +187,17 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
 @media(max-width:480px){.hth img{width:84px;height:84px}.hl input{width:130px}}
 .hdlg{position:fixed;inset:0;background:rgba(10,58,64,.45);display:grid;place-items:center;z-index:50;padding:16px}
 .hdlg .box{max-width:440px;width:100%;display:grid;gap:10px}.hdlg .hl input{width:100%}
+/* صفحات التطبيقات */
+.xh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.xh h2,.xp h2{margin:0;color:var(--navy);font-size:22px}
+.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.xc{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:16px 10px;border:1px solid var(--line);border-radius:16px;background:#fffdf7;color:var(--ink);text-decoration:none}.xc:hover{border-color:var(--gold)}
+.xc b{font-size:16px}.xc small{color:var(--mut)}
+.xi{width:var(--s);height:var(--s);flex:none;border-radius:22%;overflow:hidden;display:grid;place-items:center;background:#e3efec;color:var(--olive);font-weight:800;font-size:calc(var(--s)*.42)}.xi img{width:100%;height:100%;object-fit:cover}
+.xb{display:inline-block;padding:4px 0 12px;font-weight:700;text-decoration:none}
+.xp{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}.xp>div:nth-child(2){flex:1;min-width:200px}.xp p{margin:8px 0 0}
+.xm{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;margin-top:6px;color:var(--mut)}.xa{display:flex;gap:8px;flex-wrap:wrap}.xa .btn,.xh .btn,.xr .btn{text-decoration:none}
+.xr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.xr>div{min-width:0;overflow-wrap:anywhere}.xr b,.xr small{display:block}.xr small{color:var(--mut)}
+#pX .grid2{align-items:start}#pX .grid2 .box+.box{margin-top:14px}#pX .grid2 .box>a{display:inline-block;margin-top:10px}
 </style>
 </head>
 <body>
@@ -210,6 +221,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
 </header>
 
 <div class="tabs">
+  <button class="tab" data-tab="x">🧩 التطبيقات</button>
   <button class="tab" data-tab="r">⭐ التقييمات <span class="badge" id="bR">…</span></button>
   <button class="tab" data-tab="m">✉️ البريد <span class="badge" id="bM">…</span></button>
   <button class="tab" data-tab="h">📜 مشكاة النبوة</button>
@@ -225,6 +237,9 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
 </div>
 
 <main>
+  <section class="panel" id="pX" hidden>
+    <div id="xBody"><div class="empty-st">افتح هذا التبويب لعرض صفحات التطبيقات</div></div>
+  </section>
   <section class="panel" id="pR" hidden>
     <div id="rBody"><div class="loading"><div class="spin"></div>جارٍ تحميل التقييمات…</div></div>
   </section>
@@ -308,7 +323,8 @@ function cleanGoogle() {
   }, 3000);
 }
 const jwtExp = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000; } catch (e) { return 0; } };
-function gate(msg) { $('#gate').hidden = false; $('#gmsg').textContent = msg || ''; }
+function gate(msg) { if (window.mkApps && mkApps.ok()) return;   // صفحة تطبيق مفتوحة بجلسة المالك
+  $('#gate').hidden = false; $('#gmsg').textContent = msg || ''; }
 function signedIn(t) {
   TOKEN = t; try { sessionStorage.setItem(TK, t); } catch (e) {}
   $('#gate').hidden = true; $('#gmsg').textContent = '';
@@ -328,6 +344,7 @@ function initGoogle() {
 }
 $('#logout').onclick = () => {   // الخروج: يمنع Google من إعادة الدخول تلقائيًا ثم يعيد تحميل الصفحة
   TOKEN = ''; try { sessionStorage.removeItem(TK); sessionStorage.setItem(OUT, '1'); } catch (e) {}
+  history.replaceState(null, '', location.pathname);
   try { if (window.google && google.accounts) { google.accounts.id.cancel(); google.accounts.id.disableAutoSelect(); } } catch (e) {}
   gate('تم تسجيل الخروج.'); setTimeout(() => location.reload(), 150);
 };
@@ -353,8 +370,9 @@ const STATUSES = ['جديد', 'تمت القراءة', 'قيد التنفيذ', 
 /* ---------- التبويبات ---------- */
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  $('#pB').hidden = b.dataset.tab !== 'b'; $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f'; $('#pA').hidden = b.dataset.tab !== 'a'; $('#pJ').hidden = b.dataset.tab !== 'j'; $('#pD').hidden = b.dataset.tab !== 'd';
+  $('#pX').hidden = b.dataset.tab !== 'x'; $('#pB').hidden = b.dataset.tab !== 'b'; $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f'; $('#pA').hidden = b.dataset.tab !== 'a'; $('#pJ').hidden = b.dataset.tab !== 'j'; $('#pD').hidden = b.dataset.tab !== 'd';
   try { b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  if (window.mkApps) { if (b.dataset.tab === 'x') mkApps.open(); else mkApps.leave(); }
   if (b.dataset.tab === 'c' && window.mkControl) mkControl.open();
   if (b.dataset.tab === 'f' && window.mkFun) mkFun.open();
   if (b.dataset.tab === 'h' && window.mkHadith) mkHadith.open();
@@ -367,7 +385,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.tab === 'b') { const fr = $('#bFrame'); if (!fr.src) fr.src = 'backgrounds.html?embed=1' + (/[?&](mock|demo)\b/.test(location.search) ? '&demo' : ''); }
   if (b.dataset.tab === 'm' && !M.loaded) loadMail();
 });
-$('#refresh').onclick = () => { loadRatings(); if (!$('#pM').hidden || M.loaded) loadMail(); if (!$('#pH').hidden && window.mkHadith) mkHadith.reload(); if (!$('#pS').hidden && window.mkStickers) mkStickers.reload(); if (!$('#pG').hidden && window.mkPortal) mkPortal.reload(); if (!$('#pC').hidden && window.mkControl) mkControl.reload(); if (!$('#pF').hidden && window.mkFun) mkFun.reload(); };
+$('#refresh').onclick = () => { if (!$('#pX').hidden && window.mkApps) { mkApps.reload(); if (!TOKEN) return; } loadRatings(); if (!$('#pM').hidden || M.loaded) loadMail(); if (!$('#pH').hidden && window.mkHadith) mkHadith.reload(); if (!$('#pS').hidden && window.mkStickers) mkStickers.reload(); if (!$('#pG').hidden && window.mkPortal) mkPortal.reload(); if (!$('#pC').hidden && window.mkControl) mkControl.reload(); if (!$('#pF').hidden && window.mkFun) mkFun.reload(); };
 
 /* ---------- التقييمات ---------- */
 let R = [], F = { app: '', stars: '', status: '', text: false, q: '' };
@@ -795,5 +813,6 @@ initGoogle();
 <script src="fun-admin.js?v=1"></script>
 <script src="animals-admin.js?v=5"></script>
 <script src="building-admin.js?v=2"></script>
+<script src="apps-admin.js?v=1"></script>
 </body>
 </html>
