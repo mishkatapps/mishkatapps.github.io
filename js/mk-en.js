@@ -299,7 +299,9 @@
     'افتح إعدادات الهاتف ← التطبيقات ← شبكة بيتي ← النقاط الثلاث ⋮ ← «السماح بالإعدادات المحظورة»، ثم فعّل الزر. هذا الإذن اختياري، وفائدته دقة رقم استهلاك الواي فاي فقط.': 'Open phone Settings → Apps → شبكة بيتي → the three dots ⋮ → “Allow restricted settings”, then turn the switch on. This permission is optional and only makes the Wi-Fi usage figure more accurate.',
     'لماذا يطلب إذن الموقع؟': 'Why does it ask for location permission?',
     'نظام أندرويد يشترطه لعرض اسم شبكة الواي فاي.': 'Android requires it to show the Wi-Fi network name.',
-    'عندي الإصدار 1.0.0، ولا يقبل التحديث': 'I have version 1.0.0 and the update will not install',
+    'عندي إصدار أقدم من 1.2.0، ولا يقبل التحديث': 'I have a version older than 1.2.0 and the update will not install',
+    'لماذا يطلب الدخول بحساب جوجل؟': 'Why does it ask me to sign in with Google?',
+    'الدخول مرة واحدة من هاتفك، وبعدها يفتح التطبيق مباشرة، حتى بدون إنترنت.': 'You sign in once on your phone. After that the app opens directly, even without internet.',
     'احذف الإصدار القديم أولًا ثم ثبّت الجديد، لأن مفتاح توقيع التطبيق تغيّر. ستحتاج إلى إدخال أسماء الأجهزة وبيانات الراوتر من جديد. التحديثات القادمة تُثبَّت فوق هذا الإصدار مباشرة.': 'Uninstall the old version first, then install the new one, because the app’s signing key changed. You will need to re-enter device names and router details. Future updates install directly over this version.',
     'هل يكشف كلمات سر شبكات الآخرين؟': 'Does it reveal other people’s Wi-Fi passwords?',
     'لا. التطبيق لشبكتك، أو لشبكة لديك إذن بإدارتها.': 'No. The app is for your own network, or one you have permission to manage.'
