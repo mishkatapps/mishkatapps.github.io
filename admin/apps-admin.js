@@ -106,11 +106,11 @@
 
   function route() { if (!/^#app(s$|=)/.test(location.hash)) return; const t = q('.tab[data-tab="x"]'); if (t.classList.contains('on')) load(); else t.click(); }
   window.mkApps = {
-    open() { if (!/^#app(s$|=)/.test(location.hash)) history.replaceState(null, '', '#apps'); load(); },
+    open() { if (!/^#app(s$|=)/.test(location.hash)) history.replaceState(history.state, '', '#apps'); load(); },
     reload: () => load(true),
     ok: () => !TOKEN && !!D && !q('#pX').hidden,
     // عند فتح تبويب آخر: لا يبقى عنوان صفحة التطبيق، ويلزم دخول اللوحة
-    leave() { if (/^#app/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); if (!TOKEN) gate(); },
+    leave() { if (/^#app/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search); if (!TOKEN) gate(); },
   };
   addEventListener('hashchange', route);
   try { back = sessionStorage.getItem(FLAG) || ''; sessionStorage.removeItem(FLAG); } catch (e) {}

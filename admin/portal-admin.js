@@ -34,7 +34,7 @@
     try {
       const c = client();
       const { data: { session } } = await c.auth.getSession();
-      if (location.search.includes('code=')) history.replaceState(null, '', location.pathname);
+      if (location.search.includes('code=')) history.replaceState(history.state, '', location.pathname);
       if (!session) return renderLogin();
       const owner = await rpc('is_app_owner');
       if (!owner) { body().innerHTML = '<div class="err">الحساب ' + e(session.user.email) + ' غير مسجّل صاحباً للتطبيق.</div>'; return; }
