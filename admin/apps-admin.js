@@ -16,7 +16,7 @@
     ['g', /mishkatapps\.github\.io\/programs/i, /بوابة البرامج/],
     ['f', /mishkatapps\.github\.io\/fun/i, /بوابة الترفيه/],
   ];
-  const KIND = { live: 'رابط التشغيل', admin: 'لوحة الإدارة', github: 'مستودع GitHub', database: 'قاعدة البيانات', drive: 'ملفات Google Drive', sheet: 'جوجل شيت', script: 'Apps Script', download: 'رابط التحميل', store: 'متجر التطبيقات', hosting: 'الاستضافة والنشر', docs: 'توثيق' };
+  const KIND = { live: 'رابط التشغيل', video: 'فيديو الشرح', admin: 'لوحة الإدارة', github: 'مستودع GitHub', database: 'قاعدة البيانات', drive: 'ملفات Google Drive', sheet: 'جوجل شيت', script: 'Apps Script', download: 'رابط التحميل', store: 'متجر التطبيقات', hosting: 'الاستضافة والنشر', docs: 'توثيق' };
   const STATE = { live: ['يعمل', 'pin'], dev: ['قيد التطوير', 'occ'], maintenance: ['صيانة', 'warn'], idea: ['فكرة', 'occ'], stopped: ['متوقف', 'warn'] };
   let sb = null, D = null, busy = false, back = '';
 
