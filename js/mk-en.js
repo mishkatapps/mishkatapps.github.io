@@ -265,7 +265,7 @@
     'من قناة مشكاة — بالعربية والإنجليزية': 'From the Mishkat channel — in Arabic and English',
     'ميزانية البيت — فيديو تعريفي': 'Home Budget — intro video (Arabic)',
     'كنترول الدراسات العليا — فيديو تعريفي': 'Postgraduate Control — intro video',
-    'لعبة «حيوانات فرحة»': '“Happy Animals” game',
+    'وادي: حيوانات وألعاب': 'Wadi: animals and games',
     'عربي': 'Arabic',
     'تطبيقات مشكاة': 'Mishkat Apps',
     'البوابات — مشكاة': 'Portals — Mishkat',

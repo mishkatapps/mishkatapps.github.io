@@ -9,10 +9,10 @@
   const VGA = 'https://vga-games.github.io/';
   /* فيديوهات تعريفية (تظهر بلغة الصفحة) */
   const VIDEOS = [
-    { id: '3j1bHCnIz1Q', lang: 'ar', t: 'بوابة الترفيه من مشكاة', d: '8 ألعاب ممتعة للهاتف والحاسب في مكان واحد.' },
-    { id: 't81nlTPsJI8', lang: 'ar', t: 'حيوانات فرحة', d: 'تعلّم 100 حيوان بالصور والأصوات والفيديو، مع ألعاب للأطفال.' },
-    { id: '_V2fv6MDzPs', lang: 'en', t: 'Entertainment Portal by Mishkat', d: '8 fun games for phone and computer in one place.' },
-    { id: 'eWzVyhmPJx4', lang: 'en', t: 'Happy Animals', d: 'Learn 100 animals with pictures, sounds and videos, plus games for kids.' },
+    { id: 'JO7nAQO7o0A', lang: 'ar', t: 'بوابة الترفيه من مشكاة', d: '8 ألعاب ممتعة للهاتف والحاسب في مكان واحد.' },
+    { id: '9wGJ-tc7K1Y', lang: 'ar', t: 'وادي', d: '100 حيوان بالصور والأصوات والفيديو، و18 لعبة تعليمية، وشطرنج الوادي.' },
+    { id: 'O962w-iPggI', lang: 'en', t: 'Entertainment Portal by Mishkat', d: '8 fun games for phone and computer in one place.' },
+    { id: '_Wxr_TL5VYk', lang: 'en', t: 'Wadi', d: '100 animals with pictures, sounds and videos, 18 learning games, and Wadi Chess.' },
   ];
   const GAMES = [
     { ar: 'وادي', en: 'WADI', url: VGA + 'animals/', img: VGA + 'animals/icons/icon-192.png', c: '#E8833A,#F2B544',
@@ -187,7 +187,7 @@
     const el = $('#vids'); if (!el) return;
     const list = VIDEOS.filter(v => v.lang === (EN ? 'en' : 'ar'));
     el.setAttribute('aria-label', T('فيديوهات', 'Videos'));
-    el.innerHTML = '<div class="sec"><h3>' + T('فيديوهات تعريفية', 'Intro videos') + '</h3><p class="note">' + T('شاهد بوابة الترفيه ولعبة «حيوانات فرحة». اضغط على الفيديو لتشغيله هنا.', 'Watch the Entertainment Portal and the “Happy Animals” game. Press a video to play it here.') + '</p><div class="vids">' +
+    el.innerHTML = '<div class="sec"><h3>' + T('فيديوهات تعريفية', 'Intro videos') + '</h3><p class="note">' + T('شاهد بوابة الترفيه ولعبة «وادي». اضغط على الفيديو لتشغيله هنا.', 'Watch the Entertainment Portal and the “Wadi” game. Press a video to play it here.') + '</p><div class="vids">' +
       list.map(v => '<div class="vid"><button class="vplay" data-vid="' + esc(v.id) + '" data-title="' + esc(v.t) + '" aria-label="' + T('تشغيل: ', 'Play: ') + esc(v.t) + '">' +
         '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy"><span class="pl">▶</span></button>' +
         '<div class="vt"><b>' + esc(v.t) + '</b><p>' + esc(v.d) + '</p><a class="note" href="https://youtu.be/' + esc(v.id) + '" target="_blank" rel="noopener">' + T('فتح على يوتيوب ↗', 'Open on YouTube ↗') + '</a></div></div>').join('') + '</div></div>';
