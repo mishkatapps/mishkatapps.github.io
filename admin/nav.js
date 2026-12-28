@@ -35,8 +35,7 @@
     openHash();
   }, true);
 
-  // عند إغلاق نافذة بزر الرجوع نعود إلى المكان نفسه، فلا يُفتح ما تحته
-  addEventListener('hashchange', e => { if (restoring) e.stopImmediatePropagation(); }, true);
+  window.mkNavHold = () => restoring;   // عند إغلاق نافذة بزر الرجوع نعود إلى المكان نفسه، فلا يفتح apps-admin.js ما تحته
   addEventListener('popstate', () => {
     if (restoring) { restoring = false; last = depth(); return; }
     if (depth() == null) { mark(isApp(location.hash) ? INNER : HOME); return; }   // رابط جديد فُتح من مركز التطبيقات

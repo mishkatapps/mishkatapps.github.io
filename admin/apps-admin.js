@@ -104,7 +104,7 @@
   // أيقونة لم تُحمّل: يظهر أول حرف بدلًا منها
   function broken() { body().querySelectorAll('.xi img').forEach(i => { i.onerror = () => { const n = i.closest('.xc,.xp').querySelector('b,h2').textContent.trim(); i.parentNode.textContent = [...n][0]; }; }); }
 
-  function route() { if (!/^#app(s$|=)/.test(location.hash)) return; const t = q('.tab[data-tab="x"]'); if (t.classList.contains('on')) load(); else t.click(); }
+  function route() { if ((window.mkNavHold && mkNavHold()) || !/^#app(s$|=)/.test(location.hash)) return; const t = q('.tab[data-tab="x"]'); if (t.classList.contains('on')) load(); else t.click(); }
   window.mkApps = {
     open() { if (!/^#app(s$|=)/.test(location.hash)) history.replaceState(history.state, '', '#apps'); load(); },
     reload: () => load(true),
