@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>الدخول إلى شبكة بيتي</title>
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:#07090f;color:#f4f6fb;font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;text-align:center}
+main{max-width:380px}img{width:84px;height:84px;border-radius:22px}h1{font-size:24px;margin:14px 0 6px}p{color:#98a2b8;margin:0 0 18px}
+a.b{display:block;background:#00dca5;color:#00281d;font-weight:700;text-decoration:none;border-radius:16px;padding:13px 18px}a.b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+small{display:block;margin-top:26px;color:#98a2b8}
+</style>
+</head>
+<body>
+<main>
+<img src="../img/shabakaty-icon.png" alt="">
+<h1 id="t">خطوة أخيرة</h1>
+<p id="p">اضغط الزر للرجوع إلى تطبيق «شبكة بيتي» وإتمام الدخول.</p>
+<a class="b" id="b" href="../shabakaty.html">الرجوع إلى التطبيق</a>
+<small>مشكاة · MISHKAT APPS<br>برمجيات نافعة للهاتف والحاسب</small>
+</main>
+<script>
+// يرجع Supabase إلى هنا برمز لمرة واحدة، ولا يعمل الرمز إلا مع الهاتف الذي بدأ الدخول (PKCE). الصفحة تسلّمه للتطبيق ولا تحفظ شيئًا.
+(function(){
+  var q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1)),out=new URLSearchParams();
+  var code=q.get('code'),err=q.get('error')||h.get('error');
+  history.replaceState(null,'',location.pathname);
+  var $=function(i){return document.getElementById(i)};
+  if(code&&/^[\w-]{8,200}$/.test(code))out.set('code',code);else if(err)out.set('error',err==='access_denied'?'access_denied':'failed');
+  else{$('t').textContent='شبكة بيتي';$('p').textContent='هذه الصفحة تُستخدم عند الدخول من التطبيق نفسه.';$('b').textContent='صفحة التطبيق';return;}
+  if(!code){$('t').textContent='لم يكتمل الدخول';$('p').textContent='ارجع إلى التطبيق وجرب مرة أخرى.';}
+  var android=/Android/i.test(navigator.userAgent),chromium=/Chrome\//.test(navigator.userAgent),s='signin?'+out;
+  if(!android){$('p').textContent='افتح التطبيق على هاتف أندرويد وسجّل الدخول منه.';$('b').textContent='صفحة التطبيق';return;}
+  var url=chromium?'intent://'+s+'#Intent;scheme=com.shabakaty.app;package=com.shabakaty.app;end':'com.shabakaty.app://'+s;
+  $('b').href=url;
+  location.href=url; // إن منعه المتصفح يبقى الزر
+})();
+</script>
+</body>
+</html>
