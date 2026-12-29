@@ -49,7 +49,7 @@
     } else if (d === HOME) {
       if (now() === MAIN) openHash(); else select(MAIN);
       scrollTo(0, 0);
-    } else if (isApp(location.hash)) openHash(); else select(history.state.tab || 'g');
+    } else if (isApp(location.hash)) openHash(); else select(history.state.tab || 'r');
   });
 
   // بداية الصفحة: تفتح على التبويب المعتاد، وتحته قائمة التطبيقات

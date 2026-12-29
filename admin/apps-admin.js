@@ -13,7 +13,6 @@
     ['a', /vga-games(\.github\.io)?\/animals/i, /(^|\s)وادي(\s|$)/],
     ['s', /mishkat-stickers|mishkatapps\.github\.io\/stickers/i, /ملصقات/],
     ['c', /postgraduate-control|mishkatapps\.github\.io\/control/i, /كنترول/],
-    ['g', /mishkatapps\.github\.io\/programs/i, /بوابة البرامج/],
     ['f', /mishkatapps\.github\.io\/fun/i, /بوابة الترفيه/],
   ];
   const KIND = { live: 'رابط التشغيل', video: 'فيديو الشرح', admin: 'لوحة الإدارة', github: 'مستودع GitHub', database: 'قاعدة البيانات', drive: 'ملفات Google Drive', sheet: 'جوجل شيت', script: 'Apps Script', download: 'رابط التحميل', store: 'متجر التطبيقات', hosting: 'الاستضافة والنشر', docs: 'توثيق' };
