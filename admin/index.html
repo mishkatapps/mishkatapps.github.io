@@ -222,17 +222,15 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
 
 <div class="tabs">
   <button class="tab" data-tab="x">🧩 التطبيقات</button>
-  <button class="tab" data-tab="r">⭐ التقييمات <span class="badge" id="bR">…</span></button>
+  <button class="tab on" data-tab="r">⭐ التقييمات <span class="badge" id="bR">…</span></button>
   <button class="tab" data-tab="m">✉️ البريد <span class="badge" id="bM">…</span></button>
   <button class="tab" data-tab="h">📜 مشكاة النبوة</button>
   <button class="tab" data-tab="s">🎨 الملصقات</button>
   <button class="tab" data-tab="p">💰 سعر ميزانية البيت</button>
   <button class="tab" data-tab="a">🐾 وادي</button>
   <button class="tab" data-tab="d">🏗 دفتر البناء</button>
-  <button class="tab on" data-tab="g">📚 بوابة البرامج</button>
   <button class="tab" data-tab="c">🎓 بوابة الكنترول</button>
   <button class="tab" data-tab="f">🎮 بوابة الترفيه <span class="badge" id="bF" hidden>0</span></button>
-  <button class="tab" data-tab="j">🌾 مرصد الخريج الزراعي</button>
   <button class="tab" data-tab="b">🖼 خلفيات الموقع</button>
 </div>
 
@@ -240,7 +238,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
   <section class="panel" id="pX" hidden>
     <div id="xBody"><div class="empty-st">افتح هذا التبويب لعرض صفحات التطبيقات</div></div>
   </section>
-  <section class="panel" id="pR" hidden>
+  <section class="panel" id="pR">
     <div id="rBody"><div class="loading"><div class="spin"></div>جارٍ تحميل التقييمات…</div></div>
   </section>
   <section class="panel" id="pM" hidden>
@@ -271,19 +269,8 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:16px}
   <section class="panel" id="pD" hidden>
     <div id="dBody"><div class="empty-st">افتح هذا التبويب لإدارة اشتراكات دفتر البناء</div></div>
   </section>
-  <section class="panel" id="pJ" hidden>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
-      <b style="font-size:17px;color:var(--navy);flex:1">🌾 مرصد الخريج الزراعي — الكليات والخريجون، إعلانات الشركات، التوصيف الحكومي، جهاز مستقبل مصر</b>
-      <a class="btn sm" href="agri-jobs/index.html" target="_blank">↗ فتح في صفحة مستقلة</a>
-      
-    </div>
-    <iframe id="jFrame" data-fit="1" scrolling="no" title="مرصد الخريج الزراعي" style="width:100%;height:900px;min-height:560px;display:block;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>
-  </section>
   <section class="panel" id="pA" hidden>
     <div id="aBody"><div class="empty-st">افتح هذا التبويب لإدارة وادي</div></div>
-  </section>
-  <section class="panel" id="pG">
-    <div id="gBody"><div class="empty-st">افتح هذا التبويب لإدارة بوابة البرامج</div></div>
   </section>
   <section class="panel" id="pC" hidden>
     <div id="cBody"><div class="empty-st">افتح هذا التبويب لإدارة بوابة الكنترول</div></div>
@@ -370,7 +357,7 @@ const STATUSES = ['جديد', 'تمت القراءة', 'قيد التنفيذ', 
 /* ---------- التبويبات ---------- */
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  $('#pX').hidden = b.dataset.tab !== 'x'; $('#pB').hidden = b.dataset.tab !== 'b'; $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pG').hidden = b.dataset.tab !== 'g'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f'; $('#pA').hidden = b.dataset.tab !== 'a'; $('#pJ').hidden = b.dataset.tab !== 'j'; $('#pD').hidden = b.dataset.tab !== 'd';
+  $('#pX').hidden = b.dataset.tab !== 'x'; $('#pB').hidden = b.dataset.tab !== 'b'; $('#pR').hidden = b.dataset.tab !== 'r'; $('#pM').hidden = b.dataset.tab !== 'm'; $('#pP').hidden = b.dataset.tab !== 'p'; $('#pH').hidden = b.dataset.tab !== 'h'; $('#pS').hidden = b.dataset.tab !== 's'; $('#pC').hidden = b.dataset.tab !== 'c'; $('#pF').hidden = b.dataset.tab !== 'f'; $('#pA').hidden = b.dataset.tab !== 'a'; $('#pD').hidden = b.dataset.tab !== 'd';
   try { b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) {}
   if (window.mkApps) { if (b.dataset.tab === 'x') mkApps.open(); else mkApps.leave(); }
   if (b.dataset.tab === 'c' && window.mkControl) mkControl.open();
@@ -380,12 +367,10 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   if (b.dataset.tab === 'p' && window.mkPricing) mkPricing.open();
   if (b.dataset.tab === 'a' && window.mkAnimals) mkAnimals.open();
   if (b.dataset.tab === 'd' && window.mkBuilding) mkBuilding.open();
-  if (b.dataset.tab === 'j') { const fr = $('#jFrame'); if (!fr.src) { fr.onload = () => { try { const d = fr.contentDocument, fit = () => { fr.style.height = Math.max(560, Math.ceil(d.body.getBoundingClientRect().height)) + 'px'; }; fit(); new ResizeObserver(fit).observe(d.body); } catch (x) {} }; fr.src = 'agri-jobs/index.html?v=2'; } }
-  if (b.dataset.tab === 'g' && window.mkPortal) mkPortal.open();
   if (b.dataset.tab === 'b') { const fr = $('#bFrame'); if (!fr.src) fr.src = 'backgrounds.html?embed=1' + (/[?&](mock|demo)\b/.test(location.search) ? '&demo' : ''); }
   if (b.dataset.tab === 'm' && !M.loaded) loadMail();
 });
-$('#refresh').onclick = () => { if (!$('#pX').hidden && window.mkApps) { mkApps.reload(); if (!TOKEN) return; } loadRatings(); if (!$('#pM').hidden || M.loaded) loadMail(); if (!$('#pH').hidden && window.mkHadith) mkHadith.reload(); if (!$('#pS').hidden && window.mkStickers) mkStickers.reload(); if (!$('#pG').hidden && window.mkPortal) mkPortal.reload(); if (!$('#pC').hidden && window.mkControl) mkControl.reload(); if (!$('#pF').hidden && window.mkFun) mkFun.reload(); };
+$('#refresh').onclick = () => { if (!$('#pX').hidden && window.mkApps) { mkApps.reload(); if (!TOKEN) return; } loadRatings(); if (!$('#pM').hidden || M.loaded) loadMail(); if (!$('#pH').hidden && window.mkHadith) mkHadith.reload(); if (!$('#pS').hidden && window.mkStickers) mkStickers.reload(); if (!$('#pC').hidden && window.mkControl) mkControl.reload(); if (!$('#pF').hidden && window.mkFun) mkFun.reload(); };
 
 /* ---------- التقييمات ---------- */
 let R = [], F = { app: '', stars: '', status: '', text: false, q: '' };
@@ -808,12 +793,11 @@ initGoogle();
 
 <link rel="stylesheet" href="stickers.css?v=3">
 <script src="stickers.js?v=3"></script>
-<script src="portal-admin.js?v=6"></script>
-<script src="control-admin.js?v=2"></script>
-<script src="fun-admin.js?v=1"></script>
+<script src="control-admin.js?v=3"></script>
+<script src="fun-admin.js?v=2"></script>
 <script src="animals-admin.js?v=5"></script>
 <script src="building-admin.js?v=2"></script>
-<script src="apps-admin.js?v=4"></script>
-<script src="nav.js?v=2"></script>
+<script src="apps-admin.js?v=5"></script>
+<script src="nav.js?v=3"></script>
 </body>
 </html>

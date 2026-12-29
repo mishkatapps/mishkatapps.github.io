@@ -80,19 +80,19 @@
 <div class="grid3 quick">
  <a class="portal" href="apps.html"><b>🗂 التطبيقات</b><p>كل تطبيقات مشكاة مع التصنيفات وصفحات التفاصيل</p></a>
  <a class="portal" href="today.html"><b>🕌 اليوم والمواقيت</b><p>مواقيت الصلاة، وذكر اليوم، وحديث اليوم، والتهاني</p></a>
- <a class="portal" href="portals.html"><b>🚪 البوابات</b><p>بوابة البرامج، وبوابة الكنترول، وبوابة الترفيه</p></a>
+ <a class="portal" href="portals.html"><b>🚪 البوابات</b><p>بوابة الكنترول، وبوابة الترفيه</p></a>
  <a class="portal" href="media.html"><b>🎬 الإعلانات والفيديو</b><p>إعلانات التطبيقات وفيديوهات قناة مشكاة</p></a>
  <a class="portal" href="about.html"><b>✦ عن مشكاة</b><p>من نحن، ومشكاة بالأرقام، والتواصل</p></a>
 </div></div></section>
 <div style="display:none"><div id="greet" hidden></div><section id="mkHadith" hidden></section></div>
 <footer class="ft"><div class="wrap cols">
 <div><b>التطبيقات</b><a href="quran.html">المصحف الشريف</a><a href="rawd.html">روض الذكر</a><a href="stickers.html">ملصقات مشكاة</a><a href="themes.html">ثيمات الهاتف</a><a href="shabakaty.html">شبكة بيتي</a><a href="home-budget/">ميزانية البيت</a></div>
-<div><b><a href="portals.html" style="color:inherit">البوابات</a></b><a href="programs/">بوابة البرامج</a><a href="control/">بوابة الكنترول</a><a href="fun/">بوابة الترفيه</a></div>
+<div><b><a href="portals.html" style="color:inherit">البوابات</a></b><a href="control/">بوابة الكنترول</a><a href="fun/">بوابة الترفيه</a></div>
 <div><b>مساعدة</b><a href="today.html">اليوم والمواقيت</a><a href="quran.html#install">طريقة التثبيت</a><a href="media.html">الإعلانات والفيديو</a></div>
 <div><b>تواصل</b><a href="mailto:mishkatapps@gmail.com" style="direction:ltr;text-align:start;unicode-bidi:plaintext">mishkatapps@gmail.com</a><a href="support.html">ادعم مشكاة</a><a href="admin/" rel="nofollow" style="opacity:.5;font-size:13px">🔒 دخول الإدارة</a></div>
 </div><div class="copy">© مشكاة · MISHKAT APPS — برمجيات نافعة للهاتف والحاسب</div></footer>
 <div class="toast" id="toast"></div>
-<script src="js/mk-en.js?v=6"></script>
+<script src="js/mk-en.js?v=7"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.langbtn');if(b)b.href=location.pathname+'?lang='+(window.MK_EN?'ar':'en')+location.hash});</script>
 
 <script src="js/prayer.js"></script>
@@ -105,7 +105,7 @@ var EN=!!window.MK_EN,clean=function(x){return String(x||'').replace(/[ \t]+\n/g
 var g=function(i){return document.getElementById(i)};if(g('dodCat'))g('dodCat').textContent=EN?(it.ce||it.c):it.c;if(g('dodSrc'))g('dodSrc').textContent=EN?(it.se||it.s||''):(it.s||'');var box=g('dodTxt');if(box){if(EN&&it.tl){box.innerHTML='';box.classList.add('en');[['tl',clean(it.tl)],['ar',txt],['tr',clean(it.en)]].forEach(function(p){if(!p[1])return;var e=document.createElement('div');e.className=p[0];e.textContent=p[1];if(p[0]==='ar')e.lang='ar';box.appendChild(e)})}else box.textContent=txt}
 function toast(m){var t=g('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
 if(g('dodCopy'))g('dodCopy').onclick=async function(){try{await navigator.clipboard.writeText(share);toast(EN?'Copied':'تم النسخ')}catch(e){}};
-if(g('dodShare'))g('dodShare').onclick=async function(){if(navigator.share){try{await navigator.share({title:EN?'Dhikr of the Day':'ذكر اليوم',text:share})}catch(e){}}else{try{await navigator.clipboard.writeText(share);toast(EN?'Copied — paste it anywhere':'تم النسخ — الصقه حيث تشاء')}catch(e){}}};})();</script><script>/* البوابات تظهر فقط إذا فعّلها المدير — كما في الموقع الحالي */(function(){var U="https://uakmtakkctlkjvuityug.supabase.co/rest/v1/rpc/",K="sb_publishable_qHWTZdtAJgTlYMmYuGq2mA_6nE8nX-J";[["portal_status","pvProg"],["control_portal_status","pvCtrl"],["fun_portal_status","pvFun"]].forEach(function(p){try{fetch(U+p[0],{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(v){if(v===true){var a=document.getElementById(p[1]);if(a){a.hidden=false;var s=document.getElementById("portals");if(s)s.hidden=false}}}).catch(function(){})}catch(e){}})})();</script>
+if(g('dodShare'))g('dodShare').onclick=async function(){if(navigator.share){try{await navigator.share({title:EN?'Dhikr of the Day':'ذكر اليوم',text:share})}catch(e){}}else{try{await navigator.clipboard.writeText(share);toast(EN?'Copied — paste it anywhere':'تم النسخ — الصقه حيث تشاء')}catch(e){}}};})();</script><script>/* البوابات تظهر فقط إذا فعّلها المدير — كما في الموقع الحالي */(function(){var U="https://uakmtakkctlkjvuityug.supabase.co/rest/v1/rpc/",K="sb_publishable_qHWTZdtAJgTlYMmYuGq2mA_6nE8nX-J";[["control_portal_status","pvCtrl"],["fun_portal_status","pvFun"]].forEach(function(p){try{fetch(U+p[0],{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(v){if(v===true){var a=document.getElementById(p[1]);if(a){a.hidden=false;var s=document.getElementById("portals");if(s)s.hidden=false}}}).catch(function(){})}catch(e){}})})();</script>
 <script>
 (function(){ // تصنيف التطبيقات
  var bs=document.querySelectorAll('#chips button'),cs=document.querySelectorAll('.acard');
