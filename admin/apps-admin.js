@@ -52,6 +52,7 @@
       if (!D || force) {
         if (!await get(c.rpc('is_app_owner'))) { D = null; gateCheck(); return login('الحساب ' + (session.user.email || '') + ' غير مسجّل كصاحب للتطبيقات.'); }
         const [apps, sources, tasks, changes, checks] = await Promise.all(['hub_apps', 'hub_sources', 'hub_tasks', 'hub_changes', 'hub_checks'].map(t => get(c.from(t).select('*'))));
+        apps.forEach(a => { if (a.subtitle) a.name += ' - ' + a.subtitle; }); // صفحات التطبيق الواحد يميّزها السطر الثاني
         apps.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
         D = { apps, sources, tasks: tasks.filter(t => t.status !== 'done'), changes: changes.sort((a, b) => b.changed_on.localeCompare(a.changed_on)), checks };
       }
